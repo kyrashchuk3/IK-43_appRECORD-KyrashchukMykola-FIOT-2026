@@ -1,0 +1,263 @@
+/* =========================================================
+   Варіант 7 — сторінка «Програма курсу React»
+   Вся розкладка виконана технологією FLEXBOX
+   ========================================================= */
+:root {
+  --blue: #3399ff;
+  --blue-dark: #2f80ed;
+  --yellow: #ffe500;
+  --orange: #ff9a1f;
+  --ink: #1a1a1a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Montserrat", Arial, sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+main { max-width: 1100px; margin: 0 auto; }
+a { text-decoration: none; color: inherit; }
+
+/* ---------- Кнопки ---------- */
+.btn {
+  display: inline-flex;              /* flex для центрування тексту */
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 2.4rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 2px;
+  transition: transform .15s, filter .15s;
+}
+.btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.btn-yellow { background: var(--yellow); color: var(--ink); }
+.btn-blue { background: var(--blue-dark); color: #fff; }
+.btn-sm { padding: 0.5rem 1.5rem; font-size: 0.7rem; }
+
+/* ---------- 1. Навігація ---------- */
+.topbar { max-width: 1100px; margin: 1rem auto 0; }
+
+.topnav {
+  display: flex;                     /* пункти в рядок */
+  gap: 0.6rem;
+  align-items: stretch;
+}
+
+.tn-item {
+  display: flex;
+  align-items: center;
+  padding: 0.6rem 0.9rem;
+  background: #111;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+.tn-item:hover { background: #333; }
+
+.tn-city { flex: 1; display: flex; }   /* займає решту місця */
+.tn-city select {
+  flex: 1;
+  background: #222;
+  color: #fff;
+  border: 0;
+  font: 600 1.05rem "Montserrat", sans-serif;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+/* ---------- 2. Програма ---------- */
+.program { padding: 2.5rem 1rem; }
+
+.program-head {
+  display: flex;
+  flex-direction: column;            /* підзаголовок над заголовком */
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+.kicker { color: var(--orange); font-weight: 800; text-transform: uppercase; letter-spacing: .5px; }
+.program-head h1 { font-size: 2.2rem; font-weight: 900; }
+
+.program-body {
+  display: flex;                     /* три колонки */
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 2rem;
+}
+
+.hours { flex: 0 0 230px; display: flex; flex-direction: column; justify-content: center; }
+.hours-num { position: relative; height: 130px; }
+.hours-num .outline {
+  position: absolute; left: 0; top: 0;
+  font-size: 8rem; font-weight: 900; line-height: 1;
+  color: transparent; -webkit-text-stroke: 2px var(--orange);
+}
+.hours-num .solid {
+  position: absolute; left: 3.3rem; top: 3.6rem;
+  font-size: 4.2rem; font-weight: 900; line-height: 1;
+  color: var(--orange);
+}
+.hours-word { font-size: 1.8rem; font-weight: 900; color: #fff; -webkit-text-stroke: 1.5px #333; margin: 0.5rem 0 1rem 1rem; }
+.hours-text { font-weight: 800; text-transform: uppercase; font-size: 1rem; }
+
+.topics {
+  flex: 1;
+  list-style: none;
+  display: flex;
+  flex-direction: column;            /* пункти програми стовпчиком */
+  gap: 0.95rem;
+}
+.topics li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  max-width: 13rem;
+  cursor: default;
+  transition: color .2s, transform .2s;
+}
+.topics li:hover, .topics li.active { color: var(--blue-dark); transform: translateX(4px); }
+.topics .idx {
+  writing-mode: vertical-rl; transform: rotate(180deg);   /* вертикальний номер */
+  font-size: 0.6rem; color: #b5b5b5; font-weight: 800;
+}
+.topics li.active .idx { color: var(--blue-dark); }
+
+.program-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;   /* водяний знак угорі, кнопка внизу */
+  align-items: flex-end;
+}
+.watermark {
+  display: flex; flex-direction: column; align-items: flex-end;
+  font-weight: 900; line-height: .9; user-select: none;
+}
+.watermark span:first-child { font-size: 5.5rem; color: #fff; -webkit-text-stroke: 1px #e8eef8; }
+.watermark span:last-child  { font-size: 5.5rem; color: #eaf2fd; }
+
+/* ---------- 3. Тарифи ---------- */
+.pricing {
+  position: relative;
+  background: var(--blue);
+  padding: 2.5rem 3rem 1rem;
+}
+.ribbon {
+  position: absolute; left: 0; top: 0;
+  background: var(--yellow);
+  padding: 0.35rem 3rem 0.35rem 0.6rem;
+  font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+}
+
+.plans {
+  display: flex;                     /* три картки поруч */
+  justify-content: space-between;
+  gap: 2.5rem;
+}
+
+.plan {
+  flex: 1 1 0;                       /* рівні частки */
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 6px;
+  padding: 1rem 1.6rem 0.9rem;
+  min-height: 21rem;
+  transition: transform .2s, box-shadow .2s;
+}
+.plan:hover { transform: translateY(-6px); box-shadow: 0 1rem 2rem rgba(0, 0, 0, .18); }
+.plan h3 { text-align: center; text-transform: uppercase; font-size: 0.75rem; font-weight: 800; margin-bottom: 1rem; }
+
+.features { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+.features li { display: flex; gap: 0.6rem; font-size: 0.65rem; color: #444; }
+.features li::before { content: "✓"; color: #34c759; font-weight: 800; }
+.features li.off { color: #b0b0b0; }
+.features li.off::before { content: "●"; color: #e6efff; }
+.plan-text { font-size: 0.65rem; color: #444; line-height: 1.4; }
+
+.plan-bottom {
+  margin-top: auto;                  /* притиснути низ картки донизу */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+.old { color: var(--blue-dark); font-weight: 800; text-decoration: line-through; text-decoration-color: #ef4444; text-decoration-thickness: 2px; }
+.price { color: var(--blue-dark); font-weight: 800; font-size: 1.05rem; padding-bottom: 0.6rem; border-bottom: 1px solid #eee; width: 100%; text-align: center; }
+.seats { font-size: 0.55rem; color: var(--blue-dark); font-weight: 600; }
+
+/* ---------- 4. Банер ---------- */
+.banner {
+  display: flex;                     /* текст ліворуч, кнопка праворуч */
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  background: var(--blue);
+  margin-top: 1.5rem;
+  padding: 2rem 8rem 1.5rem 3rem;
+}
+.banner-kicker { color: #fff; font-weight: 800; text-transform: uppercase; }
+.banner h2 { font-size: 1.9rem; font-weight: 900; text-transform: uppercase; color: var(--ink); }
+.banner-small { color: #fff; font-size: 0.7rem; font-weight: 700; margin-top: 1rem; }
+
+/* ---------- 5. QA ---------- */
+.qa {
+  display: flex;                     /* текст + ілюстрація */
+  align-items: stretch;
+  margin-top: 0.3rem;
+  border-top: 1px solid #ddd;
+}
+.qa-text {
+  position: relative;
+  flex: 1 1 60%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 3rem 1rem;
+  overflow: hidden;
+}
+.qa-bg { position: absolute; left: -1rem; top: 0; font-size: 9rem; font-weight: 900; color: #f6f6f6; z-index: -1; }
+.qa-text h2 { color: var(--orange); text-transform: uppercase; font-size: 1.1rem; font-weight: 900; }
+.qa-lead { font-weight: 800; }
+.qa-text p { font-size: 0.75rem; max-width: 28rem; text-align: justify; }
+
+.qa-visual {
+  flex: 1 1 40%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  background: linear-gradient(90deg, #fff 0 22%, var(--blue) 22% 100%);
+}
+.mentor { width: 100%; max-width: 320px; height: auto; display: block; }
+
+/* =========================================================
+   Адаптивність сторінки варіанта 7
+   ========================================================= */
+@media (max-width: 900px) {
+  .topnav { flex-wrap: wrap; }
+  .tn-city { flex: 1 1 100%; min-height: 2.6rem; }
+  .program-body { flex-wrap: wrap; }
+  .hours { flex: 1 1 100%; align-items: center; text-align: center; }
+  .program-side { flex: 1 1 100%; align-items: center; gap: 1rem; }
+  .watermark { display: none; }
+  .plans { flex-direction: column; }          /* картки одна під одною */
+  .banner { padding: 2rem; }
+}
+
+@media (max-width: 600px) {
+  .tn-item { flex: 1 1 45%; justify-content: center; font-size: 0.9rem; }
+  .topics li { max-width: none; }
+  .pricing { padding: 2.5rem 1rem 1rem; }
+  .qa { flex-direction: column; }             /* ілюстрація під текстом */
+  .qa-visual { background: var(--blue); }
+}

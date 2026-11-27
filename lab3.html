@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР №3 — Звіти з лабораторних робіт — Киращук Микола Петрович</title>
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Звіти з лабораторних робіт<br>з дисципліни «WEB-орієнтовані технології. Frontend розробки»</h1>
+    <p class="author">Виконавець: студент групи <b>ІК-43</b> <b>Киращук Микола Петрович</b></p>
+  </div>
+  <div class="photo">
+    <!-- <img src="images/photo.jpg" alt="Фото студента"> -->
+    ФОТО<br>студента
+  </div>
+</header>
+
+<nav class="labs"><a class="lab " href="index.html">Лабораторна<br>робота №1</a><a class="lab " href="lab2.html">Лабораторна<br>робота №2</a><a class="lab active" href="lab3.html">Лабораторна<br>робота №3</a><a class="lab disabled" href="#">Лабораторна<br>робота №4</a><a class="lab disabled" href="#">Лабораторна<br>робота №5</a><a class="lab disabled" href="#">Лабораторна<br>робота №6</a><a class="lab disabled" href="#">Лабораторна<br>робота №7</a><a class="lab disabled" href="#">Лабораторна<br>робота №8</a><a class="lab disabled" href="#">Лабораторна<br>робота №9</a><a class="lab extra" href="resume.html">Резюме</a></nav>
+
+<div class="layout">
+  <nav class="side">
+    <a href="#tema">Тема, мета ЛР №3. Місце розташування сайту, звіту</a>
+    <a href="#task1">Завдання №1. Макет сайту</a>
+    <a class="sub" href="#main">Скріншот головної</a>
+    <a class="sub" href="#code">HTML та CSS код</a>
+    <a href="#task2">Завдання №2. Таблична та блокова верстка</a>
+    <a href="#task3">Завдання №3. Flexbox (варіант 7)</a>
+    <a href="#adaptive">Адаптивна верстка: десктоп, планшет, смартфон</a>
+    <a class="sub" href="#logic">Логічні оператори</a>
+    <a class="sub" href="#report-media">Медіа-запити звіту</a>
+    <a href="#vysnovky">ВИСНОВКИ до ЛР №3</a>
+    <a href="#pytannya">Контрольні питання</a>
+  </nav>
+
+  <main class="content">
+
+    <section class="panel default" id="tema">
+      <h2>Лабораторна робота №3</h2>
+      <p><strong>Тема:</strong> Верстка HTML-документу. Блокова верстка. Верстка засобами CSS та FLEXBOX. Адаптивна верстка. Медіа-запити. Метатег viewport.</p>
+      <p><strong>Мета:</strong></p>
+      <ul>
+        <li>придбати практичні навички верстки сторінок засобами CSS, верстки на основі плаваючих елементів, з'ясувати переваги та недоліки типів макетів веб-сторінок;</li>
+        <li>придбати практичні навички верстки сторінок засобами CSS та FLEXBOX.</li>
+      </ul>
+      <h3>Місце розташування</h3>
+      <table class="th">
+        <tr><th></th><th>Репозиторій</th><th>Жива сторінка</th></tr>
+        <tr><td>Власний сайт</td><td><a href="https://github.com/kyrashchuk3/IK-43_appWEB-KyrashchukMykola-FIOT-2026" target="_blank">GitHub ↗</a></td><td><a href="https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/" target="_blank">https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/</a></td></tr>
+        <tr><td>Звітний HTML-документ</td><td><a href="https://github.com/kyrashchuk3/IK-43_appRECORD-KyrashchukMykola-FIOT-2026" target="_blank">GitHub ↗</a></td><td><a href="https://kyrashchuk3.github.io/IK-43_appRECORD-KyrashchukMykola-FIOT-2026/" target="_blank">https://kyrashchuk3.github.io/IK-43_appRECORD-KyrashchukMykola-FIOT-2026/</a></td></tr>
+        <tr><td>Самостійні роботи</td><td><a href="https://github.com/kyrashchuk3/IK-43_INDEPENDENT-KyrashchukMykola-FIOT-2026" target="_blank">GitHub ↗</a></td><td><a href="https://kyrashchuk3.github.io/IK-43_INDEPENDENT-KyrashchukMykola-FIOT-2026/" target="_blank">https://kyrashchuk3.github.io/IK-43_INDEPENDENT-KyrashchukMykola-FIOT-2026/</a></td></tr>
+      </table>
+      <p class="note">Варіанти: № у списку групи — <b>4</b> (таблична верстка — варіант 4, блокова — варіант 5); остання цифра студентського квитка — <b>7</b> (Flexbox — варіант 7).</p>
+    </section>
+
+    <section class="panel" id="task1">
+      <h2>Завдання №1. Макет власного сайту</h2>
+      <p>Макет сайту GadgetMarket вдосконалено і переведено на <b>адаптивний</b> (responsive) тип. Це <b>комбінований</b> підхід:</p>
+      <ul>
+        <li>основний контейнер — <b>гумовий з обмеженням</b>: <code class="t">width: min(100% - 2rem, 62.5rem)</code> — займає всю ширину на малих екранах, але не ширше 1000px на великих;</li>
+        <li>розміри шрифтів і відступів — у <b>відносних одиницях</b> (<code class="t">rem</code>, <code class="t">em</code>, <code class="t">%</code>, <code class="t">vw</code>, <code class="t">vh</code>), заголовок масштабується через <code class="t">clamp()</code> — елементи <b>еластичного</b> макета;</li>
+        <li><b>медіа-запити</b> перебудовують сітку для трьох груп пристроїв: десктоп (≥1024px), планшет (768–1023px), смартфон (≤767px).</li>
+      </ul>
+      <table class="th">
+        <tr><th>Тип макета</th><th>Суть</th><th>Де в проєкті</th></tr>
+        <tr><td>Фіксований</td><td>ширина в px</td><td>завдання №2 (table-fixed, float-fixed)</td></tr>
+        <tr><td>Гумовий</td><td>ширина у %</td><td>завдання №2 (table-fluid, float-fluid), main</td></tr>
+        <tr><td>Еластичний</td><td>розміри в em/rem</td><td>шрифти, відступи, бургер</td></tr>
+        <tr><td>Адаптивний</td><td>медіа-запити під різні екрани</td><td>весь сайт GadgetMarket, звіт</td></tr>
+      </table>
+      <h3>Компоненти інтерфейсу (п. 3.1)</h3>
+      <ul>
+        <li><b>Шапка</b> <code class="t">&lt;header class="header"&gt;</code> — логотип і навігаційне меню (Flexbox), на планшеті/смартфоні — бургер-меню;</li>
+        <li><b>Основний блок</b> <code class="t">&lt;main&gt;</code> — банер, картки переваг (Grid), каталог (Flexbox), картки товарів (Grid), таблиця, промокод, форма;</li>
+        <li><b>Підвал</b> <code class="t">&lt;footer class="footer"&gt;</code> — копірайт, контакти, посилання.</li>
+      </ul>
+      <h3>Файлова структура (п. 3.3)</h3>
+      <span class="code-label">Структура</span><pre><code>IK-43_appWEB-KyrashchukMykola-FIOT-2026/
+├── index.html          ← головна сторінка
+├── about.html          ← опис предметної галузі та бізнес-логіки
+├── README.md
+├── css/
+│   └── style.css       ← усі стилі (ЛР №2 + адаптивність ЛР №3)
+├── js/
+│   └── main.js         ← бургер-меню, анімація появи секцій
+└── images/
+    ├── logo.svg  banner.svg
+    └── phone.svg  laptop.svg  headphones.svg  watch.svg</code></pre>
+    </section>
+
+    <section class="panel" id="main">
+      <h2>Скріншот головної сторінки сайту</h2>
+      <p>Жива сторінка: <a href="https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/" target="_blank">https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/</a></p>
+      <figure><img src="images/l3-desk.jpg" alt="Рис. 1. Головна сторінка GadgetMarket — десктопна версія (1280px)" loading="lazy"><figcaption>Рис. 1. Головна сторінка GadgetMarket — десктопна версія (1280px)</figcaption></figure>
+    </section>
+
+    <section class="panel" id="code">
+      <h2>HTML та CSS код головної сторінки</h2>
+      <h3>Метатег viewport і підключення файлів</h3>
+      <span class="code-label">HTML</span><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;uk&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;!-- Метатег viewport: ширина сторінки = ширина екрана пристрою, без масштабування --&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;GadgetMarket — інтернет-магазин електроніки&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;
+  &lt;script src=&quot;js/main.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;</code></pre>
+      <p>Без метатегу <code class="t">viewport</code> мобільний браузер відображає сторінку як на екрані ~980px і зменшує її — медіа-запити не спрацюють як очікується.</p>
+      <h3>Шапка з бургер-меню</h3>
+      <span class="code-label">HTML</span><pre><code>&lt;button class=&quot;burger&quot; id=&quot;burger&quot; aria-label=&quot;Відкрити меню&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;main-nav&quot;&gt;
+  &lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;
+&lt;/button&gt;
+&lt;nav class=&quot;nav&quot; id=&quot;main-nav&quot;&gt;
+  &lt;ul class=&quot;menu&quot;&gt;
+    &lt;li&gt;&lt;a href=&quot;#catalog&quot;&gt;Каталог&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#products&quot;&gt;Товари&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#prices&quot;&gt;Ціни&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#order&quot;&gt;Як замовити&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#feedback&quot;&gt;Зворотний зв&#x27;язок&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;about.html&quot; title=&quot;Опис предметної галузі та бізнес-логіки&quot;&gt;Про проєкт&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;https://github.com/kyrashchuk3/IK-43_appWEB-KyrashchukMykola-FIOT-2026&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;GitHub&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+      <span class="code-label css">CSS</span><pre><code>/* Шапка на Flexbox + бургер-кнопка */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  padding: 0.75rem 2rem;
+}
+
+.nav { display: flex; }
+.menu { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0; }
+.menu &gt; li { display: block; }
+
+.burger {
+  display: none;                 /* на десктопі прихована */
+  width: 2.75rem; height: 2.75rem;
+  border: 0; border-radius: 0.6rem;
+  background: var(--primary);
+  cursor: pointer;
+  flex-direction: column; justify-content: center; align-items: center; gap: 0.3rem;
+}
+
+.burger span {
+  display: block; width: 1.4rem; height: 0.15rem;
+  background: #fff; border-radius: 1rem;
+  transition: transform .3s, opacity .3s;
+}
+
+/* стан «відкрито»: смужки перетворюються на хрестик */
+.burger.is-open span:nth-child(1) { transform: translateY(0.45rem) rotate(45deg); }
+.burger.is-open span:nth-child(2) { opacity: 0; }
+.burger.is-open span:nth-child(3) { transform: translateY(-0.45rem) rotate(-45deg); }</code></pre>
+      <h3>JavaScript: відкриття меню та поява секцій</h3>
+      <span class="code-label css">JS</span><pre><code>// ===== GadgetMarket: бургер-меню та анімація появи секцій (ЛР №3) =====
+
+// 1. Бургер-меню
+const burger = document.getElementById(&#x27;burger&#x27;);
+const nav = document.getElementById(&#x27;main-nav&#x27;);
+
+if (burger &amp;&amp; nav) {
+  burger.addEventListener(&#x27;click&#x27;, () =&gt; {
+    const open = nav.classList.toggle(&#x27;is-open&#x27;);
+    burger.classList.toggle(&#x27;is-open&#x27;, open);
+    burger.setAttribute(&#x27;aria-expanded&#x27;, open);
+  });
+
+  // закривати меню після вибору пункту
+  nav.querySelectorAll(&#x27;a&#x27;).forEach(link =&gt;
+    link.addEventListener(&#x27;click&#x27;, () =&gt; {
+      nav.classList.remove(&#x27;is-open&#x27;);
+      burger.classList.remove(&#x27;is-open&#x27;);
+      burger.setAttribute(&#x27;aria-expanded&#x27;, false);
+    })
+  );
+}
+
+// 2. Поява секцій при прокручуванні
+const items = document.querySelectorAll(&#x27;.reveal&#x27;);
+
+if (&#x27;IntersectionObserver&#x27; in window) {
+  const io = new IntersectionObserver(entries =&gt; {
+    entries.forEach(e =&gt; {
+      if (e.isIntersecting) {
+        e.target.classList.add(&#x27;visible&#x27;);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  items.forEach(el =&gt; io.observe(el));
+} else {
+  items.forEach(el =&gt; el.classList.add(&#x27;visible&#x27;));
+}
+</code></pre>
+      <h3>Відносні одиниці</h3>
+      <span class="code-label css">CSS</span><pre><code>/* Відносні одиниці: rem (від кореня), em (від батька), %, vw, vh */
+html { font-size: 100%; }              /* 1rem = 16px за замовчуванням */
+body { font-size: 1rem; }
+main { width: min(100% - 2rem, 62.5rem); padding: 1.5rem 0 3rem; }   /* 62.5rem = 1000px */
+section { padding: 1.5rem 1.75rem; }
+#page-title { font-size: clamp(1.75rem, 1rem + 3vw, 2.5rem); }      /* гумовий заголовок */
+h2 { font-size: clamp(1.4rem, 1rem + 1.2vw, 1.75rem); }
+.lead { font-size: 1.125em; max-width: 40em; margin-inline: auto; }
+.hero img { width: 100%; height: auto; max-height: 45vh; object-fit: cover; }
+.badge { width: 3em; height: 3em; }</code></pre>
+      <h3>Адаптивна сітка (Grid + Flexbox)</h3>
+      <span class="code-label css">CSS</span><pre><code>/* Адаптивна сітка контенту */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);       /* десктоп: 3 колонки */
+  gap: 1.25rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);       /* десктоп: 4 картки в ряд */
+  gap: 1rem;
+}
+.card { width: auto; }
+.card img { width: 100%; height: auto; }
+
+/* Каталог: три колонки списків на Flexbox */
+#catalog { display: flex; flex-wrap: wrap; column-gap: 2.5rem; }
+#catalog &gt; h2 { flex: 1 1 100%; }
+#catalog &gt; h3 { flex: 1 1 100%; }
+
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.price-table { min-width: 36rem; }
+
+.form fieldset { max-width: 100%; width: min(100%, 35rem); }</code></pre>
+      <h3>Анімації та ефекти</h3>
+      <span class="code-label css">CSS</span><pre><code>/* Анімація появи контенту при прокручуванні (клас .visible додає JS) */
+.reveal {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* Якщо користувач вимкнув анімації в ОС — показуємо одразу */
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal.visible { opacity: 1; transform: none; transition: none; }
+  .feature--hot .badge { animation: none; }
+}
+
+.card { transition: transform .25s, box-shadow .25s; }
+.card:hover { transform: translateY(-0.4rem); box-shadow: 0 0.75rem 1.5rem rgba(43, 89, 195, .18); }</code></pre>
+      <h3>Повний HTML-код index.html</h3>
+      <span class="code-label">HTML</span><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;uk&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;meta name=&quot;description&quot; content=&quot;GadgetMarket — інтернет-магазин електроніки та гаджетів&quot;&gt;
+  &lt;title&gt;GadgetMarket — інтернет-магазин електроніки&lt;/title&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&amp;family=Roboto+Slab:wght@400;700&amp;display=swap&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;
+  &lt;script src=&quot;js/main.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;!-- ===== ШАПКА САЙТУ ===== --&gt;
+  &lt;header class=&quot;header&quot;&gt;
+    &lt;a href=&quot;index.html&quot; class=&quot;logo&quot;&gt;
+      &lt;img src=&quot;images/logo.svg&quot; alt=&quot;Логотип GadgetMarket&quot; width=&quot;48&quot; height=&quot;48&quot;&gt;
+      &lt;span&gt;GadgetMarket&lt;/span&gt;
+    &lt;/a&gt;
+    &lt;!-- L3-BURGER-START --&gt;
+    &lt;button class=&quot;burger&quot; id=&quot;burger&quot; aria-label=&quot;Відкрити меню&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;main-nav&quot;&gt;
+      &lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;nav class=&quot;nav&quot; id=&quot;main-nav&quot;&gt;
+      &lt;ul class=&quot;menu&quot;&gt;
+        &lt;li&gt;&lt;a href=&quot;#catalog&quot;&gt;Каталог&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#products&quot;&gt;Товари&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#prices&quot;&gt;Ціни&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#order&quot;&gt;Як замовити&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#feedback&quot;&gt;Зворотний зв&#x27;язок&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;about.html&quot; title=&quot;Опис предметної галузі та бізнес-логіки&quot;&gt;Про проєкт&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;https://github.com/kyrashchuk3/IK-43_appWEB-KyrashchukMykola-FIOT-2026&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;GitHub&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+    &lt;!-- L3-BURGER-END --&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;!-- L2-ID-START --&gt;
+    &lt;h1 id=&quot;page-title&quot;&gt;Інтернет-магазин електроніки GadgetMarket&lt;/h1&gt;
+    &lt;p class=&quot;lead&quot;&gt;Смартфони, ноутбуки, аудіо та аксесуари з офіційною гарантією і доставкою по всій Україні.&lt;/p&gt;
+    &lt;!-- L2-ID-END --&gt;
+
+    &lt;!-- ===== ЗОБРАЖЕННЯ: БАНЕР ===== --&gt;
+    &lt;section class=&quot;hero&quot;&gt;
+      &lt;img src=&quot;images/banner.svg&quot; alt=&quot;Банер акції: знижка 20% на гаджети&quot; width=&quot;900&quot; height=&quot;260&quot;&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ===== ПЕРЕВАГИ (селектори класів) ===== --&gt;
+    &lt;section id=&quot;advantages&quot; class=&quot;reveal&quot;&gt;
+      &lt;h2&gt;Чому обирають нас&lt;/h2&gt;
+      &lt;!-- L2-CLASS-START --&gt;
+      &lt;div class=&quot;features&quot;&gt;
+        &lt;article class=&quot;feature&quot;&gt;
+          &lt;span class=&quot;badge&quot;&gt;🚚&lt;/span&gt;
+          &lt;h3 class=&quot;feature-title&quot;&gt;Швидка доставка&lt;/h3&gt;
+          &lt;p class=&quot;feature-text&quot;&gt;Відправка в день замовлення, доставка за &lt;span class=&quot;accent&quot;&gt;1–2 дні&lt;/span&gt;.&lt;/p&gt;
+        &lt;/article&gt;
+        &lt;article class=&quot;feature feature--hot&quot;&gt;
+          &lt;span class=&quot;badge&quot;&gt;🔥&lt;/span&gt;
+          &lt;h3 class=&quot;feature-title&quot;&gt;Знижки до −20%&lt;/h3&gt;
+          &lt;p class=&quot;feature-text&quot;&gt;Чорна п&#x27;ятниця триває до &lt;span class=&quot;accent&quot;&gt;30 листопада&lt;/span&gt;.&lt;/p&gt;
+        &lt;/article&gt;
+        &lt;article class=&quot;feature&quot;&gt;
+          &lt;span class=&quot;badge&quot;&gt;🛡️&lt;/span&gt;
+          &lt;h3 class=&quot;feature-title&quot;&gt;Гарантія&lt;/h3&gt;
+          &lt;p class=&quot;feature-text&quot;&gt;Офіційна гарантія виробника від &lt;span class=&quot;accent&quot;&gt;12 місяців&lt;/span&gt;.&lt;/p&gt;
+        &lt;/article&gt;
+      &lt;/div&gt;
+      &lt;!-- L2-CLASS-END --&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ===== МАРКОВАНИЙ СПИСОК: КАТЕГОРІЇ ===== --&gt;
+    &lt;section id=&quot;catalog&quot; class=&quot;reveal&quot;&gt;
+      &lt;h2&gt;Каталог товарів&lt;/h2&gt;
+      &lt;!-- LISTS-START --&gt;
+      &lt;h3&gt;Категорії&lt;/h3&gt;
+      &lt;ul type=&quot;disc&quot;&gt;
+        &lt;li&gt;Смартфони
+          &lt;ul type=&quot;circle&quot;&gt;
+            &lt;li&gt;Android&lt;/li&gt;
+            &lt;li&gt;iOS&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/li&gt;
+        &lt;li&gt;Ноутбуки&lt;/li&gt;
+        &lt;li&gt;Навушники та аудіо&lt;/li&gt;
+        &lt;li&gt;Розумні годинники&lt;/li&gt;
+        &lt;li&gt;Аксесуари&lt;/li&gt;
+      &lt;/ul&gt;
+
+      &lt;h3&gt;Як зробити замовлення&lt;/h3&gt;
+      &lt;ol type=&quot;1&quot; start=&quot;1&quot; id=&quot;order&quot;&gt;
+        &lt;li&gt;Оберіть товар у каталозі.&lt;/li&gt;
+        &lt;li&gt;Натисніть «Додати в кошик».&lt;/li&gt;
+        &lt;li&gt;Перейдіть у кошик і перевірте замовлення.&lt;/li&gt;
+        &lt;li&gt;Заповніть дані доставки та оберіть спосіб оплати.&lt;/li&gt;
+        &lt;li&gt;Підтвердіть замовлення — менеджер зв&#x27;яжеться з вами.&lt;/li&gt;
+      &lt;/ol&gt;
+
+      &lt;h3&gt;Способи доставки&lt;/h3&gt;
+      &lt;ol type=&quot;A&quot;&gt;
+        &lt;li&gt;Нова пошта (1–2 дні)&lt;/li&gt;
+        &lt;li&gt;Укрпошта (2–5 днів)&lt;/li&gt;
+        &lt;li&gt;Самовивіз з магазину (у день замовлення)&lt;/li&gt;
+      &lt;/ol&gt;
+
+      &lt;h3&gt;Структура каталогу (багаторівневий список)&lt;/h3&gt;
+      &lt;!-- L2-MLIST-START --&gt;
+      &lt;ol class=&quot;tree&quot;&gt;
+        &lt;li&gt;Комп&#x27;ютери
+          &lt;ol&gt;
+            &lt;li&gt;Ноутбуки
+              &lt;ol&gt;
+                &lt;li&gt;Ультрабуки&lt;/li&gt;
+                &lt;li&gt;Ігрові&lt;/li&gt;
+              &lt;/ol&gt;
+            &lt;/li&gt;
+            &lt;li&gt;Монітори&lt;/li&gt;
+          &lt;/ol&gt;
+        &lt;/li&gt;
+        &lt;li&gt;Мобільні пристрої
+          &lt;ol&gt;
+            &lt;li&gt;Смартфони&lt;/li&gt;
+            &lt;li&gt;Планшети&lt;/li&gt;
+          &lt;/ol&gt;
+        &lt;/li&gt;
+      &lt;/ol&gt;
+      &lt;!-- L2-MLIST-END --&gt;
+
+      &lt;h3&gt;Терміни&lt;/h3&gt;
+      &lt;dl&gt;
+        &lt;dt&gt;Гарантія&lt;/dt&gt;
+        &lt;dd&gt;Офіційна гарантія виробника від 12 місяців.&lt;/dd&gt;
+        &lt;dt&gt;Повернення&lt;/dt&gt;
+        &lt;dd&gt;Протягом 14 днів без пояснення причин.&lt;/dd&gt;
+      &lt;/dl&gt;
+      &lt;!-- LISTS-END --&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ===== ЗОБРАЖЕННЯ: КАРТКИ ТОВАРІВ ===== --&gt;
+    &lt;section id=&quot;products&quot; class=&quot;reveal&quot;&gt;
+      &lt;h2&gt;Популярні товари&lt;/h2&gt;
+      &lt;!-- IMAGES-START --&gt;
+      &lt;div class=&quot;cards&quot;&gt;
+        &lt;figure class=&quot;card&quot;&gt;
+          &lt;img src=&quot;images/phone.svg&quot; alt=&quot;Смартфон Nova X&quot; title=&quot;Смартфон Nova X&quot; width=&quot;200&quot; height=&quot;160&quot; loading=&quot;lazy&quot;&gt;
+          &lt;figcaption&gt;Смартфон Nova X&lt;br&gt;12 999 грн&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;figure class=&quot;card&quot;&gt;
+          &lt;img src=&quot;images/laptop.svg&quot; alt=&quot;Ноутбук AirBook 14&quot; title=&quot;Ноутбук AirBook 14&quot; width=&quot;200&quot; height=&quot;160&quot; loading=&quot;lazy&quot;&gt;
+          &lt;figcaption&gt;Ноутбук AirBook 14&lt;br&gt;32 499 грн&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;figure class=&quot;card&quot;&gt;
+          &lt;img src=&quot;images/headphones.svg&quot; alt=&quot;Навушники SoundMax&quot; title=&quot;Навушники SoundMax&quot; width=&quot;200&quot; height=&quot;160&quot; loading=&quot;lazy&quot;&gt;
+          &lt;figcaption&gt;Навушники SoundMax&lt;br&gt;2 799 грн&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;figure class=&quot;card&quot;&gt;
+          &lt;img src=&quot;images/watch.svg&quot; alt=&quot;Розумний годинник FitTime&quot; title=&quot;Розумний годинник FitTime&quot; width=&quot;200&quot; height=&quot;160&quot; loading=&quot;lazy&quot;&gt;
+          &lt;figcaption&gt;Годинник FitTime&lt;br&gt;4 599 грн&lt;/figcaption&gt;
+        &lt;/figure&gt;
+      &lt;/div&gt;
+      &lt;!-- IMAGES-END --&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ===== ТАБЛИЦЯ ===== --&gt;
+    &lt;section id=&quot;prices&quot; class=&quot;reveal&quot;&gt;
+      &lt;h2&gt;Порівняння товарів&lt;/h2&gt;
+      &lt;!-- TABLE-START --&gt;
+      &lt;div class=&quot;table-wrap&quot;&gt;
+      &lt;table class=&quot;price-table&quot; border=&quot;1&quot; cellpadding=&quot;8&quot; cellspacing=&quot;0&quot;&gt;
+        &lt;caption&gt;Таблиця 1. Характеристики та ціни популярних товарів&lt;/caption&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;
+            &lt;th rowspan=&quot;2&quot;&gt;Категорія&lt;/th&gt;
+            &lt;th rowspan=&quot;2&quot;&gt;Товар&lt;/th&gt;
+            &lt;th colspan=&quot;2&quot;&gt;Ціна, грн&lt;/th&gt;
+            &lt;th rowspan=&quot;2&quot;&gt;Наявність&lt;/th&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;th&gt;Звичайна&lt;/th&gt;
+            &lt;th&gt;Зі знижкою&lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;tr&gt;
+            &lt;td rowspan=&quot;2&quot;&gt;Смартфони&lt;/td&gt;
+            &lt;td&gt;Nova X&lt;/td&gt;
+            &lt;td align=&quot;right&quot;&gt;14 999&lt;/td&gt;
+            &lt;td align=&quot;right&quot; class=&quot;sale&quot;&gt;12 999&lt;/td&gt;
+            &lt;td class=&quot;status status--ok&quot;&gt;Є в наявності&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td&gt;Nova Lite&lt;/td&gt;
+            &lt;td align=&quot;right&quot;&gt;8 499&lt;/td&gt;
+            &lt;td align=&quot;right&quot; class=&quot;sale&quot;&gt;7 299&lt;/td&gt;
+            &lt;td class=&quot;status status--low&quot;&gt;Закінчується&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td&gt;Ноутбуки&lt;/td&gt;
+            &lt;td&gt;AirBook 14&lt;/td&gt;
+            &lt;td align=&quot;right&quot;&gt;36 999&lt;/td&gt;
+            &lt;td align=&quot;right&quot; class=&quot;sale&quot;&gt;32 499&lt;/td&gt;
+            &lt;td class=&quot;status status--ok&quot;&gt;Є в наявності&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td&gt;Аудіо&lt;/td&gt;
+            &lt;td&gt;SoundMax&lt;/td&gt;
+            &lt;td align=&quot;right&quot;&gt;3 299&lt;/td&gt;
+            &lt;td align=&quot;right&quot; class=&quot;sale&quot;&gt;2 799&lt;/td&gt;
+            &lt;td class=&quot;status status--order&quot;&gt;Під замовлення&lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tbody&gt;
+        &lt;tfoot&gt;
+          &lt;tr&gt;
+            &lt;td colspan=&quot;5&quot;&gt;* Ціни дійсні до 30.11.2026&lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tfoot&gt;
+      &lt;/table&gt;
+      &lt;/div&gt;
+      &lt;!-- TABLE-END --&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ===== АКЦІЯ (селектор ідентифікатора) ===== --&gt;
+    &lt;!-- L2-PROMO-START --&gt;
+    &lt;aside id=&quot;promo&quot;&gt;
+      &lt;p id=&quot;promo-title&quot;&gt;Промокод &lt;strong&gt;FIOT2026&lt;/strong&gt;&lt;/p&gt;
+      &lt;p&gt;Додаткова знижка 5% на перше замовлення&lt;/p&gt;
+    &lt;/aside&gt;
+    &lt;!-- L2-PROMO-END --&gt;
+
+    &lt;!-- ===== ФОРМА ===== --&gt;
+    &lt;section id=&quot;feedback&quot; class=&quot;reveal&quot;&gt;
+      &lt;h2&gt;Зворотний зв&#x27;язок&lt;/h2&gt;
+      &lt;!-- FORM-START --&gt;
+      &lt;form action=&quot;#&quot; method=&quot;post&quot; class=&quot;form&quot;&gt;
+        &lt;fieldset&gt;
+          &lt;legend&gt;Залиште заявку&lt;/legend&gt;
+
+          &lt;label for=&quot;name&quot;&gt;Ім&#x27;я:&lt;/label&gt;
+          &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; placeholder=&quot;Ваше ім&#x27;я&quot; required&gt;
+
+          &lt;label for=&quot;email&quot;&gt;E-mail:&lt;/label&gt;
+          &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; placeholder=&quot;example@mail.com&quot; required&gt;
+
+          &lt;label for=&quot;phone&quot;&gt;Телефон:&lt;/label&gt;
+          &lt;input type=&quot;tel&quot; id=&quot;phone&quot; name=&quot;phone&quot; placeholder=&quot;+380XXXXXXXXX&quot;&gt;
+
+          &lt;label for=&quot;topic&quot;&gt;Тема звернення:&lt;/label&gt;
+          &lt;select id=&quot;topic&quot; name=&quot;topic&quot;&gt;
+            &lt;option value=&quot;order&quot;&gt;Питання щодо замовлення&lt;/option&gt;
+            &lt;option value=&quot;product&quot;&gt;Консультація по товару&lt;/option&gt;
+            &lt;option value=&quot;return&quot;&gt;Повернення / обмін&lt;/option&gt;
+          &lt;/select&gt;
+
+          &lt;p&gt;Спосіб зв&#x27;язку:&lt;/p&gt;
+          &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;contact&quot; value=&quot;phone&quot; checked&gt; Телефон&lt;/label&gt;
+          &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;contact&quot; value=&quot;email&quot;&gt; E-mail&lt;/label&gt;
+
+          &lt;label for=&quot;message&quot;&gt;Повідомлення:&lt;/label&gt;
+          &lt;textarea id=&quot;message&quot; name=&quot;message&quot; rows=&quot;4&quot; placeholder=&quot;Ваше питання&quot;&gt;&lt;/textarea&gt;
+
+          &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;news&quot; value=&quot;yes&quot;&gt; Підписатися на розсилку знижок&lt;/label&gt;
+
+          &lt;button type=&quot;submit&quot;&gt;Надіслати&lt;/button&gt;
+          &lt;button type=&quot;reset&quot;&gt;Очистити&lt;/button&gt;
+        &lt;/fieldset&gt;
+      &lt;/form&gt;
+      &lt;!-- FORM-END --&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;!-- ===== ПІДВАЛ ===== --&gt;
+  &lt;footer class=&quot;footer&quot;&gt;
+    &lt;p&gt;&amp;copy; 2026 GadgetMarket. Навчальний проєкт з дисципліни «WEB-орієнтовані технології. Frontend розробки».&lt;/p&gt;
+    &lt;p&gt;
+      &lt;a href=&quot;about.html&quot;&gt;Опис предметної галузі та бізнес-логіки&lt;/a&gt; |
+      &lt;a href=&quot;mailto:info@gadgetmarket.ua&quot;&gt;info@gadgetmarket.ua&lt;/a&gt; |
+      &lt;a href=&quot;https://github.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;GitHub&lt;/a&gt;
+    &lt;/p&gt;
+  &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+    </section>
+
+    <section class="panel" id="task2">
+      <h2>Завдання №2. Таблична та блокова верстка</h2>
+      <h3>Розмітка за допомогою таблиці — варіант 4</h3>
+      <p>Схема: шапка (1) з логотипом, ліва колонка (2), вміст (3) з червоним блоком унизу, права колонка (4), підвал (5). Шапка і підвал об'єднують три комірки через <code class="t">colspan="3"</code>.</p>
+      <h4>Фіксована таблична верстка</h4>
+      <p>Ширина таблиці — <code class="t">960px</code>, колонки — <code class="t">200px / 520px / 200px</code>.</p>
+      <figure><img src="images/l3-table-fixed.jpg" alt="Рис. 2. Варіант 4 — фіксована таблична верстка" loading="lazy"><figcaption>Рис. 2. Варіант 4 — фіксована таблична верстка</figcaption></figure>
+      <p><a href="lab3/table-fixed.html" target="_blank">Відкрити сторінку «Фіксована таблична» ↗</a></p>
+      <span class="code-label">HTML</span><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;uk&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Варіант 4 — фіксована таблична верстка&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;layouts.css&quot;&gt;
+  &lt;style&gt;
+    /* Фіксована ширина макета: 960px по центру */
+    .layout { width: 960px; margin: 20px auto; border-collapse: collapse; }
+    .layout td { vertical-align: top; padding: 14px; }
+    .side  { width: 200px; }
+    .main  { width: 520px; height: 420px; }
+    .main  { position: relative; }   /* червоний блок 3 притиснутий до низу колонки */
+    .note  { position: absolute; left: 14px; bottom: 14px; width: 55%; padding: 12px; }
+    .header td, .footer td { height: 60px; vertical-align: middle; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;table class=&quot;layout&quot;&gt;
+    &lt;!-- 1. Шапка: на всі три колонки --&gt;
+    &lt;tr class=&quot;header&quot;&gt;
+      &lt;td colspan=&quot;3&quot; class=&quot;yellow&quot;&gt;
+        &lt;span class=&quot;logo-box&quot;&gt;GadgetMarket&lt;/span&gt;
+        &lt;span class=&quot;num&quot; style=&quot;float:right&quot;&gt;1&lt;/span&gt;
+      &lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;!-- 2. Ліва колонка (меню) --&gt;
+      &lt;td class=&quot;side blue&quot;&gt;
+        &lt;span class=&quot;num&quot;&gt;2&lt;/span&gt;
+        &lt;h3&gt;Меню&lt;/h3&gt;
+        &lt;ul&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Каталог&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Ціни&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Доставка&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Контакти&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+      &lt;/td&gt;
+      &lt;!-- 3. Основний вміст + червоний блок унизу --&gt;
+      &lt;td class=&quot;main white&quot;&gt;
+        &lt;span class=&quot;num&quot;&gt;3&lt;/span&gt;
+        &lt;h2&gt;Ласкаво просимо до GadgetMarket&lt;/h2&gt;
+        &lt;p&gt;Фіксована таблична верстка: ширина таблиці задана в пікселях (960px), тому макет однаковий на будь-якому екрані.&lt;/p&gt;
+        &lt;p&gt;На вузьких екранах з&#x27;являється горизонтальна прокрутка, на широких — порожні поля з боків.&lt;/p&gt;
+        &lt;div class=&quot;note red&quot;&gt;Акція: −20% на гаджети до 30 листопада&lt;/div&gt;
+      &lt;/td&gt;
+      &lt;!-- 4. Права колонка --&gt;
+      &lt;td class=&quot;side blue&quot;&gt;
+        &lt;span class=&quot;num&quot;&gt;4&lt;/span&gt;
+        &lt;h3&gt;Новини&lt;/h3&gt;
+        &lt;p&gt;Нові смартфони вже в наявності.&lt;/p&gt;
+        &lt;p&gt;Безкоштовна доставка від 2000 грн.&lt;/p&gt;
+      &lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;!-- 5. Підвал --&gt;
+    &lt;tr class=&quot;footer&quot;&gt;
+      &lt;td colspan=&quot;3&quot; class=&quot;yellow&quot;&gt;&lt;span class=&quot;num&quot;&gt;5&lt;/span&gt; &amp;copy; 2026 GadgetMarket&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+      <h4>Гумова таблична верстка</h4>
+      <p>Ширина таблиці — <code class="t">96%</code> вікна, колонки — <code class="t">20% / 60% / 20%</code>.</p>
+      <figure><img src="images/l3-table-fluid.jpg" alt="Рис. 3. Варіант 4 — гумова таблична верстка" loading="lazy"><figcaption>Рис. 3. Варіант 4 — гумова таблична верстка</figcaption></figure>
+      <p><a href="lab3/table-fluid.html" target="_blank">Відкрити сторінку «Гумова таблична» ↗</a></p>
+      <span class="code-label css">CSS</span><pre><code>/* Гумова верстка: ширини у відсотках — макет тягнеться за вікном */
+    .layout { width: 96%; margin: 20px auto; border-collapse: collapse; }
+    .layout td { vertical-align: top; padding: 14px; }
+    .side  { width: 20%; }
+    .main  { width: 60%; height: 420px; }
+    .main  { position: relative; }   /* червоний блок 3 притиснутий до низу колонки */
+    .note  { position: absolute; left: 14px; bottom: 14px; width: 55%; padding: 12px; }
+    .header td, .footer td { height: 60px; vertical-align: middle; }</code></pre>
+
+      <h3>Розмітка за допомогою блоків (float) — варіант 5</h3>
+      <p>Схема: шапка (1) з логотипом, чотири колонки (2, 3, 4, 5), підвал (6). Колонки — <code class="t">div</code> з <code class="t">float: left</code>; після них обтікання скасовується псевдоелементом <code class="t">.clearfix::after { clear: both; }</code>.</p>
+      <h4>Фіксована блокова верстка</h4>
+      <p>Контейнер <code class="t">960px</code>, колонки <code class="t">180 + 220 + 340 + 220 = 960px</code>.</p>
+      <figure><img src="images/l3-float-fixed.jpg" alt="Рис. 4. Варіант 5 — фіксована блокова верстка" loading="lazy"><figcaption>Рис. 4. Варіант 5 — фіксована блокова верстка</figcaption></figure>
+      <p><a href="lab3/float-fixed.html" target="_blank">Відкрити сторінку «Фіксована блокова» ↗</a></p>
+      <span class="code-label">HTML</span><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;uk&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Варіант 5 — фіксована блокова верстка (float)&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;layouts.css&quot;&gt;
+  &lt;style&gt;
+    /* Фіксований контейнер 960px, колонки — плаваючі блоки з шириною в px */
+    .container { width: 960px; margin: 20px auto; }
+    .header, .footer { height: 60px; padding: 0 16px; line-height: 60px; }
+    .col { float: left; height: 420px; padding: 14px; box-sizing: border-box; }
+    .c2 { width: 180px; }
+    .c3 { width: 220px; }
+    .c4 { width: 340px; }
+    .c5 { width: 220px; }
+    .clearfix::after { content: &quot;&quot;; display: block; clear: both; }   /* скасування обтікання */
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;div class=&quot;header yellow&quot;&gt;&lt;span class=&quot;logo-box&quot;&gt;GadgetMarket&lt;/span&gt; &lt;span class=&quot;num&quot; style=&quot;float:right&quot;&gt;1&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;clearfix&quot;&gt;
+      &lt;div class=&quot;col c2 blue&quot;&gt;&lt;span class=&quot;num&quot;&gt;2&lt;/span&gt;&lt;h3&gt;Меню&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Каталог&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Ціни&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Доставка&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+      &lt;div class=&quot;col c3 red&quot;&gt;&lt;span class=&quot;num&quot;&gt;3&lt;/span&gt;&lt;h3&gt;Акції&lt;/h3&gt;&lt;p&gt;−20% на ноутбуки&lt;/p&gt;&lt;p&gt;Промокод FIOT2026&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;col c4 white&quot;&gt;&lt;span class=&quot;num&quot;&gt;4&lt;/span&gt;&lt;h2&gt;Основний вміст&lt;/h2&gt;&lt;p&gt;Фіксована блокова верстка: чотири колонки — плаваючі блоки (float: left) з шириною в пікселях, разом 960px.&lt;/p&gt;&lt;p&gt;Після колонок обтікання скасовується (clearfix), щоб підвал опустився вниз.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;col c5 red&quot;&gt;&lt;span class=&quot;num&quot;&gt;5&lt;/span&gt;&lt;h3&gt;Новини&lt;/h3&gt;&lt;p&gt;Нові смартфони вже в наявності.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;footer yellow&quot;&gt;&lt;span class=&quot;num&quot;&gt;6&lt;/span&gt; &amp;copy; 2026 GadgetMarket&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+      <h4>Гумова блокова верстка</h4>
+      <p>Контейнер <code class="t">96%</code>, колонки <code class="t">18% + 22% + 38% + 22% = 100%</code>.</p>
+      <figure><img src="images/l3-float-fluid.jpg" alt="Рис. 5. Варіант 5 — гумова блокова верстка" loading="lazy"><figcaption>Рис. 5. Варіант 5 — гумова блокова верстка</figcaption></figure>
+      <p><a href="lab3/float-fluid.html" target="_blank">Відкрити сторінку «Гумова блокова» ↗</a></p>
+      <span class="code-label css">CSS</span><pre><code>/* Гумовий контейнер, ширини плаваючих колонок у відсотках (разом 100%) */
+    .container { width: 96%; margin: 20px auto; }
+    .header, .footer { height: 60px; padding: 0 16px; line-height: 60px; }
+    .col { float: left; height: 420px; padding: 14px; box-sizing: border-box; }
+    .c2 { width: 18%; }
+    .c3 { width: 22%; }
+    .c4 { width: 38%; }
+    .c5 { width: 22%; }
+    .clearfix::after { content: &quot;&quot;; display: block; clear: both; }   /* скасування обтікання */</code></pre>
+      <h4>Спільні стилі кольорових блоків (layouts.css)</h4>
+      <span class="code-label css">CSS</span><pre><code>/* Спільні кольори для завдання №2 (за схемою варіантів) */
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #e5e7eb; color: #111827; }
+.yellow { background: #fbbf24; }
+.blue   { background: #2563eb; color: #fff; }
+.red    { background: #ef4444; color: #fff; }
+.white  { background: #ffffff; }
+.num    { font-size: 22px; font-weight: bold; opacity: .6; }
+.logo-box { display: inline-block; width: 180px; height: 34px; background: #fff; border: 2px solid #111; vertical-align: middle; text-align: center; line-height: 34px; color: #111; font-weight: bold; }
+h1, h2, h3 { margin: 0 0 8px; }
+p { margin: 0 0 8px; line-height: 1.45; }
+ul { margin: 0; padding-left: 18px; }
+.blue a { color: #fff; }
+</code></pre>
+    </section>
+
+    <section class="panel" id="task3">
+      <h2>Завдання №3. Flexbox — варіант 7</h2>
+      <p>Сторінка «Програма курсу React» зверстана технологією <b>Flexbox</b>. Кожен блок — flex-контейнер:</p>
+      <table class="th">
+        <tr><th>Блок</th><th>Flexbox-рішення</th></tr>
+        <tr><td>Навігація</td><td><code class="t">display: flex; gap</code>; вибір міста <code class="t">flex: 1</code> займає залишок рядка</td></tr>
+        <tr><td>Заголовок курсу</td><td><code class="t">flex-direction: column; align-items: center</code></td></tr>
+        <tr><td>Програма</td><td>3 колонки: «40 годин» <code class="t">flex: 0 0 230px</code>, список тем <code class="t">flex: 1; flex-direction: column</code>, права колонка <code class="t">justify-content: space-between</code> (водяний знак угорі, кнопка внизу)</td></tr>
+        <tr><td>Тарифи</td><td>картки <code class="t">flex: 1 1 0</code> — рівні частки; всередині <code class="t">flex-direction: column</code> і <code class="t">margin-top: auto</code> притискає ціну й кнопку донизу</td></tr>
+        <tr><td>Банер</td><td><code class="t">justify-content: space-between; align-items: center; flex-wrap: wrap</code></td></tr>
+        <tr><td>Курс QA</td><td>текст <code class="t">flex: 1 1 60%</code> + ілюстрація <code class="t">flex: 1 1 40%</code>; на смартфоні <code class="t">flex-direction: column</code></td></tr>
+      </table>
+      <figure><img src="images/l3-flexbox.jpg" alt="Рис. 6. Варіант 7 — сторінка, зверстана Flexbox (десктоп)" loading="lazy"><figcaption>Рис. 6. Варіант 7 — сторінка, зверстана Flexbox (десктоп)</figcaption></figure>
+      <figure><img src="images/l3-flexbox-mob.jpg" alt="Рис. 7. Варіант 7 — мобільна версія (390px)" loading="lazy"><figcaption>Рис. 7. Варіант 7 — мобільна версія (390px)</figcaption></figure>
+      <p><a href="lab3/flexbox.html" target="_blank">Відкрити сторінку «Flexbox — варіант 7» ↗</a></p>
+      <span class="code-label">HTML</span><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;uk&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Варіант 7 — Програма курсу React (Flexbox)&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&amp;display=swap&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;flexbox.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;!-- ===== 1. Навігація ===== --&gt;
+  &lt;header class=&quot;topbar&quot;&gt;
+    &lt;nav class=&quot;topnav&quot;&gt;
+      &lt;a href=&quot;#&quot; class=&quot;tn-item&quot;&gt;Форми навчання&lt;/a&gt;
+      &lt;a href=&quot;#&quot; class=&quot;tn-item&quot;&gt;Заходи&lt;/a&gt;
+      &lt;a href=&quot;#&quot; class=&quot;tn-item&quot;&gt;Про Академію&lt;/a&gt;
+      &lt;a href=&quot;#&quot; class=&quot;tn-item&quot;&gt;Контакти&lt;/a&gt;
+      &lt;label class=&quot;tn-city&quot;&gt;
+        &lt;select aria-label=&quot;Місто&quot;&gt;
+          &lt;option&gt;Київ&lt;/option&gt;&lt;option&gt;Львів&lt;/option&gt;&lt;option&gt;Одеса&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/label&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;!-- ===== 2. Програма курсу ===== --&gt;
+    &lt;section class=&quot;program&quot;&gt;
+      &lt;div class=&quot;program-head&quot;&gt;
+        &lt;p class=&quot;kicker&quot;&gt;Програма курсу&lt;/p&gt;
+        &lt;h1&gt;REACT&lt;/h1&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;program-body&quot;&gt;
+        &lt;div class=&quot;hours&quot;&gt;
+          &lt;div class=&quot;hours-num&quot;&gt;&lt;span class=&quot;outline&quot;&gt;40&lt;/span&gt;&lt;span class=&quot;solid&quot;&gt;40&lt;/span&gt;&lt;/div&gt;
+          &lt;p class=&quot;hours-word&quot;&gt;ГОДИН&lt;/p&gt;
+          &lt;p class=&quot;hours-text&quot;&gt;Опануй React за 20 занять&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;ol class=&quot;topics&quot;&gt;
+          &lt;li class=&quot;active&quot;&gt;&lt;span class=&quot;idx&quot;&gt;01&lt;/span&gt;Встановлення React&lt;/li&gt;
+          &lt;li&gt;&lt;span class=&quot;idx&quot;&gt;02&lt;/span&gt;Класові компоненти&lt;/li&gt;
+          &lt;li&gt;&lt;span class=&quot;idx&quot;&gt;03&lt;/span&gt;State &amp;amp; Props&lt;/li&gt;
+          &lt;li&gt;&lt;span class=&quot;idx&quot;&gt;04&lt;/span&gt;Data forwarding &amp;amp; props drilling&lt;/li&gt;
+          &lt;li&gt;&lt;span class=&quot;idx&quot;&gt;05&lt;/span&gt;Lifecycle hooks&lt;/li&gt;
+          &lt;li&gt;&lt;span class=&quot;idx&quot;&gt;06&lt;/span&gt;Функціональні компоненти&lt;/li&gt;
+          &lt;li&gt;&lt;span class=&quot;idx&quot;&gt;07&lt;/span&gt;Routing&lt;/li&gt;
+          &lt;li&gt;&lt;span class=&quot;idx&quot;&gt;08&lt;/span&gt;Hooks&lt;/li&gt;
+          &lt;li&gt;&lt;span class=&quot;idx&quot;&gt;09&lt;/span&gt;Redux&lt;/li&gt;
+        &lt;/ol&gt;
+
+        &lt;div class=&quot;program-side&quot;&gt;
+          &lt;div class=&quot;watermark&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;OWU&lt;/span&gt;&lt;span&gt;REACT&lt;/span&gt;&lt;/div&gt;
+          &lt;a href=&quot;#&quot; class=&quot;btn btn-yellow&quot;&gt;Записатись на курс&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ===== 3. Тарифи ===== --&gt;
+    &lt;section class=&quot;pricing&quot;&gt;
+      &lt;span class=&quot;ribbon&quot;&gt;Стаціонар&lt;/span&gt;
+      &lt;div class=&quot;plans&quot;&gt;
+        &lt;article class=&quot;plan&quot;&gt;
+          &lt;h3&gt;Minimal&lt;/h3&gt;
+          &lt;ul class=&quot;features&quot;&gt;
+            &lt;li&gt;40 годин&lt;/li&gt;&lt;li&gt;2 місяці&lt;/li&gt;&lt;li&gt;12 годин в тиждень&lt;/li&gt;&lt;li&gt;Розтермінування до 24 міс.&lt;/li&gt;
+            &lt;li class=&quot;off&quot;&gt;Безкоштовне повторне проходження курсу&lt;/li&gt;&lt;li class=&quot;off&quot;&gt;Особистий ментор&lt;/li&gt;
+          &lt;/ul&gt;
+          &lt;div class=&quot;plan-bottom&quot;&gt;
+            &lt;p class=&quot;old&quot;&gt;17 000 грн&lt;/p&gt;
+            &lt;p class=&quot;price&quot;&gt;8 500 грн&lt;/p&gt;
+            &lt;p class=&quot;seats&quot;&gt;3 вільних місця&lt;/p&gt;
+            &lt;a href=&quot;#&quot; class=&quot;btn btn-yellow btn-sm&quot;&gt;Записатись на курс&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/article&gt;
+
+        &lt;article class=&quot;plan plan--pro&quot;&gt;
+          &lt;h3&gt;Pro&lt;/h3&gt;
+          &lt;ul class=&quot;features&quot;&gt;
+            &lt;li&gt;40 годин&lt;/li&gt;&lt;li&gt;2 місяці&lt;/li&gt;&lt;li&gt;12 годин в тиждень&lt;/li&gt;&lt;li&gt;Розтермінування до 24 міс.&lt;/li&gt;
+            &lt;li&gt;Безкоштовне повторне проходження курсу&lt;/li&gt;&lt;li&gt;Особистий ментор&lt;/li&gt;
+          &lt;/ul&gt;
+          &lt;div class=&quot;plan-bottom&quot;&gt;
+            &lt;p class=&quot;old&quot;&gt;25 000 грн&lt;/p&gt;
+            &lt;p class=&quot;price&quot;&gt;12 500 грн&lt;/p&gt;
+            &lt;p class=&quot;seats&quot;&gt;3 вільних місця&lt;/p&gt;
+            &lt;a href=&quot;#&quot; class=&quot;btn btn-yellow btn-sm&quot;&gt;Записатись на курс&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/article&gt;
+
+        &lt;article class=&quot;plan&quot;&gt;
+          &lt;h3&gt;Індивідуально&lt;/h3&gt;
+          &lt;p class=&quot;plan-text&quot;&gt;Об&#x27;єм, навантаження, тривалість визначаються індивідуально для кожного студента його персональним ментором.&lt;/p&gt;
+          &lt;div class=&quot;plan-bottom&quot;&gt;
+            &lt;p class=&quot;old&quot;&gt;100 000 грн&lt;/p&gt;
+            &lt;p class=&quot;price&quot;&gt;51 000 грн&lt;/p&gt;
+            &lt;p class=&quot;seats&quot;&gt;1 вільне місце&lt;/p&gt;
+            &lt;a href=&quot;#&quot; class=&quot;btn btn-yellow btn-sm&quot;&gt;Записатись на курс&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/article&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ===== 4. Банер «Навчайся зараз» ===== --&gt;
+    &lt;section class=&quot;banner&quot;&gt;
+      &lt;div class=&quot;banner-text&quot;&gt;
+        &lt;p class=&quot;banner-kicker&quot;&gt;Навчайся зараз&lt;/p&gt;
+        &lt;h2&gt;Сплачуй потім&lt;/h2&gt;
+        &lt;p class=&quot;banner-small&quot;&gt;розтермінування платежів до 24 місяців.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;a href=&quot;#&quot; class=&quot;btn btn-yellow&quot;&gt;Дізнатись деталі&lt;/a&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ===== 5. Курс QA ===== --&gt;
+    &lt;section class=&quot;qa&quot;&gt;
+      &lt;div class=&quot;qa-text&quot;&gt;
+        &lt;span class=&quot;qa-bg&quot; aria-hidden=&quot;true&quot;&gt;QA/QC&lt;/span&gt;
+        &lt;h2&gt;Комплексний курс&lt;br&gt;тестування QA&lt;/h2&gt;
+        &lt;p class=&quot;qa-lead&quot;&gt;Такого крутого курсу тестування ще не було!&lt;/p&gt;
+        &lt;p&gt;Найбільший та найкращий курс тестування в Україні. Гарантія працевлаштування. Найбільший набір технологій.&lt;/p&gt;
+        &lt;a href=&quot;#&quot; class=&quot;btn btn-blue&quot;&gt;Забронювати місце&lt;/a&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;qa-visual&quot;&gt;
+        &lt;!-- Ілюстрація замість фото: стилізований ментор --&gt;
+        &lt;svg viewBox=&quot;0 0 320 340&quot; class=&quot;mentor&quot; role=&quot;img&quot; aria-label=&quot;Ілюстрація ментора&quot;&gt;
+          &lt;g fill=&quot;none&quot; stroke=&quot;#2f80ed&quot; stroke-width=&quot;2&quot; opacity=&quot;.55&quot;&gt;
+            &lt;circle cx=&quot;160&quot; cy=&quot;170&quot; r=&quot;70&quot;/&gt;&lt;circle cx=&quot;160&quot; cy=&quot;170&quot; r=&quot;100&quot;/&gt;&lt;circle cx=&quot;160&quot; cy=&quot;170&quot; r=&quot;130&quot;/&gt;
+          &lt;/g&gt;
+          &lt;circle cx=&quot;160&quot; cy=&quot;120&quot; r=&quot;46&quot; fill=&quot;#f2c9a5&quot;/&gt;
+          &lt;path d=&quot;M114 112c0-34 20-52 46-52s46 18 46 52c-12-14-30-20-46-20s-34 6-46 20z&quot; fill=&quot;#7c4a2d&quot;/&gt;
+          &lt;path d=&quot;M70 340c4-90 40-140 90-140s86 50 90 140z&quot; fill=&quot;#ffffff&quot; stroke=&quot;#cbd5e1&quot; stroke-width=&quot;2&quot;/&gt;
+          &lt;path d=&quot;M96 290c30-26 98-26 128 0l-10 26H106z&quot; fill=&quot;#f2c9a5&quot;/&gt;
+          &lt;rect x=&quot;132&quot; y=&quot;232&quot; width=&quot;56&quot; height=&quot;40&quot; rx=&quot;6&quot; fill=&quot;#93c5fd&quot;/&gt;
+        &lt;/svg&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+      <span class="code-label css">CSS</span><pre><code>/* =========================================================
+   Варіант 7 — сторінка «Програма курсу React»
+   Вся розкладка виконана технологією FLEXBOX
+   ========================================================= */
+:root {
+  --blue: #3399ff;
+  --blue-dark: #2f80ed;
+  --yellow: #ffe500;
+  --orange: #ff9a1f;
+  --ink: #1a1a1a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: &quot;Montserrat&quot;, Arial, sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+main { max-width: 1100px; margin: 0 auto; }
+a { text-decoration: none; color: inherit; }
+
+/* ---------- Кнопки ---------- */
+.btn {
+  display: inline-flex;              /* flex для центрування тексту */
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 2.4rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 2px;
+  transition: transform .15s, filter .15s;
+}
+.btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.btn-yellow { background: var(--yellow); color: var(--ink); }
+.btn-blue { background: var(--blue-dark); color: #fff; }
+.btn-sm { padding: 0.5rem 1.5rem; font-size: 0.7rem; }
+
+/* ---------- 1. Навігація ---------- */
+.topbar { max-width: 1100px; margin: 1rem auto 0; }
+
+.topnav {
+  display: flex;                     /* пункти в рядок */
+  gap: 0.6rem;
+  align-items: stretch;
+}
+
+.tn-item {
+  display: flex;
+  align-items: center;
+  padding: 0.6rem 0.9rem;
+  background: #111;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+.tn-item:hover { background: #333; }
+
+.tn-city { flex: 1; display: flex; }   /* займає решту місця */
+.tn-city select {
+  flex: 1;
+  background: #222;
+  color: #fff;
+  border: 0;
+  font: 600 1.05rem &quot;Montserrat&quot;, sans-serif;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+/* ---------- 2. Програма ---------- */
+.program { padding: 2.5rem 1rem; }
+
+.program-head {
+  display: flex;
+  flex-direction: column;            /* підзаголовок над заголовком */
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+.kicker { color: var(--orange); font-weight: 800; text-transform: uppercase; letter-spacing: .5px; }
+.program-head h1 { font-size: 2.2rem; font-weight: 900; }
+
+.program-body {
+  display: flex;                     /* три колонки */
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 2rem;
+}
+
+.hours { flex: 0 0 230px; display: flex; flex-direction: column; justify-content: center; }
+.hours-num { position: relative; height: 130px; }
+.hours-num .outline {
+  position: absolute; left: 0; top: 0;
+  font-size: 8rem; font-weight: 900; line-height: 1;
+  color: transparent; -webkit-text-stroke: 2px var(--orange);
+}
+.hours-num .solid {
+  position: absolute; left: 3.3rem; top: 3.6rem;
+  font-size: 4.2rem; font-weight: 900; line-height: 1;
+  color: var(--orange);
+}
+.hours-word { font-size: 1.8rem; font-weight: 900; color: #fff; -webkit-text-stroke: 1.5px #333; margin: 0.5rem 0 1rem 1rem; }
+.hours-text { font-weight: 800; text-transform: uppercase; font-size: 1rem; }
+
+.topics {
+  flex: 1;
+  list-style: none;
+  display: flex;
+  flex-direction: column;            /* пункти програми стовпчиком */
+  gap: 0.95rem;
+}
+.topics li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  max-width: 13rem;
+  cursor: default;
+  transition: color .2s, transform .2s;
+}
+.topics li:hover, .topics li.active { color: var(--blue-dark); transform: translateX(4px); }
+.topics .idx {
+  writing-mode: vertical-rl; transform: rotate(180deg);   /* вертикальний номер */
+  font-size: 0.6rem; color: #b5b5b5; font-weight: 800;
+}
+.topics li.active .idx { color: var(--blue-dark); }
+
+.program-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;   /* водяний знак угорі, кнопка внизу */
+  align-items: flex-end;
+}
+.watermark {
+  display: flex; flex-direction: column; align-items: flex-end;
+  font-weight: 900; line-height: .9; user-select: none;
+}
+.watermark span:first-child { font-size: 5.5rem; color: #fff; -webkit-text-stroke: 1px #e8eef8; }
+.watermark span:last-child  { font-size: 5.5rem; color: #eaf2fd; }
+
+/* ---------- 3. Тарифи ---------- */
+.pricing {
+  position: relative;
+  background: var(--blue);
+  padding: 2.5rem 3rem 1rem;
+}
+.ribbon {
+  position: absolute; left: 0; top: 0;
+  background: var(--yellow);
+  padding: 0.35rem 3rem 0.35rem 0.6rem;
+  font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+}
+
+.plans {
+  display: flex;                     /* три картки поруч */
+  justify-content: space-between;
+  gap: 2.5rem;
+}
+
+.plan {
+  flex: 1 1 0;                       /* рівні частки */
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 6px;
+  padding: 1rem 1.6rem 0.9rem;
+  min-height: 21rem;
+  transition: transform .2s, box-shadow .2s;
+}
+.plan:hover { transform: translateY(-6px); box-shadow: 0 1rem 2rem rgba(0, 0, 0, .18); }
+.plan h3 { text-align: center; text-transform: uppercase; font-size: 0.75rem; font-weight: 800; margin-bottom: 1rem; }
+
+.features { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+.features li { display: flex; gap: 0.6rem; font-size: 0.65rem; color: #444; }
+.features li::before { content: &quot;✓&quot;; color: #34c759; font-weight: 800; }
+.features li.off { color: #b0b0b0; }
+.features li.off::before { content: &quot;●&quot;; color: #e6efff; }
+.plan-text { font-size: 0.65rem; color: #444; line-height: 1.4; }
+
+.plan-bottom {
+  margin-top: auto;                  /* притиснути низ картки донизу */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+.old { color: var(--blue-dark); font-weight: 800; text-decoration: line-through; text-decoration-color: #ef4444; text-decoration-thickness: 2px; }
+.price { color: var(--blue-dark); font-weight: 800; font-size: 1.05rem; padding-bottom: 0.6rem; border-bottom: 1px solid #eee; width: 100%; text-align: center; }
+.seats { font-size: 0.55rem; color: var(--blue-dark); font-weight: 600; }
+
+/* ---------- 4. Банер ---------- */
+.banner {
+  display: flex;                     /* текст ліворуч, кнопка праворуч */
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  background: var(--blue);
+  margin-top: 1.5rem;
+  padding: 2rem 8rem 1.5rem 3rem;
+}
+.banner-kicker { color: #fff; font-weight: 800; text-transform: uppercase; }
+.banner h2 { font-size: 1.9rem; font-weight: 900; text-transform: uppercase; color: var(--ink); }
+.banner-small { color: #fff; font-size: 0.7rem; font-weight: 700; margin-top: 1rem; }
+
+/* ---------- 5. QA ---------- */
+.qa {
+  display: flex;                     /* текст + ілюстрація */
+  align-items: stretch;
+  margin-top: 0.3rem;
+  border-top: 1px solid #ddd;
+}
+.qa-text {
+  position: relative;
+  flex: 1 1 60%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 3rem 1rem;
+  overflow: hidden;
+}
+.qa-bg { position: absolute; left: -1rem; top: 0; font-size: 9rem; font-weight: 900; color: #f6f6f6; z-index: -1; }
+.qa-text h2 { color: var(--orange); text-transform: uppercase; font-size: 1.1rem; font-weight: 900; }
+.qa-lead { font-weight: 800; }
+.qa-text p { font-size: 0.75rem; max-width: 28rem; text-align: justify; }
+
+.qa-visual {
+  flex: 1 1 40%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  background: linear-gradient(90deg, #fff 0 22%, var(--blue) 22% 100%);
+}
+.mentor { width: 100%; max-width: 320px; height: auto; display: block; }
+
+/* =========================================================
+   Адаптивність сторінки варіанта 7
+   ========================================================= */
+@media (max-width: 900px) {
+  .topnav { flex-wrap: wrap; }
+  .tn-city { flex: 1 1 100%; min-height: 2.6rem; }
+  .program-body { flex-wrap: wrap; }
+  .hours { flex: 1 1 100%; align-items: center; text-align: center; }
+  .program-side { flex: 1 1 100%; align-items: center; gap: 1rem; }
+  .watermark { display: none; }
+  .plans { flex-direction: column; }          /* картки одна під одною */
+  .banner { padding: 2rem; }
+}
+
+@media (max-width: 600px) {
+  .tn-item { flex: 1 1 45%; justify-content: center; font-size: 0.9rem; }
+  .topics li { max-width: none; }
+  .pricing { padding: 2.5rem 1rem 1rem; }
+  .qa { flex-direction: column; }             /* ілюстрація під текстом */
+  .qa-visual { background: var(--blue); }
+}
+</code></pre>
+    </section>
+
+    <section class="panel" id="adaptive">
+      <h2>Адаптивна верстка: десктоп, планшет, смартфон</h2>
+      <p>Обрано три брейкпоінти за типовими ширинами пристроїв (підхід desktop-first: базові стилі — для десктопа, медіа-запити змінюють їх для менших екранів):</p>
+      <table class="th">
+        <tr><th>Версія</th><th>Ширина</th><th>Що змінюється</th></tr>
+        <tr><td><b>Десктоп</b></td><td>≥ 1024px</td><td>повне горизонтальне меню; переваги — 3 колонки; товари — 4 колонки; контейнер до 1000px</td></tr>
+        <tr><td><b>Планшет</b></td><td>768–1023px</td><td>бургер-меню; переваги — 2 колонки (третя на всю ширину); товари — 2 колонки; менші відступи</td></tr>
+        <tr><td><b>Смартфон</b></td><td>≤ 767px</td><td>бургер-меню; переваги — 1 колонка; товари — 2 колонки (≤380px — 1); таблиця з горизонтальною прокруткою; менші шрифти; банер до 30vh</td></tr>
+      </table>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+        <div style="flex:1 1 300px"><figure><img src="images/l3-tab-top.jpg" alt="Рис. 8. Планшетна версія (820px)" loading="lazy"><figcaption>Рис. 8. Планшетна версія (820px)</figcaption></figure></div>
+        <div style="flex:0 1 200px"><figure><img src="images/l3-mob-top.jpg" alt="Рис. 9. Мобільна версія (390px)" loading="lazy"><figcaption>Рис. 9. Мобільна версія (390px)</figcaption></figure></div>
+        <div style="flex:0 1 200px"><figure><img src="images/l3-mob-menu.jpg" alt="Рис. 10. Відкрите бургер-меню" loading="lazy"><figcaption>Рис. 10. Відкрите бургер-меню</figcaption></figure></div>
+      </div>
+      <span class="code-label css">CSS</span><pre><code>/* ---------- Брейкпоінти ----------
+   Десктоп:  ≥ 1024px  (базові стилі вище)
+   Планшет:  768px – 1023px
+   Смартфон: ≤ 767px
+   ---------------------------------- */
+
+/* ПЛАНШЕТ — логічний оператор and: обидві умови мають виконуватись */
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  .header { padding: 0.75rem 1.25rem; }
+  .menu a { padding: 0.35rem 0.6rem; font-size: 0.9rem; }
+  .features { grid-template-columns: repeat(2, 1fr); }
+  .features .feature:last-child { grid-column: 1 / -1; }   /* третя картка на всю ширину */
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* БУРГЕР-МЕНЮ (планшет і смартфон) — оператор «,» (або): екран ≤ 1023px АБО невисокий альбомний телефон */
+@media (max-width: 1023px), (orientation: landscape) and (max-height: 500px) {
+  .burger { display: flex; }
+
+  .nav {
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    background: #fff;
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, .12);
+    max-height: 0;                       /* меню згорнуте */
+    overflow: hidden;
+    transition: max-height .4s ease;     /* плавне відкриття */
+  }
+
+  .nav.is-open { max-height: 80vh; }
+
+  .menu { flex-direction: column; padding: 0.5rem 1rem 1rem; gap: 0; }
+  .menu a { padding: 0.8rem 1rem; border-radius: 0.6rem; }
+}
+
+/* СМАРТФОН */
+@media only screen and (max-width: 767px) {
+  .header { padding: 0.6rem 1rem; }
+  .logo span { font-size: 1.15rem; }
+  main { width: calc(100% - 1.5rem); }
+  section { padding: 1.1rem; border-radius: 0.75rem; }
+  .features, .cards { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+  .card figcaption { font-size: 0.8rem; }
+  #promo-title { font-size: 1.2rem; letter-spacing: 1px; }
+  .hero img { max-height: 30vh; }
+  .footer { background-image: none; }
+}
+
+/* ДУЖЕ ВУЗЬКІ ЕКРАНИ — товари в одну колонку */
+@media (max-width: 380px) {
+  .cards { grid-template-columns: 1fr; }
+}
+
+/* Оператор not: стилі для всього, крім друку */
+@media not print {
+  .header { position: sticky; top: 0; }
+}
+
+/* Друк: прибираємо меню та анімації */
+@media print {
+  .burger, .nav, .hero, #promo { display: none; }
+  .reveal { opacity: 1; transform: none; }
+  section { box-shadow: none; border: 1px solid #ccc; }
+}</code></pre>
+    </section>
+
+    <section class="panel" id="logic">
+      <h2>Логічні оператори в медіа-запитах</h2>
+      <table class="th">
+        <tr><th>Оператор</th><th>Значення</th><th>Приклад з проєкту</th></tr>
+        <tr><td><code class="t">and</code></td><td>усі умови мають виконуватись</td><td><code class="t">@media screen and (min-width: 768px) and (max-width: 1023px)</code> — планшет</td></tr>
+        <tr><td><code class="t">,</code> (або)</td><td>достатньо однієї умови зі списку</td><td><code class="t">@media (max-width: 1023px), (orientation: landscape) and (max-height: 500px)</code> — бургер-меню</td></tr>
+        <tr><td><code class="t">not</code></td><td>заперечення всього запиту</td><td><code class="t">@media not print { .header { position: sticky; } }</code></td></tr>
+        <tr><td><code class="t">only</code></td><td>приховує правило від старих браузерів</td><td><code class="t">@media only screen and (max-width: 767px)</code> — смартфон</td></tr>
+      </table>
+      <p>Також використано медіа-ознаки <code class="t">orientation</code>, <code class="t">max-height</code>, <code class="t">prefers-reduced-motion</code> (вимкнення анімацій за налаштуваннями ОС) та тип <code class="t">print</code>.</p>
+    </section>
+
+    <section class="panel" id="report-media">
+      <h2>Медіа-запити звітного HTML-документа</h2>
+      <p>Звіт також адаптивний: на ноутбуках зменшується бічна навігація, на планшетах і смартфонах вона перетворюється на горизонтальну стрічку з прокруткою, на телефоні боком ховається фото, а при друці виводяться всі розділи без навігації. Спробуйте змінити ширину вікна.</p>
+      <span class="code-label css">CSS</span><pre><code>/* ===== ЛР №3: медіа-запити звітного документа ===== */
+
+/* Ноутбук / планшет у альбомній орієнтації: вужча бічна навігація */
+@media screen and (min-width: 861px) and (max-width: 1100px) {
+  .layout { grid-template-columns: 240px 1fr; gap: 16px; padding: 10px 18px 36px; }
+  nav.side a { font-size: 13px; padding: 11px 16px; }
+  nav.side a.sub { margin-left: 24px; font-size: 11px; }
+  header h1 { font-size: 21px; }
+}
+
+/* Планшет і смартфон: навігація стає горизонтальною стрічкою, що гортається */
+@media (max-width: 860px) {
+  nav.side {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scroll-snap-type: x mandatory;
+  }
+  nav.side a, nav.side a.sub { flex: 0 0 auto; margin-left: 0; scroll-snap-align: start; white-space: nowrap; }
+  .lab { padding: 8px 10px; font-size: 12px; }
+}
+
+/* Смартфон: менші заголовки та код */
+@media only screen and (max-width: 480px) {
+  header { padding: 18px 14px 6px; }
+  header h1 { font-size: 17px; }
+  .panel h2 { font-size: 21px; }
+  pre { font-size: 11.5px; padding: 12px; }
+  .photo { width: 90px; height: 108px; }
+}
+
+/* Невисокий екран в альбомній орієнтації (телефон боком) — логічні and + , */
+@media (orientation: landscape) and (max-height: 500px), (max-width: 360px) {
+  header .photo { display: none; }
+}
+
+/* Користувачі з увімкненим «зменшенням руху» */
+@media (prefers-reduced-motion: reduce) {
+  .panel { animation: none; }
+  .lab, nav.side a { transition: none; }
+}
+
+/* Друк звіту: без навігації, всі розділи один за одним */
+@media print {
+  body { background: #fff; }
+  .labs, nav.side, footer { display: none; }
+  .layout { display: block; padding: 0; }
+  .content { box-shadow: none; border: 0; }
+  .panel { display: block !important; page-break-inside: avoid; }
+  pre { max-height: none; white-space: pre-wrap; }
+}</code></pre>
+    </section>
+
+    <section class="panel" id="vysnovky">
+      <h2>Висновки до ЛР №3</h2>
+      <p><b>Завдання №1.</b> Макет власного сайту GadgetMarket переведено з фіксованого на адаптивний комбінований: гумовий контейнер з обмеженням максимальної ширини, відносні одиниці (rem, em, %, vw, vh, clamp) та медіа-запити. Сайт має семантичні шапку, основний блок і підвал, логічну файлову структуру (css/, js/, images/), бургер-меню з плавним відкриттям, анімацію появи секцій та ефекти наведення.</p>
+      <p><b>Завдання №2.</b> Виконано табличну верстку (варіант 4) та блокову верстку на плаваючих елементах (варіант 5) у фіксованому та гумовому варіантах. Фіксована верстка передбачувана, але погано виглядає на малих і великих екранах; гумова заповнює весь екран, але потребує обмежень ширини. Таблична верстка проста, але семантично некоректна й важко адаптується; float-верстка гнучкіша, але вимагає clearfix і точного розрахунку ширин.</p>
+      <p><b>Завдання №3.</b> Сторінку варіанта 7 зверстано на Flexbox: вирівнювання, розподіл простору (flex-grow/shrink/basis), зміна напрямку осі та перенесення рядків дозволили побудувати складний макет без float і таблиць та легко адаптувати його під мобільні пристрої.</p>
+      <p><b>Адаптивність.</b> Для брейкпоінтів 1024px і 768px створено десктопну, планшетну та мобільну версії; застосовано логічні оператори <code class="t">and</code>, <code class="t">,</code>, <code class="t">not</code>, <code class="t">only</code>. Медіа-запити додано і до звітного HTML-документа.</p>
+    </section>
+
+    <section class="panel" id="pytannya">
+      <h2>Контрольні питання</h2>
+      <h4>1. На яких трьох базових концепціях засновані всі методики верстки засобами CSS?</h4>
+      <p><b>Позиціонування</b> (властивість <code class="t">position</code>: static, relative, absolute, fixed, sticky), <b>плаваючі елементи</b> (<code class="t">float</code> та <code class="t">clear</code>) і <b>блокова модель</b> (box model: content, padding, border, margin; властивість <code class="t">display</code>). Сучасні Flexbox і Grid побудовані на розвитку <code class="t">display</code>.</p>
+      <h4>2. Фіксований тип макета</h4>
+      <p>Ширина задається в пікселях і не залежить від вікна. <b>Переваги:</b> передбачуваний вигляд, простота розробки, контроль довжини рядка. <b>Недоліки:</b> горизонтальна прокрутка на малих екранах, порожні поля на широких, не підходить для мобільних.</p>
+      <h4>3. Гумовий тип макета</h4>
+      <p>Ширини задаються у відсотках від вікна. <b>Переваги:</b> заповнює весь екран, немає прокрутки. <b>Недоліки:</b> на широких моніторах рядки задовгі, на вузьких — колонки занадто вузькі; складно контролювати зображення.</p>
+      <h4>4. Еластичний тип макета</h4>
+      <p>Розміри задаються в <code class="t">em</code>/<code class="t">rem</code> і залежать від розміру шрифту. <b>Переваги:</b> пропорційне масштабування при зміні шрифту користувачем, комфортна довжина рядка. <b>Недоліки:</b> може не вміститися в екран при великому шрифті, складніші розрахунки.</p>
+      <h4>5. Адаптивний тип макета</h4>
+      <p>Макет підлаштовується під пристрій за допомогою медіа-запитів (окремі стилі для різних ширин). <b>Переваги:</b> зручність на будь-якому пристрої, одна кодова база, SEO. <b>Недоліки:</b> більше коду та тестування, складніший дизайн.</p>
+      <h4>6. Комбінований тип макета</h4>
+      <p>Поєднання кількох підходів, напр. фіксована бічна колонка + гумова основна, або гумовий контейнер з <code class="t">max-width</code> + медіа-запити. <b>Переваги:</b> гнучкість і контроль, бере плюси різних типів. <b>Недоліки:</b> складніше проєктувати та підтримувати.</p>
+      <h4>7. Як створити веб-сторінку з розміткою за допомогою таблиці?</h4>
+      <p>Уся сторінка поміщається в <code class="t">&lt;table&gt;</code>: шапка і підвал — рядки з однією коміркою <code class="t">colspan</code> на всю ширину, середній рядок — комірки-колонки (<code class="t">&lt;td&gt;</code>). Ширини задаються в px (фіксована) або % (гумова) через CSS <code class="t">width</code>; <code class="t">border-collapse</code>, <code class="t">vertical-align: top</code>. Див. завдання №2, варіант 4.</p>
+      <h4>8. Як створити веб-сторінку з розміткою за допомогою плаваючих блоків?</h4>
+      <p>Створюється контейнер <code class="t">&lt;div&gt;</code> з шириною (px або %), усередині — шапка, колонки з <code class="t">float: left</code> і заданою шириною (сума = ширині контейнера, з урахуванням <code class="t">box-sizing: border-box</code>) та підвал з <code class="t">clear: both</code> або clearfix-обгорткою. Див. завдання №2, варіант 5.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer>&copy; 2026 Киращук Микола Петрович, КПІ ім. Ігоря Сікорського, ФІОТ</footer>
+</body>
+</html>

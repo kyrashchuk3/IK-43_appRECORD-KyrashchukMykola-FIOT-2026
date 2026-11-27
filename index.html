@@ -20,7 +20,7 @@
   </div>
 </header>
 
-<nav class="labs"><a class="lab active" href="index.html">Лабораторна<br>робота №1</a><a class="lab " href="lab2.html">Лабораторна<br>робота №2</a><a class="lab disabled" href="#">Лабораторна<br>робота №3</a><a class="lab disabled" href="#">Лабораторна<br>робота №4</a><a class="lab disabled" href="#">Лабораторна<br>робота №5</a><a class="lab disabled" href="#">Лабораторна<br>робота №6</a><a class="lab disabled" href="#">Лабораторна<br>робота №7</a><a class="lab disabled" href="#">Лабораторна<br>робота №8</a><a class="lab disabled" href="#">Лабораторна<br>робота №9</a><a class="lab extra" href="resume.html">Резюме</a></nav>
+<nav class="labs"><a class="lab active" href="index.html">Лабораторна<br>робота №1</a><a class="lab " href="lab2.html">Лабораторна<br>робота №2</a><a class="lab " href="lab3.html">Лабораторна<br>робота №3</a><a class="lab disabled" href="#">Лабораторна<br>робота №4</a><a class="lab disabled" href="#">Лабораторна<br>робота №5</a><a class="lab disabled" href="#">Лабораторна<br>робота №6</a><a class="lab disabled" href="#">Лабораторна<br>робота №7</a><a class="lab disabled" href="#">Лабораторна<br>робота №8</a><a class="lab disabled" href="#">Лабораторна<br>робота №9</a><a class="lab extra" href="resume.html">Резюме</a></nav>
 
 <div class="layout">
   <nav class="side">
@@ -161,7 +161,8 @@
     <!-- ===== ТАБЛИЦЯ ===== -->
     <section class="panel" id="table">
       <h2>HTML-код таблиці</h2>
-      <pre><code>&lt;table class=&quot;price-table&quot; border=&quot;1&quot; cellpadding=&quot;8&quot; cellspacing=&quot;0&quot;&gt;
+      <pre><code>&lt;div class=&quot;table-wrap&quot;&gt;
+&lt;table class=&quot;price-table&quot; border=&quot;1&quot; cellpadding=&quot;8&quot; cellspacing=&quot;0&quot;&gt;
   &lt;caption&gt;Таблиця 1. Характеристики та ціни популярних товарів&lt;/caption&gt;
   &lt;thead&gt;
     &lt;tr&gt;
@@ -209,7 +210,8 @@
       &lt;td colspan=&quot;5&quot;&gt;* Ціни дійсні до 30.11.2026&lt;/td&gt;
     &lt;/tr&gt;
   &lt;/tfoot&gt;
-&lt;/table&gt;</code></pre>
+&lt;/table&gt;
+&lt;/div&gt;</code></pre>
       <figure>
         <img src="images/table.jpg" alt="Скріншот таблиці порівняння товарів">
         <figcaption>Рис. 1. Скріншот таблиці на головній сторінці WEB-застосунку</figcaption>
@@ -460,7 +462,8 @@
   &lt;title&gt;GadgetMarket — інтернет-магазин електроніки&lt;/title&gt;
   &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
   &lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&amp;family=Roboto+Slab:wght@400;700&amp;display=swap&quot;&gt;
-  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;
+  &lt;script src=&quot;js/main.js&quot; defer&gt;&lt;/script&gt;
 &lt;/head&gt;
 &lt;body&gt;
 
@@ -470,7 +473,11 @@
       &lt;img src=&quot;images/logo.svg&quot; alt=&quot;Логотип GadgetMarket&quot; width=&quot;48&quot; height=&quot;48&quot;&gt;
       &lt;span&gt;GadgetMarket&lt;/span&gt;
     &lt;/a&gt;
-    &lt;nav&gt;
+    &lt;!-- L3-BURGER-START --&gt;
+    &lt;button class=&quot;burger&quot; id=&quot;burger&quot; aria-label=&quot;Відкрити меню&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;main-nav&quot;&gt;
+      &lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;nav class=&quot;nav&quot; id=&quot;main-nav&quot;&gt;
       &lt;ul class=&quot;menu&quot;&gt;
         &lt;li&gt;&lt;a href=&quot;#catalog&quot;&gt;Каталог&lt;/a&gt;&lt;/li&gt;
         &lt;li&gt;&lt;a href=&quot;#products&quot;&gt;Товари&lt;/a&gt;&lt;/li&gt;
@@ -481,6 +488,7 @@
         &lt;li&gt;&lt;a href=&quot;https://github.com/kyrashchuk3/IK-43_appWEB-KyrashchukMykola-FIOT-2026&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;GitHub&lt;/a&gt;&lt;/li&gt;
       &lt;/ul&gt;
     &lt;/nav&gt;
+    &lt;!-- L3-BURGER-END --&gt;
   &lt;/header&gt;
 
   &lt;main&gt;
@@ -495,7 +503,7 @@
     &lt;/section&gt;
 
     &lt;!-- ===== ПЕРЕВАГИ (селектори класів) ===== --&gt;
-    &lt;section id=&quot;advantages&quot;&gt;
+    &lt;section id=&quot;advantages&quot; class=&quot;reveal&quot;&gt;
       &lt;h2&gt;Чому обирають нас&lt;/h2&gt;
       &lt;!-- L2-CLASS-START --&gt;
       &lt;div class=&quot;features&quot;&gt;
@@ -519,7 +527,7 @@
     &lt;/section&gt;
 
     &lt;!-- ===== МАРКОВАНИЙ СПИСОК: КАТЕГОРІЇ ===== --&gt;
-    &lt;section id=&quot;catalog&quot;&gt;
+    &lt;section id=&quot;catalog&quot; class=&quot;reveal&quot;&gt;
       &lt;h2&gt;Каталог товарів&lt;/h2&gt;
       &lt;!-- LISTS-START --&gt;
       &lt;h3&gt;Категорії&lt;/h3&gt;
@@ -586,7 +594,7 @@
     &lt;/section&gt;
 
     &lt;!-- ===== ЗОБРАЖЕННЯ: КАРТКИ ТОВАРІВ ===== --&gt;
-    &lt;section id=&quot;products&quot;&gt;
+    &lt;section id=&quot;products&quot; class=&quot;reveal&quot;&gt;
       &lt;h2&gt;Популярні товари&lt;/h2&gt;
       &lt;!-- IMAGES-START --&gt;
       &lt;div class=&quot;cards&quot;&gt;
@@ -611,9 +619,10 @@
     &lt;/section&gt;
 
     &lt;!-- ===== ТАБЛИЦЯ ===== --&gt;
-    &lt;section id=&quot;prices&quot;&gt;
+    &lt;section id=&quot;prices&quot; class=&quot;reveal&quot;&gt;
       &lt;h2&gt;Порівняння товарів&lt;/h2&gt;
       &lt;!-- TABLE-START --&gt;
+      &lt;div class=&quot;table-wrap&quot;&gt;
       &lt;table class=&quot;price-table&quot; border=&quot;1&quot; cellpadding=&quot;8&quot; cellspacing=&quot;0&quot;&gt;
         &lt;caption&gt;Таблиця 1. Характеристики та ціни популярних товарів&lt;/caption&gt;
         &lt;thead&gt;
@@ -663,6 +672,7 @@
           &lt;/tr&gt;
         &lt;/tfoot&gt;
       &lt;/table&gt;
+      &lt;/div&gt;
       &lt;!-- TABLE-END --&gt;
     &lt;/section&gt;
 
@@ -675,7 +685,7 @@
     &lt;!-- L2-PROMO-END --&gt;
 
     &lt;!-- ===== ФОРМА ===== --&gt;
-    &lt;section id=&quot;feedback&quot;&gt;
+    &lt;section id=&quot;feedback&quot; class=&quot;reveal&quot;&gt;
       &lt;h2&gt;Зворотний зв&#x27;язок&lt;/h2&gt;
       &lt;!-- FORM-START --&gt;
       &lt;form action=&quot;#&quot; method=&quot;post&quot; class=&quot;form&quot;&gt;

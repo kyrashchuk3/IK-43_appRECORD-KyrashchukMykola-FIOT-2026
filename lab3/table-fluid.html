@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Варіант 4 — гумова таблична верстка</title>
+  <link rel="stylesheet" href="layouts.css">
+  <style>
+    /* Гумова верстка: ширини у відсотках — макет тягнеться за вікном */
+    .layout { width: 96%; margin: 20px auto; border-collapse: collapse; }
+    .layout td { vertical-align: top; padding: 14px; }
+    .side  { width: 20%; }
+    .main  { width: 60%; height: 420px; }
+    .main  { position: relative; }   /* червоний блок 3 притиснутий до низу колонки */
+    .note  { position: absolute; left: 14px; bottom: 14px; width: 55%; padding: 12px; }
+    .header td, .footer td { height: 60px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <table class="layout">
+    <!-- 1. Шапка: на всі три колонки -->
+    <tr class="header">
+      <td colspan="3" class="yellow">
+        <span class="logo-box">GadgetMarket</span>
+        <span class="num" style="float:right">1</span>
+      </td>
+    </tr>
+    <tr>
+      <!-- 2. Ліва колонка (меню) -->
+      <td class="side blue">
+        <span class="num">2</span>
+        <h3>Меню</h3>
+        <ul><li><a href="#">Каталог</a></li><li><a href="#">Ціни</a></li><li><a href="#">Доставка</a></li><li><a href="#">Контакти</a></li></ul>
+      </td>
+      <!-- 3. Основний вміст + червоний блок унизу -->
+      <td class="main white">
+        <span class="num">3</span>
+        <h2>Ласкаво просимо до GadgetMarket</h2>
+        <p>Гумова таблична верстка: ширина таблиці 96% від вікна, колонки 20% / 60% / 20%.</p>
+        <p>Макет заповнює всю ширину екрана; на дуже широких моніторах рядки тексту стають задовгими.</p>
+        <div class="note red">Акція: −20% на гаджети до 30 листопада</div>
+      </td>
+      <!-- 4. Права колонка -->
+      <td class="side blue">
+        <span class="num">4</span>
+        <h3>Новини</h3>
+        <p>Нові смартфони вже в наявності.</p>
+        <p>Безкоштовна доставка від 2000 грн.</p>
+      </td>
+    </tr>
+    <!-- 5. Підвал -->
+    <tr class="footer">
+      <td colspan="3" class="yellow"><span class="num">5</span> &copy; 2026 GadgetMarket</td>
+    </tr>
+  </table>
+</body>
+</html>

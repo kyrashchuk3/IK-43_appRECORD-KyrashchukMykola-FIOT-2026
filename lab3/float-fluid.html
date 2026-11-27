@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Варіант 5 — гумова блокова верстка (float)</title>
+  <link rel="stylesheet" href="layouts.css">
+  <style>
+    /* Гумовий контейнер, ширини плаваючих колонок у відсотках (разом 100%) */
+    .container { width: 96%; margin: 20px auto; }
+    .header, .footer { height: 60px; padding: 0 16px; line-height: 60px; }
+    .col { float: left; height: 420px; padding: 14px; box-sizing: border-box; }
+    .c2 { width: 18%; }
+    .c3 { width: 22%; }
+    .c4 { width: 38%; }
+    .c5 { width: 22%; }
+    .clearfix::after { content: ""; display: block; clear: both; }   /* скасування обтікання */
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header yellow"><span class="logo-box">GadgetMarket</span> <span class="num" style="float:right">1</span></div>
+    <div class="clearfix">
+      <div class="col c2 blue"><span class="num">2</span><h3>Меню</h3><ul><li><a href="#">Каталог</a></li><li><a href="#">Ціни</a></li><li><a href="#">Доставка</a></li></ul></div>
+      <div class="col c3 red"><span class="num">3</span><h3>Акції</h3><p>−20% на ноутбуки</p><p>Промокод FIOT2026</p></div>
+      <div class="col c4 white"><span class="num">4</span><h2>Основний вміст</h2><p>Гумова блокова верстка: колонки float: left з шириною 18% / 22% / 38% / 22% — розтягуються разом із вікном.</p><p>Після колонок обтікання скасовується (clearfix), щоб підвал опустився вниз.</p></div>
+      <div class="col c5 red"><span class="num">5</span><h3>Новини</h3><p>Нові смартфони вже в наявності.</p></div>
+    </div>
+    <div class="footer yellow"><span class="num">6</span> &copy; 2026 GadgetMarket</div>
+  </div>
+</body>
+</html>

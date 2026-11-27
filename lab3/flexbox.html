@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Варіант 7 — Програма курсу React (Flexbox)</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="flexbox.css">
+</head>
+<body>
+
+  <!-- ===== 1. Навігація ===== -->
+  <header class="topbar">
+    <nav class="topnav">
+      <a href="#" class="tn-item">Форми навчання</a>
+      <a href="#" class="tn-item">Заходи</a>
+      <a href="#" class="tn-item">Про Академію</a>
+      <a href="#" class="tn-item">Контакти</a>
+      <label class="tn-city">
+        <select aria-label="Місто">
+          <option>Київ</option><option>Львів</option><option>Одеса</option>
+        </select>
+      </label>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== 2. Програма курсу ===== -->
+    <section class="program">
+      <div class="program-head">
+        <p class="kicker">Програма курсу</p>
+        <h1>REACT</h1>
+      </div>
+
+      <div class="program-body">
+        <div class="hours">
+          <div class="hours-num"><span class="outline">40</span><span class="solid">40</span></div>
+          <p class="hours-word">ГОДИН</p>
+          <p class="hours-text">Опануй React за 20 занять</p>
+        </div>
+
+        <ol class="topics">
+          <li class="active"><span class="idx">01</span>Встановлення React</li>
+          <li><span class="idx">02</span>Класові компоненти</li>
+          <li><span class="idx">03</span>State &amp; Props</li>
+          <li><span class="idx">04</span>Data forwarding &amp; props drilling</li>
+          <li><span class="idx">05</span>Lifecycle hooks</li>
+          <li><span class="idx">06</span>Функціональні компоненти</li>
+          <li><span class="idx">07</span>Routing</li>
+          <li><span class="idx">08</span>Hooks</li>
+          <li><span class="idx">09</span>Redux</li>
+        </ol>
+
+        <div class="program-side">
+          <div class="watermark" aria-hidden="true"><span>OWU</span><span>REACT</span></div>
+          <a href="#" class="btn btn-yellow">Записатись на курс</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. Тарифи ===== -->
+    <section class="pricing">
+      <span class="ribbon">Стаціонар</span>
+      <div class="plans">
+        <article class="plan">
+          <h3>Minimal</h3>
+          <ul class="features">
+            <li>40 годин</li><li>2 місяці</li><li>12 годин в тиждень</li><li>Розтермінування до 24 міс.</li>
+            <li class="off">Безкоштовне повторне проходження курсу</li><li class="off">Особистий ментор</li>
+          </ul>
+          <div class="plan-bottom">
+            <p class="old">17 000 грн</p>
+            <p class="price">8 500 грн</p>
+            <p class="seats">3 вільних місця</p>
+            <a href="#" class="btn btn-yellow btn-sm">Записатись на курс</a>
+          </div>
+        </article>
+
+        <article class="plan plan--pro">
+          <h3>Pro</h3>
+          <ul class="features">
+            <li>40 годин</li><li>2 місяці</li><li>12 годин в тиждень</li><li>Розтермінування до 24 міс.</li>
+            <li>Безкоштовне повторне проходження курсу</li><li>Особистий ментор</li>
+          </ul>
+          <div class="plan-bottom">
+            <p class="old">25 000 грн</p>
+            <p class="price">12 500 грн</p>
+            <p class="seats">3 вільних місця</p>
+            <a href="#" class="btn btn-yellow btn-sm">Записатись на курс</a>
+          </div>
+        </article>
+
+        <article class="plan">
+          <h3>Індивідуально</h3>
+          <p class="plan-text">Об'єм, навантаження, тривалість визначаються індивідуально для кожного студента його персональним ментором.</p>
+          <div class="plan-bottom">
+            <p class="old">100 000 грн</p>
+            <p class="price">51 000 грн</p>
+            <p class="seats">1 вільне місце</p>
+            <a href="#" class="btn btn-yellow btn-sm">Записатись на курс</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 4. Банер «Навчайся зараз» ===== -->
+    <section class="banner">
+      <div class="banner-text">
+        <p class="banner-kicker">Навчайся зараз</p>
+        <h2>Сплачуй потім</h2>
+        <p class="banner-small">розтермінування платежів до 24 місяців.</p>
+      </div>
+      <a href="#" class="btn btn-yellow">Дізнатись деталі</a>
+    </section>
+
+    <!-- ===== 5. Курс QA ===== -->
+    <section class="qa">
+      <div class="qa-text">
+        <span class="qa-bg" aria-hidden="true">QA/QC</span>
+        <h2>Комплексний курс<br>тестування QA</h2>
+        <p class="qa-lead">Такого крутого курсу тестування ще не було!</p>
+        <p>Найбільший та найкращий курс тестування в Україні. Гарантія працевлаштування. Найбільший набір технологій.</p>
+        <a href="#" class="btn btn-blue">Забронювати місце</a>
+      </div>
+      <div class="qa-visual">
+        <!-- Ілюстрація замість фото: стилізований ментор -->
+        <svg viewBox="0 0 320 340" class="mentor" role="img" aria-label="Ілюстрація ментора">
+          <g fill="none" stroke="#2f80ed" stroke-width="2" opacity=".55">
+            <circle cx="160" cy="170" r="70"/><circle cx="160" cy="170" r="100"/><circle cx="160" cy="170" r="130"/>
+          </g>
+          <circle cx="160" cy="120" r="46" fill="#f2c9a5"/>
+          <path d="M114 112c0-34 20-52 46-52s46 18 46 52c-12-14-30-20-46-20s-34 6-46 20z" fill="#7c4a2d"/>
+          <path d="M70 340c4-90 40-140 90-140s86 50 90 140z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <path d="M96 290c30-26 98-26 128 0l-10 26H106z" fill="#f2c9a5"/>
+          <rect x="132" y="232" width="56" height="40" rx="6" fill="#93c5fd"/>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
