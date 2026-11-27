@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР №5 — Звіти з лабораторних робіт — Киращук Микола Петрович</title>
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Звіти з лабораторних робіт<br>з дисципліни «WEB-орієнтовані технології. Frontend розробки»</h1>
+    <p class="author">Виконавець: студент групи <b>ІК-43</b> <b>Киращук Микола Петрович</b></p>
+  </div>
+  <div class="photo">
+    <!-- <img src="images/photo.jpg" alt="Фото студента"> -->
+    ФОТО<br>студента
+  </div>
+</header>
+
+<nav class="labs"><a class="lab " href="index.html">Лабораторна<br>робота №1</a><a class="lab " href="lab2.html">Лабораторна<br>робота №2</a><a class="lab " href="lab3.html">Лабораторна<br>робота №3</a><a class="lab " href="lab4.html">Лабораторна<br>робота №4</a><a class="lab active" href="lab5.html">Лабораторна<br>робота №5</a><a class="lab disabled" href="#">Лабораторна<br>робота №6</a><a class="lab disabled" href="#">Лабораторна<br>робота №7</a><a class="lab disabled" href="#">Лабораторна<br>робота №8</a><a class="lab disabled" href="#">Лабораторна<br>робота №9</a><a class="lab extra" href="resume.html">Резюме</a></nav>
+
+<div class="layout">
+  <nav class="side">
+    <a href="#tema">Тема. Мета. Місце розташування сайтів, звіту</a>
+    <a href="#t11">ЗАВДАННЯ 1 &nbsp;1.1 Об'єкт</a>
+    <a class="sub" href="#t12">1.2 Методи об'єкта</a>
+    <a class="sub" href="#t13">1.3 Масив об'єктів</a>
+    <a class="sub" href="#t14">1.4 Деструктуризація</a>
+    <a class="sub" href="#t15">1.5 Callback-функції</a>
+    <a class="sub" href="#t16">1.6 Стрілочні функції</a>
+    <a class="sub" href="#t17">1.7 Стрілочні функції як колбеки</a>
+    <a class="sub" href="#t18">1.8 Перебираючі методи</a>
+    <a href="#task2">ЗАВДАННЯ № 2</a>
+    <a href="#vysnovky">ВИСНОВКИ</a>
+    <a href="#pytannya">Контрольні питання</a>
+  </nav>
+
+  <main class="content">
+
+    <section class="panel default" id="tema">
+      <h2>Лабораторна робота №5</h2>
+      <p><strong>Тема:</strong> Об'єкт. Методи об'єкта. Масив об'єктів. Деструктуризація об'єктів. Callback. Стрілочні функції. Стрілочні функції як колбеки. Перебираючі методи масиву.</p>
+      <p><strong>Мета:</strong> придбати практичні навички роботи з об'єктами, методами об'єктів, масивами об'єктів, деструктуризацією об'єктів, callback-функціями, стрілочними функціями, стрілочними функціями як колбеками, перебираючими методами масиву.</p>
+      <h3>Місце розташування</h3>
+      <table class="th"><tr><th></th><th>Репозиторій</th><th>Жива сторінка</th></tr><tr><td>Власний WEB-застосунок</td><td><a href="https://github.com/kyrashchuk3/IK-43_appWEB-KyrashchukMykola-FIOT-2026" target="_blank">https://github.com/kyrashchuk3/IK-43_appWEB-KyrashchukMykola-FIOT-2026</a></td><td><a href="https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/" target="_blank">https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/</a></td></tr><tr><td>Звітний HTML-документ</td><td><a href="https://github.com/kyrashchuk3/IK-43_appRECORD-KyrashchukMykola-FIOT-2026" target="_blank">https://github.com/kyrashchuk3/IK-43_appRECORD-KyrashchukMykola-FIOT-2026</a></td><td><a href="https://kyrashchuk3.github.io/IK-43_appRECORD-KyrashchukMykola-FIOT-2026/" target="_blank">https://kyrashchuk3.github.io/IK-43_appRECORD-KyrashchukMykola-FIOT-2026/</a></td></tr><tr><td>WEB-застосунок з завданнями (JS)</td><td><a href="https://github.com/kyrashchuk3/LR_IK-43_Kyrashchuk" target="_blank">https://github.com/kyrashchuk3/LR_IK-43_Kyrashchuk</a></td><td><a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/</a></td></tr><tr><td>Самостійні роботи</td><td><a href="https://github.com/kyrashchuk3/IK-43_INDEPENDENT-KyrashchukMykola-FIOT-2026" target="_blank">https://github.com/kyrashchuk3/IK-43_INDEPENDENT-KyrashchukMykola-FIOT-2026</a></td><td><a href="https://kyrashchuk3.github.io/IK-43_INDEPENDENT-KyrashchukMykola-FIOT-2026/" target="_blank">https://kyrashchuk3.github.io/IK-43_INDEPENDENT-KyrashchukMykola-FIOT-2026/</a></td></tr></table>
+      <h3>Варіант 4 — номери завдань</h3>
+      <table class="th">
+        <tr><th>Підтема</th><th>Завдання</th></tr>
+        <tr><td>1.1 Об'єкт</td><td>4, 10</td></tr><tr><td>1.2 Методи об'єкта</td><td>4, 9</td></tr>
+        <tr><td>1.3 Масив об'єктів</td><td>4, 7</td></tr><tr><td>1.4 Деструктуризація об'єктів</td><td>4, 8, 9</td></tr>
+        <tr><td>1.5 Callback-функції</td><td>4, 8</td></tr><tr><td>1.6 Стрілочні функції</td><td>4, 5</td></tr>
+        <tr><td>1.7 Стрілочні функції як колбеки</td><td>1, 4, 9</td></tr><tr><td>1.8 Перебираючі методи масиву</td><td>4, 6, 8</td></tr>
+      </table>
+      <p class="note">Код — у файлі <code class="t">js/lesson-5.js</code> репозиторію <b>LR_IK-43_Kyrashchuk</b>, підключеному до <code class="t">index.html</code> тегом <code class="t">&lt;script src="js/lesson-5.js"&gt;</code>. Умова кожного завдання записана коментарем перед розв'язком.</p>
+      <figure><img src="images/l5-page.jpg" alt="Рис. 1. Розділ ЛР №5 у WEB-застосунку з завданнями" loading="lazy"><figcaption>Рис. 1. Розділ ЛР №5 у WEB-застосунку з завданнями</figcaption></figure>
+    </section>
+
+    <section class="panel" id="t11">
+      <h2>Завдання №1. 1.1 Об'єкт <small style="color:#64748b;font-size:15px">(Завдання 4, 10)</small></h2>
+      <p>Значення властивостей отримуються через крапку <code class="t">user.name</code> і квадратні дужки <code class="t">user['name']</code>; наявність властивості перевіряється оператором <code class="t">in</code>.</p>
+      <span class="code-label css">JS</span><pre><code>// =====================================================================
+// 1.1 ПІДТЕМА «ОБ&#x27;ЄКТ»
+// =====================================================================
+function lr5_object() {
+  // -------------------------------------------------------------------
+  // Завдання 4. Доступ до властивостей об&#x27;єкта
+  // Створіть об&#x27;єкт user із властивостями name, email, phone, city.
+  // Отримайте значення кожної властивості двома способами: через крапку
+  // та квадратні дужки.
+  // -------------------------------------------------------------------
+  const user = {
+    name: &#x27;Микола&#x27;,
+    email: &#x27;mykola@gmail.com&#x27;,
+    phone: &#x27;+380501234567&#x27;,
+    city: &#x27;Київ&#x27;,
+  };
+
+  console.log(&#x27;— Завдання 4: доступ через крапку&#x27;);
+  console.log(`name: ${user.name}, email: ${user.email}, phone: ${user.phone}, city: ${user.city}`);
+  console.log(&#x27;— Завдання 4: доступ через квадратні дужки&#x27;);
+  console.log(`name: ${user[&#x27;name&#x27;]}, email: ${user[&#x27;email&#x27;]}, phone: ${user[&#x27;phone&#x27;]}, city: ${user[&#x27;city&#x27;]}`);
+
+  // -------------------------------------------------------------------
+  // Завдання 10. Перевірка наявності властивостей
+  // Створіть об&#x27;єкт student із властивостями name, age, group, email.
+  // Перевірте, чи містить об&#x27;єкт властивості email та phone,
+  // використовуючи оператор in. Виведіть результати перевірки у консоль.
+  // -------------------------------------------------------------------
+  const student = { name: &#x27;Микола&#x27;, age: 19, group: &#x27;ІК-43&#x27;, email: &#x27;kyrashchuk@kpi.ua&#x27; };
+
+  console.log(&#x27;— Завдання 10: оператор in&#x27;);
+  console.log(`&#x27;email&#x27; in student → ${&#x27;email&#x27; in student}`);
+  console.log(`&#x27;phone&#x27; in student → ${&#x27;phone&#x27; in student}`);
+}
+</code></pre>
+      <h3>Результат виконання (Console)</h3>
+      <figure><img src="images/l5-lr5_object.jpg" alt="Результат: 1.1 Об&#x27;єкт" loading="lazy"><figcaption>Результат: 1.1 Об'єкт</figcaption></figure>
+      <p class="note">Запуск: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/#lab5" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/#lab5</a> → кнопка «Запустити»; результат у Console (F12) та у вікні «Console» внизу сторінки.</p>
+    </section>
+    <section class="panel" id="t12">
+      <h2>Завдання №1. 1.2 Методи об'єкта <small style="color:#64748b;font-size:15px">(Завдання 4, 9)</small></h2>
+      <p><code class="t">Object.keys()</code> повертає масив назв властивостей (його довжина — кількість властивостей); <code class="t">Object.fromEntries()</code> перетворює масив пар [ключ, значення] на об'єкт.</p>
+      <span class="code-label css">JS</span><pre><code>// =====================================================================
+// 1.2 ПІДТЕМА «МЕТОДИ ОБ&#x27;ЄКТА»
+// =====================================================================
+function lr5_methods() {
+  // -------------------------------------------------------------------
+  // Завдання 4. Визначення кількості властивостей
+  // Створіть об&#x27;єкт book, який містить щонайменше шість властивостей.
+  // Використовуючи метод Object.keys(), визначте кількість властивостей
+  // об&#x27;єкта та виведіть результат у консоль.
+  // -------------------------------------------------------------------
+  const book = {
+    title: &#x27;Кобзар&#x27;,
+    author: &#x27;Тарас Шевченко&#x27;,
+    year: 1840,
+    genre: &#x27;поезія&#x27;,
+    pages: 320,
+    publisher: &#x27;А-ба-ба-га-ла-ма-га&#x27;,
+  };
+
+  const keys = Object.keys(book);
+  console.log(&#x27;— Завдання 4: Object.keys()&#x27;);
+  console.log(`Властивості: ${keys.join(&#x27;, &#x27;)}`);
+  console.log(`Кількість властивостей: ${keys.length}`);
+
+  // -------------------------------------------------------------------
+  // Завдання 9. Створення об&#x27;єкта з масиву пар
+  // Створіть масив пар, де кожна пара містить назву властивості та її
+  // значення, наприклад: [[&#x27;name&#x27;, &#x27;Іван&#x27;], [&#x27;age&#x27;, 20], [&#x27;city&#x27;, &#x27;Київ&#x27;]].
+  // Використовуючи метод Object.fromEntries(), перетворіть масив на
+  // об&#x27;єкт. Виведіть створений об&#x27;єкт.
+  // -------------------------------------------------------------------
+  const pairs = [[&#x27;name&#x27;, &#x27;Іван&#x27;], [&#x27;age&#x27;, 20], [&#x27;city&#x27;, &#x27;Київ&#x27;]];
+  const person = Object.fromEntries(pairs);
+
+  console.log(&#x27;— Завдання 9: Object.fromEntries()&#x27;);
+  console.log(`Масив пар: ${JSON.stringify(pairs)}`);
+  console.log(&#x27;Об\&#x27;єкт:&#x27;, person);
+}
+</code></pre>
+      <h3>Результат виконання (Console)</h3>
+      <figure><img src="images/l5-lr5_methods.jpg" alt="Результат: 1.2 Методи об&#x27;єкта" loading="lazy"><figcaption>Результат: 1.2 Методи об'єкта</figcaption></figure>
+      <p class="note">Запуск: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/#lab5" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/#lab5</a> → кнопка «Запустити»; результат у Console (F12) та у вікні «Console» внизу сторінки.</p>
+    </section>
+    <section class="panel" id="t13">
+      <h2>Завдання №1. 1.3 Масив об'єктів <small style="color:#64748b;font-size:15px">(Завдання 4, 7)</small></h2>
+      <p>Новий товар додається методом <code class="t">push()</code>; індекс товару з потрібним id шукається циклом <code class="t">for</code>, після чого об'єкт видаляється <code class="t">splice(index, 1)</code>.</p>
+      <span class="code-label css">JS</span><pre><code>// =====================================================================
+// 1.3 ПІДТЕМА «МАСИВ ОБ&#x27;ЄКТІВ»
+// =====================================================================
+function lr5_arrayOfObjects() {
+  // -------------------------------------------------------------------
+  // Завдання 4. Додавання нового об&#x27;єкта до масиву
+  // Створіть масив products, який містить три об&#x27;єкти товарів із
+  // властивостями id, name, price. Додайте до масиву ще один об&#x27;єкт
+  // товару за допомогою методу push(). Виведіть оновлений масив.
+  // -------------------------------------------------------------------
+  const products = [
+    { id: 1, name: &#x27;Смартфон Nova X&#x27;, price: 12999 },
+    { id: 2, name: &#x27;Ноутбук AirBook 14&#x27;, price: 32499 },
+    { id: 3, name: &#x27;Навушники SoundMax&#x27;, price: 2799 },
+  ];
+
+  products.push({ id: 4, name: &#x27;Годинник FitTime&#x27;, price: 4599 });
+  console.log(&#x27;— Завдання 4: push()&#x27;);
+  console.log(products);
+
+  // -------------------------------------------------------------------
+  // Завдання 7. Видалення об&#x27;єкта за ідентифікатором
+  // Створіть масив товарів із властивостями id, name, price. За допомогою
+  // циклу знайдіть індекс товару з указаним id. Видаліть відповідний
+  // об&#x27;єкт за допомогою методу splice(). Виведіть оновлений масив.
+  // -------------------------------------------------------------------
+  const goods = [
+    { id: 101, name: &#x27;Миша&#x27;, price: 499 },
+    { id: 102, name: &#x27;Клавіатура&#x27;, price: 1299 },
+    { id: 103, name: &#x27;Монітор&#x27;, price: 6999 },
+    { id: 104, name: &#x27;Вебкамера&#x27;, price: 1599 },
+  ];
+  const idToRemove = 103;
+
+  let index = -1;
+  for (let i = 0; i &lt; goods.length; i++) {
+    if (goods[i].id === idToRemove) {
+      index = i;
+      break;
+    }
+  }
+
+  console.log(`— Завдання 7: видалення товару з id = ${idToRemove}`);
+  if (index !== -1) {
+    const [removed] = goods.splice(index, 1);
+    console.log(`Знайдено на індексі ${index}, видалено: ${removed.name}`);
+  } else {
+    console.log(&#x27;Товар не знайдено&#x27;);
+  }
+  console.log(goods);
+}
+</code></pre>
+      <h3>Результат виконання (Console)</h3>
+      <figure><img src="images/l5-lr5_arrayOfObjects.jpg" alt="Результат: 1.3 Масив об&#x27;єктів" loading="lazy"><figcaption>Результат: 1.3 Масив об'єктів</figcaption></figure>
+      <p class="note">Запуск: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/#lab5" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/#lab5</a> → кнопка «Запустити»; результат у Console (F12) та у вікні «Console» внизу сторінки.</p>
+    </section>
+    <section class="panel" id="t14">
+      <h2>Завдання №1. 1.4 Деструктуризація <small style="color:#64748b;font-size:15px">(Завдання 4, 8, 9)</small></h2>
+      <p>Вкладена деструктуризація <code class="t">const { name, address: { city, street } } = user</code>, значення за замовчуванням у параметрах <code class="t">{ role = 'user' }</code>, перейменування <code class="t">firstName: directorName</code>.</p>
+      <span class="code-label css">JS</span><pre><code>// =====================================================================
+// 1.4 ПІДТЕМА «ДЕСТРУКТУРИЗАЦІЯ ОБ&#x27;ЄКТІВ»
+// =====================================================================
+function lr5_destructuring() {
+  // -------------------------------------------------------------------
+  // Завдання 4. Деструктуризація вкладеного об&#x27;єкта
+  // Створіть об&#x27;єкт user, який містить властивості name, age та вкладений
+  // об&#x27;єкт address із властивостями city, street, house. Використовуючи
+  // вкладену деструктуризацію, отримайте ім&#x27;я користувача, місто та
+  // вулицю проживання.
+  // -------------------------------------------------------------------
+  const user = {
+    name: &#x27;Микола&#x27;,
+    age: 19,
+    address: { city: &#x27;Київ&#x27;, street: &#x27;Берестейський проспект&#x27;, house: 37 },
+  };
+
+  const { name, address: { city, street } } = user;
+  console.log(&#x27;— Завдання 4: вкладена деструктуризація&#x27;);
+  console.log(`Ім&#x27;я: ${name}, місто: ${city}, вулиця: ${street}`);
+
+  // -------------------------------------------------------------------
+  // Завдання 8. Деструктуризація зі значеннями за замовчуванням у функції
+  // Створіть функцію createUser(), яка приймає об&#x27;єкт із властивостями
+  // name, email, role. Використайте деструктуризацію параметрів функції.
+  // Для властивості role задайте значення за замовчуванням &quot;user&quot;.
+  // Перевірте роботу функції з об&#x27;єктом, який не містить властивості role.
+  // -------------------------------------------------------------------
+  function createUser({ name, email, role = &#x27;user&#x27; }) {
+    return `Користувач ${name} (${email}), роль: ${role}`;
+  }
+
+  console.log(&#x27;— Завдання 8: значення за замовчуванням у параметрах&#x27;);
+  console.log(createUser({ name: &#x27;Олена&#x27;, email: &#x27;olena@mail.com&#x27;, role: &#x27;admin&#x27; }));
+  console.log(createUser({ name: &#x27;Іван&#x27;, email: &#x27;ivan@mail.com&#x27; }));   // без role
+
+  // -------------------------------------------------------------------
+  // Завдання 9. Деструктуризація вкладених властивостей із перейменуванням
+  // Створіть об&#x27;єкт company, який містить назву компанії та вкладений
+  // об&#x27;єкт director із властивостями firstName, lastName, position.
+  // Використовуючи деструктуризацію, отримайте назву компанії та
+  // перейменуйте firstName на directorName. Виведіть отримані значення.
+  // -------------------------------------------------------------------
+  const company = {
+    title: &#x27;GadgetMarket&#x27;,
+    director: { firstName: &#x27;Андрій&#x27;, lastName: &#x27;Коваленко&#x27;, position: &#x27;CEO&#x27; },
+  };
+
+  const { title, director: { firstName: directorName } } = company;
+  console.log(&#x27;— Завдання 9: вкладена деструктуризація з перейменуванням&#x27;);
+  console.log(`Компанія: ${title}, директор: ${directorName}`);
+}
+</code></pre>
+      <h3>Результат виконання (Console)</h3>
+      <figure><img src="images/l5-lr5_destructuring.jpg" alt="Результат: 1.4 Деструктуризація" loading="lazy"><figcaption>Результат: 1.4 Деструктуризація</figcaption></figure>
+      <p class="note">Запуск: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/#lab5" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/#lab5</a> → кнопка «Запустити»; результат у Console (F12) та у вікні «Console» внизу сторінки.</p>
+    </section>
+    <section class="panel" id="t15">
+      <h2>Завдання №1. 1.5 Callback-функції <small style="color:#64748b;font-size:15px">(Завдання 4, 8)</small></h2>
+      <p>Функція <code class="t">checkAge</code> отримує два callback (<code class="t">onSuccess</code>, <code class="t">onError</code>) і викликає потрібний залежно від віку; <code class="t">getSquare</code> передає результат обчислення у callback.</p>
+      <span class="code-label css">JS</span><pre><code>// =====================================================================
+// 1.5 ПІДТЕМА «CALLBACK (ФУНКЦІЇ ЗВОРОТНОГО ВИКЛИКУ)»
+// =====================================================================
+function lr5_callbacks() {
+  // -------------------------------------------------------------------
+  // Завдання 4. Перевірка віку користувача
+  // Створіть функцію checkAge(), яка приймає вік користувача та дві
+  // функції зворотного виклику: onSuccess та onError. Якщо вік
+  // користувача не менше 18 років, викличте onSuccess; інакше — onError.
+  // Перевірте роботу функції для різних значень віку.
+  // -------------------------------------------------------------------
+  function checkAge(age, onSuccess, onError) {
+    if (age &gt;= 18) onSuccess(age);
+    else onError(age);
+  }
+
+  function allow(age) { console.log(`Вік ${age}: доступ дозволено ✅`); }
+  function deny(age) { console.log(`Вік ${age}: доступ заборонено ⛔ (менше 18)`); }
+
+  console.log(&#x27;— Завдання 4: onSuccess / onError&#x27;);
+  [25, 18, 16, 9].forEach(age =&gt; checkAge(age, allow, deny));
+
+  // -------------------------------------------------------------------
+  // Завдання 8. Отримання результату обчислення через callback
+  // Створіть функцію getSquare(), яка приймає число та callback.
+  // Усередині функції обчисліть квадрат числа й передайте результат у
+  // callback. Створіть callback, який виводить отримане значення та
+  // повідомлення &quot;Обчислення завершено&quot;.
+  // -------------------------------------------------------------------
+  function getSquare(number, callback) {
+    const result = number * number;
+    callback(result);
+  }
+
+  function showResult(value) {
+    console.log(`Результат: ${value}`);
+    console.log(&#x27;Обчислення завершено&#x27;);
+  }
+
+  console.log(&#x27;— Завдання 8: результат через callback&#x27;);
+  getSquare(7, showResult);
+  getSquare(12, showResult);
+}
+</code></pre>
+      <h3>Результат виконання (Console)</h3>
+      <figure><img src="images/l5-lr5_callbacks.jpg" alt="Результат: 1.5 Callback-функції" loading="lazy"><figcaption>Результат: 1.5 Callback-функції</figcaption></figure>
+      <p class="note">Запуск: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/#lab5" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/#lab5</a> → кнопка «Запустити»; результат у Console (F12) та у вікні «Console» внизу сторінки.</p>
+    </section>
+    <section class="panel" id="t16">
+      <h2>Завдання №1. 1.6 Стрілочні функції <small style="color:#64748b;font-size:15px">(Завдання 4, 5)</small></h2>
+      <p>Стрілочні функції з неявним поверненням: <code class="t">findMax = (a, b) =&gt; (a &gt; b ? a : b)</code> та <code class="t">calculateDiscount</code>.</p>
+      <span class="code-label css">JS</span><pre><code>// =====================================================================
+// 1.6 ПІДТЕМА «СТРІЛОЧНІ ФУНКЦІЇ»
+// =====================================================================
+function lr5_arrows() {
+  // -------------------------------------------------------------------
+  // Завдання 4. Пошук більшого числа
+  // Створіть стрілочну функцію findMax, яка приймає два числові аргументи
+  // та повертає більше з них. Використайте умовний оператор або
+  // тернарний оператор.
+  // -------------------------------------------------------------------
+  const findMax = (a, b) =&gt; (a &gt; b ? a : b);
+
+  console.log(&#x27;— Завдання 4: findMax&#x27;);
+  console.log(`findMax(5, 9) = ${findMax(5, 9)}`);
+  console.log(`findMax(-3, -8) = ${findMax(-3, -8)}`);
+  console.log(`findMax(12, 12) = ${findMax(12, 12)}`);
+
+  // -------------------------------------------------------------------
+  // Завдання 5. Обчислення вартості товару зі знижкою
+  // Створіть стрілочну функцію calculateDiscount, яка приймає початкову
+  // ціну товару та відсоток знижки. Функція повинна обчислювати та
+  // повертати кінцеву вартість товару.
+  // -------------------------------------------------------------------
+  const calculateDiscount = (price, percent) =&gt; Math.round(price * (1 - percent / 100) * 100) / 100;
+
+  console.log(&#x27;— Завдання 5: calculateDiscount&#x27;);
+  console.log(`12999 грн, −20% → ${calculateDiscount(12999, 20)} грн`);
+  console.log(`32499 грн, −10% → ${calculateDiscount(32499, 10)} грн`);
+  console.log(`2799 грн, 0% → ${calculateDiscount(2799, 0)} грн`);
+}
+</code></pre>
+      <h3>Результат виконання (Console)</h3>
+      <figure><img src="images/l5-lr5_arrows.jpg" alt="Результат: 1.6 Стрілочні функції" loading="lazy"><figcaption>Результат: 1.6 Стрілочні функції</figcaption></figure>
+      <p class="note">Запуск: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/#lab5" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/#lab5</a> → кнопка «Запустити»; результат у Console (F12) та у вікні «Console» внизу сторінки.</p>
+    </section>
+    <section class="panel" id="t17">
+      <h2>Завдання №1. 1.7 Стрілочні функції як колбеки <small style="color:#64748b;font-size:15px">(Завдання 1, 4, 9)</small></h2>
+      <p>Стрілочна функція передається у <code class="t">processNumber</code>, у <code class="t">setTimeout</code> (повідомлення через 2 с) та у <code class="t">.then()</code>/<code class="t">.catch()</code> об'єкта Promise (успішний і помилковий варіанти).</p>
+      <span class="code-label css">JS</span><pre><code>// =====================================================================
+// 1.7 ПІДТЕМА «СТРІЛОЧНІ ФУНКЦІЇ ЯК КОЛБЕКИ»
+// =====================================================================
+function lr5_arrowCallbacks() {
+  // -------------------------------------------------------------------
+  // Завдання 1. Стрілочна функція як callback
+  // Створіть функцію processNumber(), яка приймає число та функцію
+  // зворотного виклику. Викличте processNumber(), передавши стрілочну
+  // функцію, яка множить отримане число на 5. Виведіть результат у консоль.
+  // -------------------------------------------------------------------
+  function processNumber(number, callback) {
+    return callback(number);
+  }
+
+  console.log(&#x27;— Завдання 1: processNumber(8, n =&gt; n * 5)&#x27;);
+  console.log(`Результат: ${processNumber(8, n =&gt; n * 5)}`);
+
+  // -------------------------------------------------------------------
+  // Завдання 4. Відкладений виклик стрілочної функції
+  // Використовуючи setTimeout(), створіть відкладене виведення
+  // повідомлення &quot;Навчання JavaScript продовжується!&quot; через 2 секунди.
+  // Як callback передайте стрілочну функцію.
+  // -------------------------------------------------------------------
+  console.log(&#x27;— Завдання 4: setTimeout(…, 2000) — повідомлення з\&#x27;явиться через 2 с&#x27;);
+  setTimeout(() =&gt; {
+    console.log(&#x27;⏰ Навчання JavaScript продовжується!&#x27;);
+  }, 2000);
+
+  // -------------------------------------------------------------------
+  // Завдання 9. Використання стрілочної функції з Promise
+  // Створіть об&#x27;єкт Promise, який повертає повідомлення &quot;Дані успішно
+  // завантажено&quot;. За допомогою методу .then() та стрілочної функції
+  // отримайте результат виконання Promise і виведіть його в консоль.
+  // Додайте обробку помилки за допомогою .catch().
+  // -------------------------------------------------------------------
+  const loadData = success =&gt; new Promise((resolve, reject) =&gt; {
+    setTimeout(() =&gt; {
+      if (success) resolve(&#x27;Дані успішно завантажено&#x27;);
+      else reject(new Error(&#x27;Помилка завантаження даних&#x27;));
+    }, 1000);
+  });
+
+  console.log(&#x27;— Завдання 9: Promise + .then() / .catch() (результат через 1 с)&#x27;);
+  loadData(true)
+    .then(message =&gt; console.log(`✅ then: ${message}`))
+    .catch(error =&gt; console.log(`❌ catch: ${error.message}`));
+
+  loadData(false)
+    .then(message =&gt; console.log(`✅ then: ${message}`))
+    .catch(error =&gt; console.log(`❌ catch: ${error.message}`));
+}
+</code></pre>
+      <h3>Результат виконання (Console)</h3>
+      <figure><img src="images/l5-lr5_arrowCallbacks.jpg" alt="Результат: 1.7 Стрілочні функції як колбеки" loading="lazy"><figcaption>Результат: 1.7 Стрілочні функції як колбеки</figcaption></figure>
+      <p class="note">Запуск: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/#lab5" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/#lab5</a> → кнопка «Запустити»; результат у Console (F12) та у вікні «Console» внизу сторінки.</p>
+    </section>
+    <section class="panel" id="t18">
+      <h2>Завдання №1. 1.8 Перебираючі методи <small style="color:#64748b;font-size:15px">(Завдання 4, 6, 8)</small></h2>
+      <p><code class="t">find()</code> — пошук користувача за id (з обробкою «не знайдено»), <code class="t">some()</code> — чи є товар не в наявності, <code class="t">reduce()</code> — загальна вартість складу.</p>
+      <span class="code-label css">JS</span><pre><code>// =====================================================================
+// 1.8 ПІДТЕМА «ПЕРЕБИРАЮЧІ МЕТОДИ МАСИВУ»
+// =====================================================================
+function lr5_iterators() {
+  // -------------------------------------------------------------------
+  // Завдання 4. Пошук елемента за допомогою find()
+  // Створіть масив об&#x27;єктів users, кожен із яких має властивості id, name,
+  // email. За допомогою методу find() знайдіть користувача з указаним id.
+  // Виведіть знайдений об&#x27;єкт або повідомлення, якщо користувача не
+  // знайдено.
+  // -------------------------------------------------------------------
+  const users = [
+    { id: 1, name: &#x27;Олена&#x27;, email: &#x27;olena@mail.com&#x27; },
+    { id: 2, name: &#x27;Андрій&#x27;, email: &#x27;andrii@mail.com&#x27; },
+    { id: 3, name: &#x27;Марія&#x27;, email: &#x27;maria@mail.com&#x27; },
+  ];
+
+  const findUser = id =&gt; {
+    const user = users.find(u =&gt; u.id === id);
+    console.log(user ? user : `Користувача з id = ${id} не знайдено`);
+  };
+
+  console.log(&#x27;— Завдання 4: find()&#x27;);
+  findUser(2);
+  findUser(7);
+
+  // -------------------------------------------------------------------
+  // Завдання 6. Перевірка наявності хоча б одного елемента за допомогою some()
+  // Створіть масив об&#x27;єктів products із властивостями name, price,
+  // available. За допомогою методу some() перевірте, чи є в масиві хоча б
+  // один товар, який відсутній на складі (available === false).
+  // Виведіть результат перевірки.
+  // -------------------------------------------------------------------
+  const products = [
+    { name: &#x27;Смартфон Nova X&#x27;, price: 12999, available: true },
+    { name: &#x27;Ноутбук AirBook 14&#x27;, price: 32499, available: true },
+    { name: &#x27;Навушники SoundMax&#x27;, price: 2799, available: false },
+  ];
+
+  const hasOutOfStock = products.some(p =&gt; p.available === false);
+  console.log(&#x27;— Завдання 6: some()&#x27;);
+  console.log(`Є товар, відсутній на складі? → ${hasOutOfStock}`);
+
+  // -------------------------------------------------------------------
+  // Завдання 8. Обчислення суми за допомогою reduce()
+  // Створіть масив об&#x27;єктів products, кожен із яких містить властивості
+  // name, price, quantity. Використовуючи метод reduce(), обчисліть
+  // загальну вартість усіх товарів на складі. Результат виведіть у консоль.
+  // -------------------------------------------------------------------
+  const stock = [
+    { name: &#x27;Смартфон Nova X&#x27;, price: 12999, quantity: 5 },
+    { name: &#x27;Ноутбук AirBook 14&#x27;, price: 32499, quantity: 2 },
+    { name: &#x27;Навушники SoundMax&#x27;, price: 2799, quantity: 10 },
+    { name: &#x27;Годинник FitTime&#x27;, price: 4599, quantity: 4 },
+  ];
+
+  const total = stock.reduce((sum, { price, quantity }) =&gt; sum + price * quantity, 0);
+  console.log(&#x27;— Завдання 8: reduce()&#x27;);
+  console.log(`Загальна вартість товарів на складі: ${total.toLocaleString(&#x27;uk-UA&#x27;)} грн`);
+}
+</code></pre>
+      <h3>Результат виконання (Console)</h3>
+      <figure><img src="images/l5-lr5_iterators.jpg" alt="Результат: 1.8 Перебираючі методи" loading="lazy"><figcaption>Результат: 1.8 Перебираючі методи</figcaption></figure>
+      <p class="note">Запуск: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/#lab5" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/#lab5</a> → кнопка «Запустити»; результат у Console (F12) та у вікні «Console» внизу сторінки.</p>
+    </section>
+    <section class="panel" id="task2">
+      <h2>Завдання №2</h2>
+      <p>У методичці розділ «Практичне завдання №2» не містить окремої умови, тому виконано блок <b>«Практичні контрольні завдання»</b> (12 пунктів): об'єкт book з методом, масив студентів, деструктуризація, callback для арифметики, стрілочна функція добутку, forEach, map, filter, find, some, every.</p>
+      <span class="code-label css">JS</span><pre><code>// =====================================================================
+// ПРАКТИЧНЕ ЗАВДАННЯ №2 (практичні контрольні завдання з методички)
+// =====================================================================
+function lr5_task2() {
+  // 1. Створити об&#x27;єкт book із властивостями title, author, year, price.
+  //    Вивести значення всіх властивостей у консоль.
+  // 2. Додати до об&#x27;єкта метод, який формує та повертає інформаційний
+  //    рядок про книгу.
+  const book = {
+    title: &#x27;Тіні забутих предків&#x27;,
+    author: &#x27;Михайло Коцюбинський&#x27;,
+    year: 1911,
+    price: 250,
+    getInfo() {
+      return `«${this.title}», ${this.author}, ${this.year} р., ${this.price} грн`;
+    },
+  };
+  console.log(&#x27;— 1. Властивості book:&#x27;);
+  for (const key in book) {
+    if (typeof book[key] !== &#x27;function&#x27;) console.log(`${key}: ${book[key]}`);
+  }
+  console.log(`— 2. book.getInfo(): ${book.getInfo()}`);
+
+  // 3. Створити масив із п&#x27;яти об&#x27;єктів student, кожен з яких містить
+  //    ім&#x27;я, вік та середній бал.
+  const students = [
+    { name: &#x27;Олена&#x27;, age: 19, avg: 95 },
+    { name: &#x27;Андрій&#x27;, age: 20, avg: 72 },
+    { name: &#x27;Марія&#x27;, age: 18, avg: 88 },
+    { name: &#x27;Іван&#x27;, age: 21, avg: 61 },
+    { name: &#x27;Микола&#x27;, age: 19, avg: 84 },
+  ];
+  console.log(&#x27;— 3. Масив студентів:&#x27;);
+  console.table(students.map(s =&gt; [s.name, s.age, s.avg]));
+
+  // 4. Використати деструктуризацію для отримання імені та середнього
+  //    бала студента.
+  const { name, avg } = students[4];
+  console.log(`— 4. Деструктуризація: ${name}, середній бал ${avg}`);
+
+  // 5. Створити функцію, яка приймає два числа та callback-функцію для
+  //    виконання арифметичної операції.
+  const operate = (a, b, operation) =&gt; operation(a, b);
+  console.log(`— 5. operate(10, 4, …): + ${operate(10, 4, (x, y) =&gt; x + y)}, − ${operate(10, 4, (x, y) =&gt; x - y)}, × ${operate(10, 4, (x, y) =&gt; x * y)}, ÷ ${operate(10, 4, (x, y) =&gt; x / y)}`);
+
+  // 6. Переписати звичайну функцію обчислення добутку двох чисел у
+  //    вигляді стрілочної функції.
+  function multiply(a, b) { return a * b; }
+  const multiplyArrow = (a, b) =&gt; a * b;
+  console.log(`— 6. multiply(6, 7) = ${multiply(6, 7)}, multiplyArrow(6, 7) = ${multiplyArrow(6, 7)}`);
+
+  // 7. За допомогою forEach() вивести імена всіх студентів із масиву.
+  console.log(&#x27;— 7. forEach():&#x27;);
+  students.forEach(s =&gt; console.log(`  ${s.name}`));
+
+  // 8. За допомогою map() створити новий масив, який містить лише імена.
+  const names = students.map(s =&gt; s.name);
+  console.log(`— 8. map(): [${names.join(&#x27;, &#x27;)}]`);
+
+  // 9. За допомогою filter() відібрати студентів, середній бал яких &gt; 80.
+  const best = students.filter(s =&gt; s.avg &gt; 80);
+  console.log(`— 9. filter(avg &gt; 80): ${best.map(s =&gt; `${s.name} (${s.avg})`).join(&#x27;, &#x27;)}`);
+
+  // 10. За допомогою find() знайти студента за заданим ім&#x27;ям.
+  const found = students.find(s =&gt; s.name === &#x27;Марія&#x27;);
+  console.log(`— 10. find(&#x27;Марія&#x27;): ${JSON.stringify(found)}`);
+
+  // 11. За допомогою some() перевірити, чи є студент із середнім балом 100.
+  console.log(`— 11. some(avg === 100): ${students.some(s =&gt; s.avg === 100)}`);
+
+  // 12. За допомогою every() перевірити, чи всі мають середній бал ≥ 60.
+  console.log(`— 12. every(avg &gt;= 60): ${students.every(s =&gt; s.avg &gt;= 60)}`);
+}
+</code></pre>
+      <h3>Результат виконання (Console)</h3>
+      <figure><img src="images/l5-lr5_task2.jpg" alt="Результат: Завдання №2" loading="lazy"><figcaption>Результат: Завдання №2</figcaption></figure>
+      <p class="note">Запуск: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/#lab5" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/#lab5</a> → кнопка «Запустити»; результат у Console (F12) та у вікні «Console» внизу сторінки.</p>
+    </section>
+
+    <section class="panel" id="vysnovky">
+      <h2>Висновки</h2>
+      <p>У лабораторній роботі №5 створено файл <code class="t">js/lesson-5.js</code> у репозиторії LR_IK-43_Kyrashchuk та виконано завдання варіанта 4 з восьми підтем.</p>
+      <p>Відпрацьовано створення об'єктів і доступ до властивостей (крапка, квадратні дужки, оператор <code class="t">in</code>), статичні методи <code class="t">Object.keys()</code> і <code class="t">Object.fromEntries()</code>, роботу з масивами об'єктів (<code class="t">push</code>, пошук індексу, <code class="t">splice</code>), вкладену деструктуризацію, деструктуризацію параметрів зі значеннями за замовчуванням і перейменуванням.</p>
+      <p>Реалізовано синхронні callback-функції (checkAge з onSuccess/onError, getSquare) та асинхронні (setTimeout, Promise з <code class="t">.then()</code>/<code class="t">.catch()</code>), стрілочні функції з неявним поверненням. Перебираючі методи <code class="t">find()</code>, <code class="t">some()</code>, <code class="t">reduce()</code>, а в завданні №2 — також <code class="t">forEach</code>, <code class="t">map</code>, <code class="t">filter</code>, <code class="t">every</code> дозволили опрацьовувати масиви об'єктів коротко і без ручних циклів.</p>
+    </section>
+
+    <section class="panel" id="pytannya">
+      <h2>Контрольні питання</h2>
+      <h4>1. Що таке об'єкт у JavaScript? Яке його призначення?</h4><p>Структура даних з пар «ключ — значення». Використовується для опису реальних сутностей (користувач, товар) і групування пов'язаних даних та поведінки.</p><h4>2. Як створити об'єкт за допомогою літерала?</h4><p>Фігурними дужками: <code class="t">const user = { name: 'Микола', age: 19 }</code>.</p><h4>3. Що таке властивості об'єкта? Які типи можуть бути значеннями?</h4><p>Пари ключ — значення; значенням може бути будь-який тип: рядок, число, булеве, null, масив, інший об'єкт, функція.</p><h4>4. Якими способами отримати доступ до властивостей?</h4><p>Через крапку <code class="t">obj.key</code> та квадратні дужки <code class="t">obj['key']</code> (зокрема з динамічним ключем у змінній).</p><h4>5. Як додати, змінити та видалити властивість?</h4><p>Додати/змінити — присвоєнням <code class="t">obj.email = '…'</code>; видалити — <code class="t">delete obj.email</code>.</p><h4>6. Що таке метод об'єкта? Чим відрізняється від властивості?</h4><p>Метод — властивість, значенням якої є функція; описує дію/поведінку об'єкта, викликається з дужками <code class="t">obj.getInfo()</code>.</p><h4>7. Для чого this у методах?</h4><p><code class="t">this</code> посилається на об'єкт, для якого викликано метод, і дає доступ до його властивостей: <code class="t">this.title</code>.</p><h4>8. Що таке масив об'єктів і коли його використовувати?</h4><p>Масив, елементи якого — об'єкти. Для наборів однотипних записів: списки студентів, товарів, користувачів.</p><h4>9. Як отримати властивість об'єкта в масиві?</h4><p>Індекс + назва властивості: <code class="t">students[0].name</code>.</p><h4>10. Як додавати та видаляти об'єкти з масиву?</h4><p><code class="t">push/unshift</code> — додати; <code class="t">pop/shift</code> — видалити з кінця/початку; <code class="t">splice(index, 1)</code> — за індексом; <code class="t">filter</code> — новий масив без елемента.</p><h4>11. Що таке деструктуризація об'єктів? Переваги?</h4><p>Синтаксис отримання властивостей у змінні: <code class="t">const { name, age } = user</code>. Коротший, читабельніший код, зручна робота з параметрами функцій.</p><h4>12. Як отримати кілька властивостей деструктуризацією?</h4><p>Перелічити їх у фігурних дужках: <code class="t">const { name, age, grade } = student</code>.</p><h4>13. Як перейменувати змінну під час деструктуризації?</h4><p>Через двокрапку: <code class="t">const { firstName: directorName } = director</code>.</p><h4>14. Для чого значення за замовчуванням?</h4><p>Якщо властивості немає або вона undefined, змінна отримає задане значення: <code class="t">{ role = 'user' }</code>.</p><h4>15. Що таке callback-функція? Принцип роботи?</h4><p>Функція, передана аргументом іншій функції й викликана всередині неї в потрібний момент (див. checkAge, getSquare).</p><h4>16. Як передати функцію як аргумент?</h4><p>Вказати її ім'я без дужок <code class="t">getSquare(7, showResult)</code> або передати анонімну/стрілочну функцію.</p><h4>17. Синхронні vs асинхронні callback?</h4><p>Синхронні виконуються одразу під час виклику (forEach, checkAge); асинхронні — пізніше, після завершення операції (setTimeout, Promise.then, обробники подій).</p><h4>18. Що таке стрілочна функція? Оператор?</h4><p>Скорочений синтаксис функцій (ES6), оголошується оператором <code class="t">=&gt;</code>.</p><h4>19. Особливості синтаксису стрілочних функцій</h4><p>Один параметр — дужки не обов'язкові; без параметрів — <code class="t">()</code>; один вираз — без <code class="t">{}</code> і return; кілька інструкцій — фігурні дужки й явний return; об'єкт повертають у дужках <code class="t">() =&gt; ({…})</code>.</p><h4>20. Відмінність звичайної функції від стрілочної</h4><p>Стрілочна не має власних <code class="t">this</code> та <code class="t">arguments</code>, не може бути конструктором, не піднімається (hoisting) як Function Declaration.</p><h4>21. Що таке неявне повернення?</h4><p>Якщо тіло — один вираз без фігурних дужок, його значення повертається автоматично: <code class="t">x =&gt; x * x</code>.</p><h4>22. Особливості this у стрілочних функціях</h4><p>Стрілочна функція бере <code class="t">this</code> з зовнішньої області видимості (лексичний this), тому не підходить як метод об'єкта, але зручна всередині методів для колбеків.</p><h4>23. Як використовуються стрілочні функції як callback?</h4><p>Передаються безпосередньо аргументом: <code class="t">arr.map(x =&gt; x * 2)</code>, <code class="t">setTimeout(() =&gt; …, 2000)</code>, <code class="t">promise.then(msg =&gt; …)</code>.</p><h4>24. Що таке перебираючі методи масивів?</h4><p>Вбудовані методи, що викликають callback для кожного елемента: forEach, map, filter, find, findIndex, some, every, reduce, flatMap. Для перебору, пошуку, фільтрації, перетворення.</p><h4>25. Призначення forEach()? Чи повертає новий масив?</h4><p>Виконує дію для кожного елемента; повертає <code class="t">undefined</code>, новий масив не створює.</p><h4>26. Призначення map()? Відмінність від forEach()?</h4><p>Створює новий масив з результатів callback для кожного елемента; forEach нічого не повертає.</p><h4>27. Як працює filter()?</h4><p>Повертає новий масив з елементів, для яких callback повернув true.</p><h4>28. Для чого find()? Що повертає, якщо не знайдено?</h4><p>Повертає перший елемент, що задовольняє умову; якщо немає — <code class="t">undefined</code>.</p><h4>29. Відмінність find() і findIndex()</h4><p>find повертає сам елемент (або undefined), findIndex — його індекс (або −1).</p><h4>30. Призначення some() та every()</h4><p>some — true, якщо хоча б один елемент задовольняє умову; every — true, якщо всі.</p><h4>31. Які методи повертають новий масив, а які — логічне значення?</h4><p>Новий масив: map, filter, flatMap, slice, concat. Логічне: some, every, includes.</p><h4>32. Як використовувати стрілочні функції з перебираючими методами?</h4><p>Передавати їх як callback: <code class="t">students.filter(s =&gt; s.avg &gt; 80)</code>.</p><h4>33. Як filter() відбирає об'єкти за властивістю?</h4><p>Умова в callback перевіряє властивість: <code class="t">products.filter(p =&gt; p.category === 'audio')</code>.</p><h4>34. Як map() отримує масив однієї властивості?</h4><p><code class="t">students.map(s =&gt; s.name)</code> → масив імен.</p><h4>35. Переваги перебираючих методів для масивів об'єктів</h4><p>Коротший, декларативний і читабельний код, менше помилок з індексами, незмінність вихідних даних, зручне поєднання в ланцюжки filter → map → reduce.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer>&copy; 2026 Киращук Микола Петрович, КПІ ім. Ігоря Сікорського, ФІОТ</footer>
+</body>
+</html>
