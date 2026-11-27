@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР №2 — Звіти з лабораторних робіт — Киращук Микола Петрович</title>
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Звіти з лабораторних робіт<br>з дисципліни «WEB-орієнтовані технології. Frontend розробки»</h1>
+    <p class="author">Виконавець: студент групи <b>ІК-43</b> <b>Киращук Микола Петрович</b></p>
+  </div>
+  <div class="photo">
+    <!-- <img src="images/photo.jpg" alt="Фото студента"> -->
+    ФОТО<br>студента
+  </div>
+</header>
+
+<nav class="labs"><a class="lab " href="index.html">Лабораторна<br>робота №1</a><a class="lab active" href="lab2.html">Лабораторна<br>робота №2</a><a class="lab disabled" href="#">Лабораторна<br>робота №3</a><a class="lab disabled" href="#">Лабораторна<br>робота №4</a><a class="lab disabled" href="#">Лабораторна<br>робота №5</a><a class="lab disabled" href="#">Лабораторна<br>робота №6</a><a class="lab disabled" href="#">Лабораторна<br>робота №7</a><a class="lab disabled" href="#">Лабораторна<br>робота №8</a><a class="lab disabled" href="#">Лабораторна<br>робота №9</a><a class="lab extra" href="resume.html">Резюме</a></nav>
+
+<div class="layout">
+  <nav class="side">
+    <a href="#tema">Тема, мета ЛР №2. Місце розташування сайту, звіту</a>
+    <a href="#ways">Способи підключення стилів</a>
+    <a href="#selectors">СЕЛЕКТОРИ</a>
+    <a class="sub" href="#sel-tag">Селектори тегу</a>
+    <a class="sub" href="#sel-class">Селектори класу</a>
+    <a class="sub" href="#sel-id">Селектори ідентифікаторів</a>
+    <a class="sub" href="#sel-other">Інші селектори</a>
+    <a href="#css">CSS: Шрифти Текст Таблиці Фон Контур Списки CSS Просунутий</a>
+    <a href="#vysnovky">ВИСНОВКИ до ЛР №2</a>
+    <a href="#pytannya">Контрольні питання</a>
+  </nav>
+
+  <main class="content">
+
+    <!-- ===== ТЕМА, МЕТА ===== -->
+    <section class="panel default" id="tema">
+      <h2>Лабораторна робота №2</h2>
+      <p><strong>Тема:</strong> Каскадні таблиці стилів. Селектори тегу, класу, ідентифікатора. Стильове оформлення текстових елементів в HTML-документах.</p>
+      <p><strong>Мета:</strong> придбати практичні навички роботи з селекторами, ідентифікаторами, списками, різноманітними властивостями кольору і фону, зовнішніми та внутрішніми відступами, плаваючими елементами, оформленням текстових елементів.</p>
+      <h3>Місце розташування</h3>
+      <dl class="links">
+        <dt>Власний WEB-застосунок</dt>
+        <dd>Репозиторій: <a href="https://github.com/kyrashchuk3/IK-43_appWEB-KyrashchukMykola-FIOT-2026" target="_blank">https://github.com/kyrashchuk3/IK-43_appWEB-KyrashchukMykola-FIOT-2026</a></dd>
+        <dd>Жива сторінка: <a href="https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/" target="_blank">https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/</a></dd>
+        <dt>Звітний HTML-документ</dt>
+        <dd>Репозиторій: <a href="https://github.com/kyrashchuk3/IK-43_appRECORD-KyrashchukMykola-FIOT-2026" target="_blank">https://github.com/kyrashchuk3/IK-43_appRECORD-KyrashchukMykola-FIOT-2026</a></dd>
+        <dd>Жива сторінка: <a href="https://kyrashchuk3.github.io/IK-43_appRECORD-KyrashchukMykola-FIOT-2026/" target="_blank">https://kyrashchuk3.github.io/IK-43_appRECORD-KyrashchukMykola-FIOT-2026/</a></dd>
+        <dt>Резюме</dt>
+        <dd>Жива сторінка: <a href="https://kyrashchuk3.github.io/IK-43_appRECORD-KyrashchukMykola-FIOT-2026/resume.html" target="_blank">https://kyrashchuk3.github.io/IK-43_appRECORD-KyrashchukMykola-FIOT-2026/resume.html</a></dd>
+        <dt>Самостійні роботи</dt>
+        <dd>Репозиторій: <a href="https://github.com/kyrashchuk3/IK-43_INDEPENDENT-KyrashchukMykola-FIOT-2026" target="_blank">https://github.com/kyrashchuk3/IK-43_INDEPENDENT-KyrashchukMykola-FIOT-2026</a></dd>
+        <dd>Жива сторінка: <a href="https://kyrashchuk3.github.io/IK-43_INDEPENDENT-KyrashchukMykola-FIOT-2026/" target="_blank">https://kyrashchuk3.github.io/IK-43_INDEPENDENT-KyrashchukMykola-FIOT-2026/</a></dd>
+      </dl>
+      <figure><img src="images/l2-main.jpg" alt="Рис. 1. Головна сторінка WEB-застосунку після стильового оформлення (ЛР №2)" loading="lazy"><figcaption>Рис. 1. Головна сторінка WEB-застосунку після стильового оформлення (ЛР №2)</figcaption></figure>
+    </section>
+
+    <!-- ===== СПОСОБИ ПІДКЛЮЧЕННЯ ===== -->
+    <section class="panel" id="ways">
+      <h2>Способи підключення стилів</h2>
+      <p><strong>CSS</strong> (Cascading Style Sheets, каскадні таблиці стилів) — мова опису зовнішнього вигляду HTML-документа. Стилі можна підключити чотирма способами:</p>
+      <table class="th">
+        <tr><th>Спосіб</th><th>Як записується</th><th>Коли застосовувати</th></tr>
+        <tr><td>Вбудований (inline)</td><td>атрибут <code class="t">style</code> у тегу</td><td>разове оформлення одного елемента; має найвищий пріоритет</td></tr>
+        <tr><td>Внутрішній</td><td>тег <code class="t">&lt;style&gt;</code> у <code class="t">&lt;head&gt;</code></td><td>стилі для однієї сторінки</td></tr>
+        <tr><td>Зовнішній</td><td><code class="t">&lt;link rel="stylesheet" href="style.css"&gt;</code></td><td>спільні стилі для всього сайту (у проєкті — <code class="t">style.css</code>)</td></tr>
+        <tr><td>Імпорт</td><td><code class="t">@import url(...)</code></td><td>підключення шрифтів або інших CSS-файлів</td></tr>
+      </table>
+      <span class="code-label">HTML</span><pre><code>&lt;!-- 1. Вбудований (inline) стиль: атрибут style --&gt;
+&lt;p style=&quot;color: crimson; font-weight: bold;&quot;&gt;Текст&lt;/p&gt;
+
+&lt;!-- 2. Внутрішня таблиця стилів: тег &lt;style&gt; у &lt;head&gt; --&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    p { color: navy; }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;!-- 3. Зовнішня таблиця стилів: окремий файл .css (використано в проєкті) --&gt;
+&lt;head&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+
+&lt;!-- 4. Імпорт однієї таблиці стилів в іншу --&gt;
+&lt;style&gt;
+  @import url(&quot;https://fonts.googleapis.com/css2?family=Montserrat&amp;display=swap&quot;);
+&lt;/style&gt;</code></pre>
+      <p class="note">У WEB-застосунку GadgetMarket використано <b>зовнішню</b> таблицю стилів <code class="t">style.css</code> та підключення шрифтів Google Fonts (Montserrat, Roboto Slab). Звіт використовує зовнішній файл <code class="t">report.css</code> з <code class="t">@import</code> шрифтів.</p>
+    </section>
+
+    <!-- ===== СЕЛЕКТОРИ ===== -->
+    <section class="panel" id="selectors">
+      <h2>Селектори</h2>
+      <p><strong>Селектор</strong> — частина CSS-правила, що визначає, до яких елементів застосовуються стилі. Правило має вигляд <code class="t">селектор { властивість: значення; }</code>.</p>
+      <table class="th">
+        <tr><th>Тип селектора</th><th>Синтаксис</th><th>Приклад у проєкті</th></tr>
+        <tr><td>Тегу</td><td><code class="t">тег</code></td><td><code class="t">body</code>, <code class="t">h2</code>, <code class="t">a</code></td></tr>
+        <tr><td>Класу</td><td><code class="t">.клас</code></td><td><code class="t">.feature</code>, <code class="t">.badge</code>, <code class="t">.accent</code></td></tr>
+        <tr><td>Ідентифікатора</td><td><code class="t">#id</code></td><td><code class="t">#page-title</code>, <code class="t">#promo</code></td></tr>
+        <tr><td>Універсальний</td><td><code class="t">*</code></td><td><code class="t">* { box-sizing: border-box; }</code></td></tr>
+        <tr><td>Дочірній</td><td><code class="t">A &gt; B</code></td><td><code class="t">.menu &gt; li</code></td></tr>
+        <tr><td>Нащадка</td><td><code class="t">A B</code></td><td><code class="t">.menu a</code></td></tr>
+        <tr><td>Сусідній</td><td><code class="t">A + B</code></td><td><code class="t">h1 + p</code></td></tr>
+        <tr><td>Загальний сусідній</td><td><code class="t">A ~ B</code></td><td><code class="t">h2 ~ h3</code></td></tr>
+        <tr><td>Атрибута</td><td><code class="t">[attr]</code>, <code class="t">[attr="v"]</code></td><td><code class="t">input[required]</code>, <code class="t">a[target="_blank"]</code></td></tr>
+        <tr><td>Псевдокласи / псевдоелементи</td><td><code class="t">:hover</code>, <code class="t">::before</code></td><td><code class="t">.feature:hover</code>, <code class="t">h2::before</code></td></tr>
+      </table>
+      <p><strong>Специфічність</strong> (пріоритет) зростає так: тег (0,0,1) → клас/атрибут/псевдоклас (0,1,0) → id (1,0,0) → inline-стиль → <code class="t">!important</code>.</p>
+    </section>
+
+    <section class="panel" id="sel-tag">
+      <h2>Селектори тегу</h2>
+      <p>Селектор тегу застосовує стилі до <b>всіх</b> елементів з цим ім'ям. У проєкті ним задано базовий шрифт сторінки, вигляд усіх заголовків h2 та всіх посилань.</p>
+      <span class="code-label">HTML</span><pre><code>&lt;body&gt;
+  &lt;h2&gt;Каталог товарів&lt;/h2&gt;
+  &lt;h3&gt;Категорії&lt;/h3&gt;
+  &lt;ul&gt; ... &lt;/ul&gt;
+  &lt;a href=&quot;about.html&quot;&gt;Про проєкт&lt;/a&gt;
+&lt;/body&gt;</code></pre>
+      <span class="code-label css">CSS</span><pre><code>/* ===== Селектори тегу ===== */
+body {
+  font-family: &quot;Montserrat&quot;, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+h1, h2, h3 {
+  font-family: &quot;Roboto Slab&quot;, Georgia, serif;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 28px;
+  color: var(--primary-dark);
+  margin: 8px 0 18px;
+  padding-bottom: 6px;
+  border-bottom: 3px solid var(--primary);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color .2s;
+}
+
+a:hover {
+  color: var(--hot);
+  text-decoration: underline;
+}</code></pre>
+      <figure><img src="images/l2-tag.jpg" alt="Рис. 2. Результат: шрифт body, заголовки h2/h3 та посилання" loading="lazy"><figcaption>Рис. 2. Результат: шрифт body, заголовки h2/h3 та посилання</figcaption></figure>
+    </section>
+
+    <section class="panel" id="sel-class">
+      <h2>Селектори класів</h2>
+      <p>Селектор класу (<code class="t">.ім'я</code>) застосовується до всіх елементів з атрибутом <code class="t">class="ім'я"</code>. Один елемент може мати кілька класів (<code class="t">class="feature feature--hot"</code>), а один клас — використовуватися багато разів.</p>
+      <span class="code-label">HTML</span><pre><code>&lt;div class=&quot;features&quot;&gt;
+  &lt;article class=&quot;feature&quot;&gt;
+    &lt;span class=&quot;badge&quot;&gt;🚚&lt;/span&gt;
+    &lt;h3 class=&quot;feature-title&quot;&gt;Швидка доставка&lt;/h3&gt;
+    &lt;p class=&quot;feature-text&quot;&gt;Відправка в день замовлення, доставка за &lt;span class=&quot;accent&quot;&gt;1–2 дні&lt;/span&gt;.&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;article class=&quot;feature feature--hot&quot;&gt;
+    &lt;span class=&quot;badge&quot;&gt;🔥&lt;/span&gt;
+    &lt;h3 class=&quot;feature-title&quot;&gt;Знижки до −20%&lt;/h3&gt;
+    &lt;p class=&quot;feature-text&quot;&gt;Чорна п&#x27;ятниця триває до &lt;span class=&quot;accent&quot;&gt;30 листопада&lt;/span&gt;.&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;article class=&quot;feature&quot;&gt;
+    &lt;span class=&quot;badge&quot;&gt;🛡️&lt;/span&gt;
+    &lt;h3 class=&quot;feature-title&quot;&gt;Гарантія&lt;/h3&gt;
+    &lt;p class=&quot;feature-text&quot;&gt;Офіційна гарантія виробника від &lt;span class=&quot;accent&quot;&gt;12 місяців&lt;/span&gt;.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre>
+      <span class="code-label css">CSS</span><pre><code>/* ===== Селектори класів ===== */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.feature {
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: var(--radius);
+  background: #f9fafb;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.feature:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(43, 89, 195, .18);
+}
+
+.feature--hot {
+  background: #fff1f2;
+  border-color: var(--hot);
+}
+
+.badge {
+  display: inline-grid;
+  place-items: center;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--accent);
+  font-size: 24px;
+}
+
+.feature-title {
+  margin: 12px 0 6px;
+  font-size: 19px;
+}
+
+.feature-text {
+  color: var(--muted);
+}
+
+.accent {
+  color: var(--hot);
+  font-weight: 700;
+}</code></pre>
+      <figure><img src="images/l2-class.jpg" alt="Рис. 3. Блок «Чому обирають нас», оформлений класами .feature, .badge, .accent" loading="lazy"><figcaption>Рис. 3. Блок «Чому обирають нас», оформлений класами .feature, .badge, .accent</figcaption></figure>
+    </section>
+
+    <section class="panel" id="sel-id">
+      <h2>Селектори ідентифікаторів</h2>
+      <p>Селектор ідентифікатора (<code class="t">#id</code>) застосовується до <b>одного унікального</b> елемента сторінки. Має вищу специфічність, ніж клас. Id також використовують для якорів (<code class="t">href="#promo"</code>) і доступу з JavaScript.</p>
+      <span class="code-label">HTML</span><pre><code>&lt;h1 id=&quot;page-title&quot;&gt;Інтернет-магазин електроніки GadgetMarket&lt;/h1&gt;
+&lt;p class=&quot;lead&quot;&gt;Смартфони, ноутбуки, аудіо та аксесуари з офіційною гарантією і доставкою по всій Україні.&lt;/p&gt;
+
+&lt;aside id=&quot;promo&quot;&gt;
+  &lt;p id=&quot;promo-title&quot;&gt;Промокод &lt;strong&gt;FIOT2026&lt;/strong&gt;&lt;/p&gt;
+  &lt;p&gt;Додаткова знижка 5% на перше замовлення&lt;/p&gt;
+&lt;/aside&gt;</code></pre>
+      <span class="code-label css">CSS</span><pre><code>/* ===== Селектори ідентифікатора ===== */
+#page-title {
+  font-size: 40px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--primary-dark);
+  letter-spacing: -0.5px;
+  margin: 12px 0 6px;
+}
+
+#promo {
+  margin: 0 0 24px;
+  padding: 22px 28px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+  color: #fff;
+  text-align: center;
+  border: 3px dashed var(--accent);
+}
+
+#promo-title {
+  font-size: 26px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+#promo-title strong {
+  color: var(--accent);
+}</code></pre>
+      <figure><img src="images/l2-id-title.jpg" alt="Рис. 4. Заголовок #page-title" loading="lazy"><figcaption>Рис. 4. Заголовок #page-title</figcaption></figure>
+      <figure><img src="images/l2-id-promo.jpg" alt="Рис. 5. Блок акції #promo з #promo-title" loading="lazy"><figcaption>Рис. 5. Блок акції #promo з #promo-title</figcaption></figure>
+    </section>
+
+    <section class="panel" id="sel-other">
+      <h2>Інші селектори</h2>
+      <h3>Універсальний селектор</h3>
+      <span class="code-label css">CSS</span><pre><code>/* Універсальний селектор: скидання відступів для всіх елементів */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}</code></pre>
+      <h3>Дочірній селектор і селектор нащадка</h3>
+      <span class="code-label">HTML</span><pre><code>&lt;nav&gt;
+  &lt;ul class=&quot;menu&quot;&gt;
+    &lt;li&gt;&lt;a href=&quot;#catalog&quot;&gt;Каталог&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#products&quot;&gt;Товари&lt;/a&gt;&lt;/li&gt;
+    ...
+    &lt;li&gt;&lt;a href=&quot;https://github.com/...&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;GitHub&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+      <span class="code-label css">CSS</span><pre><code>/* Дочірній селектор: лише прямі нащадки-&lt;li&gt; меню */
+.menu &gt; li {
+  list-style: none;
+  display: inline-block;
+}
+
+/* Нащадок: посилання всередині меню */
+.menu a {
+  display: block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.menu a:hover {
+  background: var(--primary);
+  color: #fff;
+  text-decoration: none;
+}</code></pre>
+      <figure><img src="images/l2-child.jpg" alt="Рис. 6. Меню: .menu &gt; li в рядок, .menu a — «пігулки» з hover" loading="lazy"><figcaption>Рис. 6. Меню: .menu > li в рядок, .menu a — «пігулки» з hover</figcaption></figure>
+      <h3>Сусідні селектори</h3>
+      <span class="code-label">HTML</span><pre><code>&lt;h1 id=&quot;page-title&quot;&gt;Інтернет-магазин електроніки GadgetMarket&lt;/h1&gt;
+&lt;p class=&quot;lead&quot;&gt;Смартфони, ноутбуки, аудіо та аксесуари з офіційною гарантією і доставкою по всій Україні.&lt;/p&gt;</code></pre>
+      <span class="code-label css">CSS</span><pre><code>/* Сусідній селектор: абзац, що йде одразу після заголовка h1 */
+h1 + p {
+  text-align: center;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+
+/* Загальний сусідній селектор: всі h3 після h2 в межах секції */
+h2 ~ h3 {
+  color: var(--primary);
+  margin-top: 14px;
+}</code></pre>
+      <figure><img src="images/l2-id-title.jpg" alt="Рис. 7. Абзац після h1 (h1 + p) — по центру, курсивом, сірим" loading="lazy"><figcaption>Рис. 7. Абзац після h1 (h1 + p) — по центру, курсивом, сірим</figcaption></figure>
+      <h3>Селектори атрибутів</h3>
+      <span class="code-label">HTML</span><pre><code>&lt;input type=&quot;text&quot;  id=&quot;name&quot;  name=&quot;name&quot;  placeholder=&quot;Ваше ім&#x27;я&quot; required&gt;
+&lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; placeholder=&quot;example@mail.com&quot; required&gt;
+&lt;textarea id=&quot;message&quot; name=&quot;message&quot; rows=&quot;4&quot;&gt;&lt;/textarea&gt;
+&lt;a href=&quot;https://github.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;GitHub&lt;/a&gt;</code></pre>
+      <span class="code-label css">CSS</span><pre><code>/* Селектори атрибутів */
+input[required] {
+  border-left: 4px solid var(--hot);
+}
+
+input[type=&quot;email&quot;]:focus,
+input[type=&quot;text&quot;]:focus,
+textarea:focus {
+  outline: 3px solid var(--accent);   /* контур при фокусі */
+  outline-offset: 2px;
+}
+
+a[target=&quot;_blank&quot;]::after {
+  content: &quot; ↗&quot;;
+  font-size: .85em;
+}
+
+img[alt=&quot;&quot;] {
+  border: 2px dashed var(--hot);
+}</code></pre>
+      <figure><img src="images/l2-attr.jpg" alt="Рис. 8. Обов&#x27;язкові поля input[required] мають червону смугу ліворуч" loading="lazy"><figcaption>Рис. 8. Обов'язкові поля input[required] мають червону смугу ліворуч</figcaption></figure>
+    </section>
+
+    <!-- ===== CSS: шрифти, текст ... ===== -->
+    <section class="panel" id="css">
+      <h2>CSS: Шрифти, Текст, Таблиці, Фон, Контур, Списки, CSS Просунутий</h2>
+
+      <h3>1. Шрифти, колір тексту, фон, контур</h3>
+      <table class="th">
+        <tr><th>Група</th><th>Властивості, що використані</th></tr>
+        <tr><td>Шрифти</td><td><code class="t">font-family</code>, <code class="t">font-size</code>, <code class="t">font-weight</code>, <code class="t">font-style</code>, <code class="t">font-variant</code>, <code class="t">line-height</code>, підключення Google Fonts</td></tr>
+        <tr><td>Текст</td><td><code class="t">color</code>, <code class="t">text-align</code>, <code class="t">text-transform</code>, <code class="t">text-decoration</code>, <code class="t">letter-spacing</code>, <code class="t">text-shadow</code></td></tr>
+        <tr><td>Фон</td><td><code class="t">background-color</code>, <code class="t">background-image</code>, <code class="t">linear-gradient()</code>, <code class="t">background-repeat</code>, <code class="t">background-position</code>, <code class="t">background-size</code></td></tr>
+        <tr><td>Контур</td><td><code class="t">outline</code>, <code class="t">outline-offset</code>, <code class="t">outline-color</code> (на відміну від border, не займає місця)</td></tr>
+      </table>
+      <span class="code-label">HTML</span><pre><code>&lt;p class=&quot;lead&quot;&gt;Смартфони, ноутбуки, аудіо та аксесуари ...&lt;/p&gt;
+&lt;section id=&quot;advantages&quot;&gt;&lt;h2&gt;Чому обирають нас&lt;/h2&gt; ... &lt;/section&gt;
+&lt;h3 class=&quot;feature-title&quot;&gt;Швидка доставка&lt;/h3&gt;
+&lt;figure class=&quot;card&quot;&gt; ... &lt;figcaption&gt;Смартфон Nova X&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;footer class=&quot;footer&quot;&gt; ... &lt;/footer&gt;</code></pre>
+      <span class="code-label css">CSS</span><pre><code>/* ===== Оформлення тексту: шрифти, колір, фон, контур, тінь ===== */
+.lead {
+  font-family: &quot;Montserrat&quot;, sans-serif;   /* шрифт */
+  font-weight: 400;
+  color: var(--muted);                      /* колір тексту */
+}
+
+#advantages h2 {
+  text-shadow: 2px 2px 0 var(--accent);     /* тінь тексту */
+}
+
+.feature-title {
+  font-variant: small-caps;                 /* капітель */
+  text-decoration: underline wavy var(--accent);
+  text-underline-offset: 5px;
+}
+
+.footer {
+  text-align: center;
+  padding: 26px 20px;
+  background: #1f2937 url(&quot;images/logo.svg&quot;) no-repeat right 20px center / 40px;  /* фон */
+  color: #e5e7eb;
+  font-size: 14px;
+  letter-spacing: .3px;
+}
+
+.footer a { color: #93c5fd; }
+
+.card figcaption {
+  outline: 2px solid transparent;
+  transition: outline-color .2s;
+}
+
+.card:hover figcaption {
+  outline-color: var(--primary);            /* контур */
+  outline-offset: -4px;
+}</code></pre>
+      <figure><img src="images/l2-class.jpg" alt="Рис. 9. text-shadow заголовка, small-caps і хвиляста лінія під назвами переваг" loading="lazy"><figcaption>Рис. 9. text-shadow заголовка, small-caps і хвиляста лінія під назвами переваг</figcaption></figure>
+      <figure><img src="images/l2-footer.jpg" alt="Рис. 10. Підвал: фон-колір + фонове зображення логотипа" loading="lazy"><figcaption>Рис. 10. Підвал: фон-колір + фонове зображення логотипа</figcaption></figure>
+
+      <h3>2. CSS-властивості для таблиць</h3>
+      <p>Використано <code class="t">border-collapse</code>, <code class="t">caption-side</code>, <code class="t">padding</code>, <code class="t">text-transform</code>, «зебру» через <code class="t">:nth-child(even)</code> та підсвічування рядка <code class="t">tr:hover</code>, кольори статусів через класи.</p>
+      <span class="code-label css">CSS</span><pre><code>/* ===== CSS для таблиць ===== */
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: none;
+  font-size: 15px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.price-table caption {
+  caption-side: top;
+  font-weight: 700;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.price-table th {
+  background: var(--primary);
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 1px;
+  padding: 12px;
+}
+
+.price-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  border-left: none; border-right: none;
+}
+
+.price-table tbody tr:nth-child(even) { background: #eef3ff; }
+.price-table tbody tr:hover { background: #fff7d6; }
+
+.price-table .sale { color: var(--hot); font-weight: 700; }
+
+.status--ok    { color: #15803d; }
+.status--low   { color: #b45309; }
+.status--order { color: var(--muted); font-style: italic; }
+
+.price-table tfoot td { font-style: italic; font-size: 13px; color: var(--muted); }</code></pre>
+      <figure><img src="images/l2-table.jpg" alt="Рис. 11. Таблиця порівняння товарів після оформлення" loading="lazy"><figcaption>Рис. 11. Таблиця порівняння товарів після оформлення</figcaption></figure>
+
+      <h3>3. Багаторівневі списки</h3>
+      <p>Автоматична нумерація 1. / 1.1. / 1.1.1. виконана CSS-лічильниками: <code class="t">counter-reset</code>, <code class="t">counter-increment</code>, <code class="t">counters()</code> у псевдоелементі <code class="t">::before</code>. Колір маркерів звичайних списків змінено псевдоелементом <code class="t">::marker</code>.</p>
+      <span class="code-label">HTML</span><pre><code>&lt;ol class=&quot;tree&quot;&gt;
+  &lt;li&gt;Комп&#x27;ютери
+    &lt;ol&gt;
+      &lt;li&gt;Ноутбуки
+        &lt;ol&gt;
+          &lt;li&gt;Ультрабуки&lt;/li&gt;
+          &lt;li&gt;Ігрові&lt;/li&gt;
+        &lt;/ol&gt;
+      &lt;/li&gt;
+      &lt;li&gt;Монітори&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Мобільні пристрої
+    &lt;ol&gt;
+      &lt;li&gt;Смартфони&lt;/li&gt;
+      &lt;li&gt;Планшети&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+      <span class="code-label css">CSS</span><pre><code>/* ===== Багаторівневий список з автонумерацією 1. / 1.1. / 1.1.1. ===== */
+.tree, .tree ol {
+  list-style: none;
+  counter-reset: item;
+  margin-left: 0;
+}
+
+.tree ol { padding-left: 26px; }
+
+.tree li {
+  counter-increment: item;
+  margin: 4px 0;
+}
+
+.tree li::before {
+  content: counters(item, &quot;.&quot;) &quot;. &quot;;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* Маркери звичайних списків */
+ul[type=&quot;disc&quot;] li::marker { color: var(--primary); }
+ul[type=&quot;circle&quot;] li::marker { color: var(--hot); }</code></pre>
+      <figure><img src="images/l2-mlist.jpg" alt="Рис. 12. Багаторівневий список з нумерацією через counters()" loading="lazy"><figcaption>Рис. 12. Багаторівневий список з нумерацією через counters()</figcaption></figure>
+
+      <h3>4. CSS Просунутий</h3>
+      <p>CSS-змінні (<code class="t">:root { --primary: ... }</code>), анімація <code class="t">@keyframes</code>, переходи <code class="t">transition</code>, трансформації <code class="t">transform</code>, тіні <code class="t">box-shadow</code>, градієнти, псевдоелементи <code class="t">::before</code>/<code class="t">::after</code>, фільтри <code class="t">filter</code>, CSS Grid / Flexbox, медіазапити <code class="t">@media</code> для адаптивності, <code class="t">position: sticky</code> і <code class="t">backdrop-filter</code> для шапки.</p>
+      <span class="code-label">HTML</span><pre><code>&lt;article class=&quot;feature feature--hot&quot;&gt;
+  &lt;span class=&quot;badge&quot;&gt;🔥&lt;/span&gt;   &lt;!-- пульсує (animation) --&gt;
+  ...
+&lt;/article&gt;
+&lt;h2&gt;Каталог товарів&lt;/h2&gt;          &lt;!-- ::before — градієнтна смужка --&gt;
+&lt;section class=&quot;hero&quot;&gt;&lt;img src=&quot;images/banner.svg&quot; ...&gt;&lt;/section&gt;  &lt;!-- filter при наведенні --&gt;</code></pre>
+      <span class="code-label css">CSS</span><pre><code>/* ===== CSS просунутий: анімації, псевдоелементи, градієнти, адаптивність ===== */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
+
+.feature--hot .badge {
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+h2::before {
+  content: &quot;&quot;;
+  display: inline-block;
+  width: 10px; height: 26px;
+  margin-right: 10px;
+  vertical-align: -4px;
+  border-radius: 3px;
+  background: linear-gradient(var(--primary), var(--accent));
+}
+
+.hero img {
+  filter: saturate(1.15);
+  transition: filter .3s;
+}
+
+.hero:hover img { filter: saturate(1.4) brightness(1.05); }
+
+@media (max-width: 640px) {
+  #page-title { font-size: 28px; }
+  .header { padding: 10px 16px; }
+  section { padding: 18px; }
+}</code></pre>
+    </section>
+
+    <!-- ===== ВИСНОВКИ ===== -->
+    <section class="panel" id="vysnovky">
+      <h2>Висновки до ЛР №2</h2>
+      <p>У ході лабораторної роботи №2 вивчено каскадні таблиці стилів та способи їх підключення до HTML-документа (inline, внутрішня, зовнішня таблиця, <code class="t">@import</code>).</p>
+      <p>У власному WEB-застосунку GadgetMarket застосовано селектори тегу, класу та ідентифікатора, а також універсальний, дочірній, нащадка, сусідні селектори і селектори атрибутів. Виконано стильове оформлення текстових елементів: підключено шрифти Google Fonts, налаштовано колір і тінь тексту, фон (кольори, градієнти, фонові зображення), контури <code class="t">outline</code>, таблиці («зебра», hover) та багаторівневі списки з автонумерацією через CSS-лічильники. Застосовано елементи просунутого CSS: змінні, анімації, переходи, трансформації, Grid/Flexbox, медіазапити.</p>
+      <p>Створено та оформлено резюме, звітний HTML-документ переведено на спільну зовнішню таблицю стилів і доповнено результатами ЛР №2. Усі результати опубліковано на GitHub Pages.</p>
+    </section>
+
+    <!-- ===== КОНТРОЛЬНІ ПИТАННЯ ===== -->
+    <section class="panel" id="pytannya">
+      <h2>Контрольні питання</h2>
+      <h4>1. Для чого використовуються каскадні таблиці стилів?</h4>
+      <p>CSS відокремлює оформлення від змісту: HTML описує структуру, а CSS — вигляд (кольори, шрифти, відступи, розташування, анімації). Це спрощує підтримку, дозволяє змінювати дизайн усього сайту в одному файлі та адаптувати сторінку під різні пристрої.</p>
+      <h4>2. Які методи визначення стилів у HTML-документі ви знаєте?</h4>
+      <p>Вбудований стиль (атрибут <code class="t">style</code>), внутрішня таблиця стилів (<code class="t">&lt;style&gt;</code> у <code class="t">&lt;head&gt;</code>), зовнішня таблиця стилів (<code class="t">&lt;link rel="stylesheet"&gt;</code>) та імпорт (<code class="t">@import</code>).</p>
+      <h4>3. У чому різниця між принципами каскадування і спадкування?</h4>
+      <p><b>Каскадування</b> — механізм вибору, яке з кількох правил для одного елемента переможе: враховуються джерело стилю, специфічність селектора, <code class="t">!important</code> і порядок запису (пізніше правило перекриває раннє). <b>Спадкування</b> — передача значень деяких властивостей (color, font-*, line-height тощо) від батьківського елемента до дочірніх, якщо для них ці властивості не задано. Властивості на кшталт border, margin, padding не успадковуються.</p>
+      <h4>4. Як в HTML-документі оформлюються селектори тегу і класу?</h4>
+      <p>Селектор тегу — це ім'я тегу: <code class="t">p { color: navy; }</code>, діє на всі абзаци. Селектор класу записується з крапкою: <code class="t">.accent { color: red; }</code>, а в HTML клас призначається атрибутом <code class="t">class="accent"</code>. Можна поєднувати: <code class="t">p.accent</code>.</p>
+      <h4>5. Для чого використовується ідентифікатор?</h4>
+      <p>Атрибут <code class="t">id</code> задає унікальне ім'я одному елементу сторінки. Його використовують для селектора <code class="t">#id</code> у CSS (з високою специфічністю), для якірних посилань <code class="t">href="#id"</code>, зв'язку <code class="t">label for</code> з полем форми та доступу до елемента з JavaScript (<code class="t">getElementById</code>).</p>
+      <h4>6. Наведіть приклади оформлення текстових елементів</h4>
+      <span class="code-label css">CSS</span><pre><code>.lead      { font: italic 18px &quot;Montserrat&quot;, sans-serif; color: #6b7280; text-align: center; }
+h2         { font-family: &quot;Roboto Slab&quot;, serif; text-shadow: 2px 2px 0 #ffd23f; }
+.accent    { color: #ef4444; font-weight: 700; }
+.title     { text-transform: uppercase; letter-spacing: 2px; }
+.link      { text-decoration: underline wavy #ffd23f; text-underline-offset: 5px; }</code></pre>
+    </section>
+
+  </main>
+</div>
+
+<footer>&copy; 2026 Киращук Микола Петрович, КПІ ім. Ігоря Сікорського, ФІОТ</footer>
+</body>
+</html>

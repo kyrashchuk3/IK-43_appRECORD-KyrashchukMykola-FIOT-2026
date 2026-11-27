@@ -4,46 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Звіти з лабораторних робіт — Киращук Микола Петрович</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Times New Roman", Times, serif; background: #f4f6fb; color: #111827; }
-    header { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 20px 32px 8px; max-width: 1280px; margin: 0 auto; }
-    header h1 { margin: 0; font-size: 24px; text-align: center; text-transform: uppercase; }
-    header .author { text-align: center; font-weight: bold; font-size: 18px; margin: 10px 0 0; }
-    .photo { width: 110px; height: 130px; border: 1px solid #111; display: flex; align-items: center; justify-content: center; text-align: center; background: #fff; overflow: hidden; }
-    .photo img { width: 100%; height: 100%; object-fit: cover; }
-    .labs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 12px 32px; max-width: 1280px; margin: 0 auto; }
-    .lab { display: block; padding: 10px 14px; border: 1px solid #111; border-radius: 14px; background: #fff; color: #111; text-decoration: none; font-size: 14px; text-align: center; }
-    .lab.active { background: #fde047; font-weight: bold; }
-    .lab.disabled { color: #9ca3af; border-color: #d1d5db; pointer-events: none; }
-    .layout { display: grid; grid-template-columns: 300px 1fr; gap: 20px; padding: 12px 32px 40px; max-width: 1280px; margin: 0 auto; align-items: start; }
-    nav.side { display: flex; flex-direction: column; gap: 10px; position: sticky; top: 12px; }
-    nav.side a { display: block; padding: 12px 18px; border: 1px solid #111; border-radius: 40px; background: #fff; color: #111; text-decoration: none; font-weight: bold; }
-    nav.side a.sub { margin-left: 50px; font-family: Arial, sans-serif; font-size: 13px; text-align: center; padding: 9px; }
-    nav.side a:hover { background: #e0e7ff; }
-    .content { background: #fff; border: 1px solid #111; min-height: 600px; padding: 8px 28px 28px; font-size: 17px; line-height: 1.5; }
-    .panel { display: none; }
-    .panel:target, .content:not(:has(.panel:target)) #tema { display: block; }
-    .panel h2 { border-bottom: 2px solid #1d4ed8; padding-bottom: 4px; color: #1d4ed8; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 6px; overflow: auto; font-size: 13px; line-height: 1.45; max-height: 600px; }
-    figure { margin: 16px 0; }
-    figure img { max-width: 100%; border: 1px solid #cbd5e1; }
-    figcaption { font-style: italic; text-align: center; font-size: 15px; }
-    table.th { border-collapse: collapse; width: 100%; font-size: 15px; }
-    table.th th, table.th td { border: 1px solid #94a3b8; padding: 6px 8px; text-align: left; vertical-align: top; }
-    table.th th { background: #e0e7ff; }
-    code.t { background: #eef2ff; padding: 1px 5px; border-radius: 4px; font-size: 14px; }
-    dl.links dt { font-weight: bold; margin-top: 8px; }
-    footer { text-align: center; padding: 16px; font-size: 14px; color: #6b7280; }
-    @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } nav.side { position: static; } header { grid-template-columns: 1fr; } .photo { margin: 0 auto; } }
-  </style>
+  <link rel="stylesheet" href="report.css">
 </head>
 <body>
 
 <header>
   <div>
     <h1>Звіти з лабораторних робіт<br>з дисципліни «WEB-орієнтовані технології. Frontend розробки»</h1>
-    <p class="author">Виконавець: студент групи ІК-43 Киращук Микола Петрович</p>
+    <p class="author">Виконавець: студент групи <b>ІК-43</b> <b>Киращук Микола Петрович</b></p>
   </div>
   <div class="photo">
     <!-- Замініть на своє фото: покладіть файл images/photo.jpg і розкоментуйте рядок нижче -->
@@ -52,7 +20,7 @@
   </div>
 </header>
 
-<nav class="labs"><a class="lab active" href="#tema">Лабораторна<br>робота №1</a><a class="lab disabled" href="#">Лабораторна<br>робота №2</a><a class="lab disabled" href="#">Лабораторна<br>робота №3</a><a class="lab disabled" href="#">Лабораторна<br>робота №4</a><a class="lab disabled" href="#">Лабораторна<br>робота №5</a><a class="lab disabled" href="#">Лабораторна<br>робота №6</a><a class="lab disabled" href="#">Лабораторна<br>робота №7</a><a class="lab disabled" href="#">Лабораторна<br>робота №8</a><a class="lab disabled" href="#">Лабораторна<br>робота №9</a></nav>
+<nav class="labs"><a class="lab active" href="index.html">Лабораторна<br>робота №1</a><a class="lab " href="lab2.html">Лабораторна<br>робота №2</a><a class="lab disabled" href="#">Лабораторна<br>робота №3</a><a class="lab disabled" href="#">Лабораторна<br>робота №4</a><a class="lab disabled" href="#">Лабораторна<br>робота №5</a><a class="lab disabled" href="#">Лабораторна<br>робота №6</a><a class="lab disabled" href="#">Лабораторна<br>робота №7</a><a class="lab disabled" href="#">Лабораторна<br>робота №8</a><a class="lab disabled" href="#">Лабораторна<br>робота №9</a><a class="lab extra" href="resume.html">Резюме</a></nav>
 
 <div class="layout">
   <nav class="side">
@@ -73,7 +41,7 @@
   <main class="content">
 
     <!-- ===== ТЕМА, МЕТА ===== -->
-    <section class="panel" id="tema">
+    <section class="panel default" id="tema">
       <h2>Лабораторна робота №1.1</h2>
       <p><strong>Тема:</strong> Теги та атрибути HTML-документа. Структурна розмітка. Git. GitHub. Робота з репозиторіями. Опис логіки власного WEB-застосунку.</p>
       <p><strong>Мета:</strong> придбати практичні навички роботи з GitHub, репозиторіями, HTML-документом, таблицями, зображеннями, посиланнями, списками, формами. Створити шаблон звітного HTML-документа для відображення результатів роботи всіх лабораторних робіт.</p>
@@ -193,7 +161,7 @@
     <!-- ===== ТАБЛИЦЯ ===== -->
     <section class="panel" id="table">
       <h2>HTML-код таблиці</h2>
-      <pre><code>&lt;table border=&quot;1&quot; cellpadding=&quot;8&quot; cellspacing=&quot;0&quot;&gt;
+      <pre><code>&lt;table class=&quot;price-table&quot; border=&quot;1&quot; cellpadding=&quot;8&quot; cellspacing=&quot;0&quot;&gt;
   &lt;caption&gt;Таблиця 1. Характеристики та ціни популярних товарів&lt;/caption&gt;
   &lt;thead&gt;
     &lt;tr&gt;
@@ -212,28 +180,28 @@
       &lt;td rowspan=&quot;2&quot;&gt;Смартфони&lt;/td&gt;
       &lt;td&gt;Nova X&lt;/td&gt;
       &lt;td align=&quot;right&quot;&gt;14 999&lt;/td&gt;
-      &lt;td align=&quot;right&quot;&gt;12 999&lt;/td&gt;
-      &lt;td&gt;Є в наявності&lt;/td&gt;
+      &lt;td align=&quot;right&quot; class=&quot;sale&quot;&gt;12 999&lt;/td&gt;
+      &lt;td class=&quot;status status--ok&quot;&gt;Є в наявності&lt;/td&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
       &lt;td&gt;Nova Lite&lt;/td&gt;
       &lt;td align=&quot;right&quot;&gt;8 499&lt;/td&gt;
-      &lt;td align=&quot;right&quot;&gt;7 299&lt;/td&gt;
-      &lt;td&gt;Закінчується&lt;/td&gt;
+      &lt;td align=&quot;right&quot; class=&quot;sale&quot;&gt;7 299&lt;/td&gt;
+      &lt;td class=&quot;status status--low&quot;&gt;Закінчується&lt;/td&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
       &lt;td&gt;Ноутбуки&lt;/td&gt;
       &lt;td&gt;AirBook 14&lt;/td&gt;
       &lt;td align=&quot;right&quot;&gt;36 999&lt;/td&gt;
-      &lt;td align=&quot;right&quot;&gt;32 499&lt;/td&gt;
-      &lt;td&gt;Є в наявності&lt;/td&gt;
+      &lt;td align=&quot;right&quot; class=&quot;sale&quot;&gt;32 499&lt;/td&gt;
+      &lt;td class=&quot;status status--ok&quot;&gt;Є в наявності&lt;/td&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
       &lt;td&gt;Аудіо&lt;/td&gt;
       &lt;td&gt;SoundMax&lt;/td&gt;
       &lt;td align=&quot;right&quot;&gt;3 299&lt;/td&gt;
-      &lt;td align=&quot;right&quot;&gt;2 799&lt;/td&gt;
-      &lt;td&gt;Під замовлення&lt;/td&gt;
+      &lt;td align=&quot;right&quot; class=&quot;sale&quot;&gt;2 799&lt;/td&gt;
+      &lt;td class=&quot;status status--order&quot;&gt;Під замовлення&lt;/td&gt;
     &lt;/tr&gt;
   &lt;/tbody&gt;
   &lt;tfoot&gt;
@@ -343,6 +311,29 @@
   &lt;li&gt;Укрпошта (2–5 днів)&lt;/li&gt;
   &lt;li&gt;Самовивіз з магазину (у день замовлення)&lt;/li&gt;
 &lt;/ol&gt;
+
+&lt;h3&gt;Структура каталогу (багаторівневий список)&lt;/h3&gt;
+&lt;!-- L2-MLIST-START --&gt;
+&lt;ol class=&quot;tree&quot;&gt;
+  &lt;li&gt;Комп&#x27;ютери
+    &lt;ol&gt;
+      &lt;li&gt;Ноутбуки
+        &lt;ol&gt;
+          &lt;li&gt;Ультрабуки&lt;/li&gt;
+          &lt;li&gt;Ігрові&lt;/li&gt;
+        &lt;/ol&gt;
+      &lt;/li&gt;
+      &lt;li&gt;Монітори&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Мобільні пристрої
+    &lt;ol&gt;
+      &lt;li&gt;Смартфони&lt;/li&gt;
+      &lt;li&gt;Планшети&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;
+&lt;!-- L2-MLIST-END --&gt;
 
 &lt;h3&gt;Терміни&lt;/h3&gt;
 &lt;dl&gt;
@@ -467,6 +458,8 @@
   &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
   &lt;meta name=&quot;description&quot; content=&quot;GadgetMarket — інтернет-магазин електроніки та гаджетів&quot;&gt;
   &lt;title&gt;GadgetMarket — інтернет-магазин електроніки&lt;/title&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&amp;family=Roboto+Slab:wght@400;700&amp;display=swap&quot;&gt;
   &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
 &lt;/head&gt;
 &lt;body&gt;
@@ -485,16 +478,44 @@
         &lt;li&gt;&lt;a href=&quot;#order&quot;&gt;Як замовити&lt;/a&gt;&lt;/li&gt;
         &lt;li&gt;&lt;a href=&quot;#feedback&quot;&gt;Зворотний зв&#x27;язок&lt;/a&gt;&lt;/li&gt;
         &lt;li&gt;&lt;a href=&quot;about.html&quot; title=&quot;Опис предметної галузі та бізнес-логіки&quot;&gt;Про проєкт&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;https://github.com/kyrashchuk3/IK-43_appWEB-KyrashchukMykola-FIOT-2026&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;GitHub&lt;/a&gt;&lt;/li&gt;
       &lt;/ul&gt;
     &lt;/nav&gt;
   &lt;/header&gt;
 
   &lt;main&gt;
-    &lt;h1&gt;Інтернет-магазин електроніки GadgetMarket&lt;/h1&gt;
+    &lt;!-- L2-ID-START --&gt;
+    &lt;h1 id=&quot;page-title&quot;&gt;Інтернет-магазин електроніки GadgetMarket&lt;/h1&gt;
+    &lt;p class=&quot;lead&quot;&gt;Смартфони, ноутбуки, аудіо та аксесуари з офіційною гарантією і доставкою по всій Україні.&lt;/p&gt;
+    &lt;!-- L2-ID-END --&gt;
 
     &lt;!-- ===== ЗОБРАЖЕННЯ: БАНЕР ===== --&gt;
     &lt;section class=&quot;hero&quot;&gt;
       &lt;img src=&quot;images/banner.svg&quot; alt=&quot;Банер акції: знижка 20% на гаджети&quot; width=&quot;900&quot; height=&quot;260&quot;&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ===== ПЕРЕВАГИ (селектори класів) ===== --&gt;
+    &lt;section id=&quot;advantages&quot;&gt;
+      &lt;h2&gt;Чому обирають нас&lt;/h2&gt;
+      &lt;!-- L2-CLASS-START --&gt;
+      &lt;div class=&quot;features&quot;&gt;
+        &lt;article class=&quot;feature&quot;&gt;
+          &lt;span class=&quot;badge&quot;&gt;🚚&lt;/span&gt;
+          &lt;h3 class=&quot;feature-title&quot;&gt;Швидка доставка&lt;/h3&gt;
+          &lt;p class=&quot;feature-text&quot;&gt;Відправка в день замовлення, доставка за &lt;span class=&quot;accent&quot;&gt;1–2 дні&lt;/span&gt;.&lt;/p&gt;
+        &lt;/article&gt;
+        &lt;article class=&quot;feature feature--hot&quot;&gt;
+          &lt;span class=&quot;badge&quot;&gt;🔥&lt;/span&gt;
+          &lt;h3 class=&quot;feature-title&quot;&gt;Знижки до −20%&lt;/h3&gt;
+          &lt;p class=&quot;feature-text&quot;&gt;Чорна п&#x27;ятниця триває до &lt;span class=&quot;accent&quot;&gt;30 листопада&lt;/span&gt;.&lt;/p&gt;
+        &lt;/article&gt;
+        &lt;article class=&quot;feature&quot;&gt;
+          &lt;span class=&quot;badge&quot;&gt;🛡️&lt;/span&gt;
+          &lt;h3 class=&quot;feature-title&quot;&gt;Гарантія&lt;/h3&gt;
+          &lt;p class=&quot;feature-text&quot;&gt;Офіційна гарантія виробника від &lt;span class=&quot;accent&quot;&gt;12 місяців&lt;/span&gt;.&lt;/p&gt;
+        &lt;/article&gt;
+      &lt;/div&gt;
+      &lt;!-- L2-CLASS-END --&gt;
     &lt;/section&gt;
 
     &lt;!-- ===== МАРКОВАНИЙ СПИСОК: КАТЕГОРІЇ ===== --&gt;
@@ -530,6 +551,29 @@
         &lt;li&gt;Укрпошта (2–5 днів)&lt;/li&gt;
         &lt;li&gt;Самовивіз з магазину (у день замовлення)&lt;/li&gt;
       &lt;/ol&gt;
+
+      &lt;h3&gt;Структура каталогу (багаторівневий список)&lt;/h3&gt;
+      &lt;!-- L2-MLIST-START --&gt;
+      &lt;ol class=&quot;tree&quot;&gt;
+        &lt;li&gt;Комп&#x27;ютери
+          &lt;ol&gt;
+            &lt;li&gt;Ноутбуки
+              &lt;ol&gt;
+                &lt;li&gt;Ультрабуки&lt;/li&gt;
+                &lt;li&gt;Ігрові&lt;/li&gt;
+              &lt;/ol&gt;
+            &lt;/li&gt;
+            &lt;li&gt;Монітори&lt;/li&gt;
+          &lt;/ol&gt;
+        &lt;/li&gt;
+        &lt;li&gt;Мобільні пристрої
+          &lt;ol&gt;
+            &lt;li&gt;Смартфони&lt;/li&gt;
+            &lt;li&gt;Планшети&lt;/li&gt;
+          &lt;/ol&gt;
+        &lt;/li&gt;
+      &lt;/ol&gt;
+      &lt;!-- L2-MLIST-END --&gt;
 
       &lt;h3&gt;Терміни&lt;/h3&gt;
       &lt;dl&gt;
@@ -570,7 +614,7 @@
     &lt;section id=&quot;prices&quot;&gt;
       &lt;h2&gt;Порівняння товарів&lt;/h2&gt;
       &lt;!-- TABLE-START --&gt;
-      &lt;table border=&quot;1&quot; cellpadding=&quot;8&quot; cellspacing=&quot;0&quot;&gt;
+      &lt;table class=&quot;price-table&quot; border=&quot;1&quot; cellpadding=&quot;8&quot; cellspacing=&quot;0&quot;&gt;
         &lt;caption&gt;Таблиця 1. Характеристики та ціни популярних товарів&lt;/caption&gt;
         &lt;thead&gt;
           &lt;tr&gt;
@@ -589,28 +633,28 @@
             &lt;td rowspan=&quot;2&quot;&gt;Смартфони&lt;/td&gt;
             &lt;td&gt;Nova X&lt;/td&gt;
             &lt;td align=&quot;right&quot;&gt;14 999&lt;/td&gt;
-            &lt;td align=&quot;right&quot;&gt;12 999&lt;/td&gt;
-            &lt;td&gt;Є в наявності&lt;/td&gt;
+            &lt;td align=&quot;right&quot; class=&quot;sale&quot;&gt;12 999&lt;/td&gt;
+            &lt;td class=&quot;status status--ok&quot;&gt;Є в наявності&lt;/td&gt;
           &lt;/tr&gt;
           &lt;tr&gt;
             &lt;td&gt;Nova Lite&lt;/td&gt;
             &lt;td align=&quot;right&quot;&gt;8 499&lt;/td&gt;
-            &lt;td align=&quot;right&quot;&gt;7 299&lt;/td&gt;
-            &lt;td&gt;Закінчується&lt;/td&gt;
+            &lt;td align=&quot;right&quot; class=&quot;sale&quot;&gt;7 299&lt;/td&gt;
+            &lt;td class=&quot;status status--low&quot;&gt;Закінчується&lt;/td&gt;
           &lt;/tr&gt;
           &lt;tr&gt;
             &lt;td&gt;Ноутбуки&lt;/td&gt;
             &lt;td&gt;AirBook 14&lt;/td&gt;
             &lt;td align=&quot;right&quot;&gt;36 999&lt;/td&gt;
-            &lt;td align=&quot;right&quot;&gt;32 499&lt;/td&gt;
-            &lt;td&gt;Є в наявності&lt;/td&gt;
+            &lt;td align=&quot;right&quot; class=&quot;sale&quot;&gt;32 499&lt;/td&gt;
+            &lt;td class=&quot;status status--ok&quot;&gt;Є в наявності&lt;/td&gt;
           &lt;/tr&gt;
           &lt;tr&gt;
             &lt;td&gt;Аудіо&lt;/td&gt;
             &lt;td&gt;SoundMax&lt;/td&gt;
             &lt;td align=&quot;right&quot;&gt;3 299&lt;/td&gt;
-            &lt;td align=&quot;right&quot;&gt;2 799&lt;/td&gt;
-            &lt;td&gt;Під замовлення&lt;/td&gt;
+            &lt;td align=&quot;right&quot; class=&quot;sale&quot;&gt;2 799&lt;/td&gt;
+            &lt;td class=&quot;status status--order&quot;&gt;Під замовлення&lt;/td&gt;
           &lt;/tr&gt;
         &lt;/tbody&gt;
         &lt;tfoot&gt;
@@ -621,6 +665,14 @@
       &lt;/table&gt;
       &lt;!-- TABLE-END --&gt;
     &lt;/section&gt;
+
+    &lt;!-- ===== АКЦІЯ (селектор ідентифікатора) ===== --&gt;
+    &lt;!-- L2-PROMO-START --&gt;
+    &lt;aside id=&quot;promo&quot;&gt;
+      &lt;p id=&quot;promo-title&quot;&gt;Промокод &lt;strong&gt;FIOT2026&lt;/strong&gt;&lt;/p&gt;
+      &lt;p&gt;Додаткова знижка 5% на перше замовлення&lt;/p&gt;
+    &lt;/aside&gt;
+    &lt;!-- L2-PROMO-END --&gt;
 
     &lt;!-- ===== ФОРМА ===== --&gt;
     &lt;section id=&quot;feedback&quot;&gt;
