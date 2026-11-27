@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР №4 — Звіти з лабораторних робіт — Киращук Микола Петрович</title>
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Звіти з лабораторних робіт<br>з дисципліни «WEB-орієнтовані технології. Frontend розробки»</h1>
+    <p class="author">Виконавець: студент групи <b>ІК-43</b> <b>Киращук Микола Петрович</b></p>
+  </div>
+  <div class="photo">
+    <!-- <img src="images/photo.jpg" alt="Фото студента"> -->
+    ФОТО<br>студента
+  </div>
+</header>
+
+<nav class="labs"><a class="lab " href="index.html">Лабораторна<br>робота №1</a><a class="lab " href="lab2.html">Лабораторна<br>робота №2</a><a class="lab " href="lab3.html">Лабораторна<br>робота №3</a><a class="lab active" href="lab4.html">Лабораторна<br>робота №4</a><a class="lab disabled" href="#">Лабораторна<br>робота №5</a><a class="lab disabled" href="#">Лабораторна<br>робота №6</a><a class="lab disabled" href="#">Лабораторна<br>робота №7</a><a class="lab disabled" href="#">Лабораторна<br>робота №8</a><a class="lab disabled" href="#">Лабораторна<br>робота №9</a><a class="lab extra" href="resume.html">Резюме</a></nav>
+
+<div class="layout">
+  <nav class="side">
+    <a href="#tema">Тема, мета, місце розташування сайту, звіту</a>
+    <a href="#t12">ЗАВДАННЯ №1 №2</a>
+    <a href="#t3">ЗАВДАННЯ №3</a>
+    <a href="#t4">ЗАВДАННЯ №4</a>
+    <a href="#t5">ЗАВДАННЯ №5</a>
+    <a href="#t6">ЗАВДАННЯ №6</a>
+    <a href="#t7">ЗАВДАННЯ №7</a>
+    <a href="#t8">ЗАВДАННЯ №8</a>
+    <a href="#t9">ЗАВДАННЯ №9</a>
+    <a href="#t10">ЗАВДАННЯ №10</a>
+    <a href="#vysnovky">ВИСНОВКИ</a>
+    <a href="#pytannya">Контрольні питання</a>
+  </nav>
+
+  <main class="content">
+
+    <section class="panel default" id="tema">
+      <h2>Лабораторна робота №4</h2>
+      <p><strong>Тема:</strong> Основи JavaScript у HTML-документі. Шаблонні рядки. Керування порядком обчислень. Масиви. Методи масивів. Функції.</p>
+      <p><strong>Мета:</strong> придбати практичні навички роботи з конструкціями мови JS, масивами та функціями у js-сценаріях. Реалізація програм засобами мови JavaScript.</p>
+      <h3>Місце розташування</h3>
+      <table class="th"><tr><th></th><th>Репозиторій</th><th>Жива сторінка</th></tr><tr><td>Власний WEB-застосунок</td><td><a href="https://github.com/kyrashchuk3/IK-43_appWEB-KyrashchukMykola-FIOT-2026" target="_blank">https://github.com/kyrashchuk3/IK-43_appWEB-KyrashchukMykola-FIOT-2026</a></td><td><a href="https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/" target="_blank">https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/</a></td></tr><tr><td>Звітний HTML-документ</td><td><a href="https://github.com/kyrashchuk3/IK-43_appRECORD-KyrashchukMykola-FIOT-2026" target="_blank">https://github.com/kyrashchuk3/IK-43_appRECORD-KyrashchukMykola-FIOT-2026</a></td><td><a href="https://kyrashchuk3.github.io/IK-43_appRECORD-KyrashchukMykola-FIOT-2026/" target="_blank">https://kyrashchuk3.github.io/IK-43_appRECORD-KyrashchukMykola-FIOT-2026/</a></td></tr><tr><td>WEB-застосунок з завданнями (JS)</td><td><a href="https://github.com/kyrashchuk3/LR_IK-43_Kyrashchuk" target="_blank">https://github.com/kyrashchuk3/LR_IK-43_Kyrashchuk</a></td><td><a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/</a></td></tr><tr><td>Самостійні роботи</td><td><a href="https://github.com/kyrashchuk3/IK-43_INDEPENDENT-KyrashchukMykola-FIOT-2026" target="_blank">https://github.com/kyrashchuk3/IK-43_INDEPENDENT-KyrashchukMykola-FIOT-2026</a></td><td><a href="https://kyrashchuk3.github.io/IK-43_INDEPENDENT-KyrashchukMykola-FIOT-2026/" target="_blank">https://kyrashchuk3.github.io/IK-43_INDEPENDENT-KyrashchukMykola-FIOT-2026/</a></td></tr></table>
+      <p class="note">Номер у списку групи — <b>4</b> (парний), тому виконано завдання для парних номерів; варіант завдань №7 і №9 — <b>4</b>. Умова кожного завдання записана коментарем у <code class="t">js/lesson-4.js</code> перед розв'язком.</p>
+      <h3>Структура проєкту з завданнями</h3>
+      <span class="code-label">Структура</span><pre><code>LR_IK-43_Kyrashchuk/
+├── index.html        ← сторінка з кнопками запуску та вікном «Console»
+├── style.css
+└── js/
+    └── lesson-4.js   ← ЛР №4: умови + розв&#x27;язки</code></pre>
+      <figure><img src="images/l4-page.jpg" alt="Рис. 1. Сторінка WEB-застосунку з завданнями" loading="lazy"><figcaption>Рис. 1. Сторінка WEB-застосунку з завданнями</figcaption></figure>
+      <h3>Підключення JS до index.html</h3>
+      <span class="code-label">HTML</span><pre><code>&lt;script src=&quot;js/lesson-4.js&quot;&gt;&lt;/script&gt;</code></pre>
+      <span class="code-label css">JS</span><pre><code>// ---------------------------------------------------------------------
+// Підключення завдань до кнопок на сторінці
+// ---------------------------------------------------------------------
+const tasks = { task1, task2, task3, task4, task5, task6, task7, task8 };
+
+document.querySelectorAll(&#x27;[data-run]&#x27;).forEach(btn =&gt; {
+  btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+    const name = btn.dataset.run;
+    const title = btn.closest(&#x27;.task&#x27;).querySelector(&#x27;h3&#x27;).textContent.trim();
+    console.log(`%c▶ ${title}`, &#x27;color:#2563eb;font-weight:bold&#x27;);
+    tasks[name]();
+  });
+});
+
+initEditor();
+</code></pre>
+    </section>
+
+    <section class="panel" id="t12">
+      <h2>Завдання №1 та №2</h2>
+      <p><b>№1:</b> введений час (prompt) виводиться шаблонним рядком, після перевірок (Cancel, формат, межі годин/хвилин) alert повідомляє чверть години. <b>№2:</b> номер дня → назва через <code class="t">switch-case</code> з <code class="t">default</code>.</p>
+      <span class="code-label css">JS</span><pre><code>// ---------------------------------------------------------------------
+// ЗАВДАННЯ 1 (парні номери)
+// Збережіть введене значення часу (год:хвил) (використати метод prompt())
+// у змінну hour.
+// Вивести це значення у Console, використовуючи шаблонний рядок.
+// Перевірити до якої чверті години відноситься введене значення.
+// Відповідь вивести за допомогою alert().
+// Наприклад: при введенні 10:30 виведе «Перша чверть години»
+// Підказка: не забудьте зробити ряд перевірок.
+// ---------------------------------------------------------------------
+function task1() {
+  const hour = prompt(&#x27;Введіть час у форматі год:хвил (наприклад, 10:30)&#x27;);
+  console.log(`Введене значення: ${hour}`);
+
+  // перевірка 1: користувач натиснув Cancel або нічого не ввів
+  if (hour === null || hour.trim() === &#x27;&#x27;) {
+    alert(&#x27;Ви нічого не ввели&#x27;);
+    return;
+  }
+
+  // перевірка 2: формат год:хвил
+  const match = hour.trim().match(/^(\d{1,2}):(\d{2})$/);
+  if (!match) {
+    alert(&#x27;Неправильний формат. Потрібно год:хвил, наприклад 10:30&#x27;);
+    return;
+  }
+
+  const h = Number(match[1]);
+  const m = Number(match[2]);
+
+  // перевірка 3: допустимі значення годин і хвилин
+  if (h &gt; 23 || m &gt; 59) {
+    alert(&#x27;Години мають бути 0–23, хвилини 0–59&#x27;);
+    return;
+  }
+
+  // Година ділиться на 4 чверті по 15 хв:
+  // 0–14 — перша, 15–29 — друга, 30–44 — третя, 45–59 — четверта.
+  // (Приклад у методичці «10:30 → перша чверть» не збігається з таким поділом,
+  //  тому використано математично коректний варіант: 10:30 → третя чверть.)
+  let quarter;
+  if (m &lt; 15) quarter = &#x27;Перша&#x27;;
+  else if (m &lt; 30) quarter = &#x27;Друга&#x27;;
+  else if (m &lt; 45) quarter = &#x27;Третя&#x27;;
+  else quarter = &#x27;Четверта&#x27;;
+
+  console.log(`${h}:${String(m).padStart(2, &#x27;0&#x27;)} → ${quarter} чверть години`);
+  alert(`${quarter} чверть години`);
+}
+</code></pre><span class="code-label css">JS</span><pre><code>// ---------------------------------------------------------------------
+// ЗАВДАННЯ 2 (парні номери)
+// Змінна day може набувати одне із 7 значень: &#x27;1&#x27;, &#x27;2&#x27;... &#x27;6&#x27; &#x27;7&#x27;
+// (запитуй це значення у користувача через prompt).
+// Якщо вона має значення &#x27;1&#x27;, то у змінну finish запише понеділок,
+// якщо має значення &#x27;2&#x27; – вівторок і так далі.
+// Розв&#x27;яжіть завдання через switch-case.
+// Не забудьте про дефолтне значення, на випадок, якщо користувач введе
+// в prompt щось інше.
+// Значення змінної finish виведіть в консоль.
+// ---------------------------------------------------------------------
+function task2() {
+  const day = prompt(&#x27;Введіть номер дня тижня (1–7)&#x27;);
+  let finish;
+
+  switch (day) {
+    case &#x27;1&#x27;: finish = &#x27;понеділок&#x27;; break;
+    case &#x27;2&#x27;: finish = &#x27;вівторок&#x27;; break;
+    case &#x27;3&#x27;: finish = &#x27;середа&#x27;; break;
+    case &#x27;4&#x27;: finish = &#x27;четвер&#x27;; break;
+    case &#x27;5&#x27;: finish = &quot;п&#x27;ятниця&quot;; break;
+    case &#x27;6&#x27;: finish = &#x27;субота&#x27;; break;
+    case &#x27;7&#x27;: finish = &#x27;неділя&#x27;; break;
+    default: finish = &#x27;такого дня тижня не існує&#x27;;
+  }
+
+  console.log(`day = ${day} → finish = ${finish}`);
+}
+</code></pre>
+      <h3>Результат виконання (Console)</h3>
+      <figure><img src="images/l4-task1.jpg" alt="Рис. 2. Завдання №1: введено 10:30, 14:50 та некоректне 25:99" loading="lazy"><figcaption>Рис. 2. Завдання №1: введено 10:30, 14:50 та некоректне 25:99</figcaption></figure><figure><img src="images/l4-task2.jpg" alt="Рис. 3. Завдання №2: введено 3, 7 та некоректне «abc»" loading="lazy"><figcaption>Рис. 3. Завдання №2: введено 3, 7 та некоректне «abc»</figcaption></figure>
+      <p class="note">Запустити завдання можна на живій сторінці: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/</a> — кнопка «Запустити», результат у вкладці Console (F12) та у вікні «Console» на сторінці.</p>
+    </section>
+      
+    <section class="panel" id="t3">
+      <h2>Завдання №3</h2>
+      <p>Користувачі User1–User3 з паролями зберігаються в об'єкті. Якщо логін не введено або натиснуто Cancel — prompt просить логін знову (до 3 спроб, щоб не заблокувати сторінку). Для відомого користувача запитується пароль; при успіху — <code class="t">alert("Hello, User2")</code>, для невідомого — «I don't know you».</p>
+      <span class="code-label css">JS</span><pre><code>// ---------------------------------------------------------------------
+// ЗАВДАННЯ 3 (парні номери)
+// Є декілька користувачів User1, User2, User3, з відповідними паролями.
+// (Об&#x27;явити, проініціалізувати)
+// Написати програмний код, який запитуватиме у користувача логін
+// (використати prompt) і виводить результат в консоль браузера,
+// використовуючи шаблонний рядок.
+// Після цього ввести логін користувача. Додайте перевірку введеного
+// користувачем значення:
+//  - якщо відвідувач вводить, наприклад, &quot;User1&quot; або &quot;User2&quot; або &quot;User3&quot;,
+//    то prompt запитує пароль. У випадку вдалої ідентифікації в alert
+//    вивести «Hello, User1» або «Hello, User2» або «Hello, User3»;
+//  - якщо нічого не ввели або натиснули Cancel, то prompt знову просить
+//    ввести логін користувача;
+//  - в іншому випадку вивести в alert рядок &quot;I don&#x27;t know you&quot;
+// ---------------------------------------------------------------------
+function task3() {
+  const users = {
+    User1: &#x27;pass111&#x27;,
+    User2: &#x27;pass222&#x27;,
+    User3: &#x27;pass333&#x27;,
+  };
+
+  let login = prompt(&#x27;Введіть логін&#x27;);
+  console.log(`Введений логін: ${login}`);
+
+  // поки нічого не ввели або натиснули Cancel — питаємо знову (максимум 3 спроби,
+  // щоб не заблокувати сторінку нескінченним циклом)
+  let attempts = 1;
+  while ((login === null || login.trim() === &#x27;&#x27;) &amp;&amp; attempts &lt; 3) {
+    login = prompt(&#x27;Логін не введено. Введіть логін ще раз&#x27;);
+    console.log(`Повторно введений логін: ${login}`);
+    attempts++;
+  }
+  if (login === null || login.trim() === &#x27;&#x27;) {
+    console.log(&#x27;Логін так і не введено — вихід&#x27;);
+    return;
+  }
+
+  login = login.trim();
+
+  if (login in users) {
+    const password = prompt(`Введіть пароль для ${login}`);
+    if (password === users[login]) {
+      alert(`Hello, ${login}`);
+      console.log(`Успішний вхід: ${login}`);
+    } else {
+      alert(&#x27;Wrong password&#x27;);
+      console.log(`Невірний пароль для ${login}`);
+    }
+  } else {
+    alert(&quot;I don&#x27;t know you&quot;);
+    console.log(`Невідомий користувач: ${login}`);
+  }
+}
+</code></pre>
+      <h3>Результат виконання (Console)</h3>
+      <figure><img src="images/l4-task3.jpg" alt="Рис. 4. Завдання №3: Cancel → повторний запит → User2 з вірним паролем; User1 з невірним; невідомий Bob" loading="lazy"><figcaption>Рис. 4. Завдання №3: Cancel → повторний запит → User2 з вірним паролем; User1 з невірним; невідомий Bob</figcaption></figure>
+      <p class="note">Запустити завдання можна на живій сторінці: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/</a> — кнопка «Запустити», результат у вкладці Console (F12) та у вікні «Console» на сторінці.</p>
+    </section>
+
+    <section class="panel" id="t4">
+      <h2>Завдання №4</h2>
+      <p>Функція <code class="t">getShippingMessage(country, price, deliveryFee)</code> обчислює загальну вартість і повертає шаблонний рядок.</p>
+      <span class="code-label css">JS</span><pre><code>// ---------------------------------------------------------------------
+// ЗАВДАННЯ 4 (парні номери)
+// Оголоси функцію getShippingMessage, яка очікує три параметри, значення
+// яких будуть задаватися під час її виклику:
+//  • country — перший параметр, рядок, що містить країну доставки
+//  • price — другий параметр, число, що містить загальну вартість товару
+//  • deliveryFee — третій параметр, число, що містить вартість доставки
+// Напиши код функції так, щоб вона повертала рядок з повідомленням про
+// доставку товару в країну користувача:
+// &quot;Shipping to &lt;country&gt; will cost &lt;totalPrice&gt; credits&quot;, де:
+//  • &lt;country&gt; — це країна доставки
+//  • &lt;totalPrice&gt; — це загальна вартість замовлення, що включає вартість
+//    товару і його доставки
+// ---------------------------------------------------------------------
+function getShippingMessage(country, price, deliveryFee) {
+  const totalPrice = price + deliveryFee;
+  return `Shipping to ${country} will cost ${totalPrice} credits`;
+}
+
+function task4() {
+  console.log(getShippingMessage(&#x27;Australia&#x27;, 120, 50)); // Shipping to Australia will cost 170 credits
+  console.log(getShippingMessage(&#x27;Germany&#x27;, 80, 20));    // Shipping to Germany will cost 100 credits
+  console.log(getShippingMessage(&#x27;Sweden&#x27;, 100, 20));    // Shipping to Sweden will cost 120 credits
+}
+</code></pre>
+      <h3>Результат виконання (Console)</h3>
+      <figure><img src="images/l4-task4.jpg" alt="Рис. 5. Завдання №4" loading="lazy"><figcaption>Рис. 5. Завдання №4</figcaption></figure>
+      <p class="note">Запустити завдання можна на живій сторінці: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/</a> — кнопка «Запустити», результат у вкладці Console (F12) та у вікні «Console» на сторінці.</p>
+    </section>
+
+    <section class="panel" id="t5">
+      <h2>Завдання №5</h2>
+      <p>Функція <code class="t">makeTransaction(quantity, pricePerDroid, customerCredits)</code> перевіряє, чи вистачає кредитів.</p>
+      <span class="code-label css">JS</span><pre><code>// ---------------------------------------------------------------------
+// ЗАВДАННЯ 5 (парні номери)
+// Станція з продажу ремонтних дроїдів.
+// Оголоси функцію makeTransaction(quantity, pricePerDroid, customerCredits),
+// яка складає та повертає повідомлення про купівлю ремонтних дроїдів.
+//  • quantity — кількість замовлених дроїдів
+//  • pricePerDroid — ціна одного дроїда
+//  • customerCredits — сума коштів на рахунку клієнта
+// Доповни функцію таким чином:
+//  - Оголоси змінну для зберігання загальної суми замовлення і задай їй
+//    вираз розрахунку цієї суми.
+//  - Додай перевірку, чи зможе клієнт оплатити замовлення:
+//    якщо сума до сплати перевищує кількість кредитів на рахунку клієнта,
+//    функція має повертати рядок &quot;Insufficient funds!&quot;
+//    в іншому випадку — рядок &quot;You ordered &lt;quantity&gt; droids worth
+//    &lt;totalPrice&gt; credits!&quot;
+// ---------------------------------------------------------------------
+function makeTransaction(quantity, pricePerDroid, customerCredits) {
+  const totalPrice = quantity * pricePerDroid;
+
+  if (totalPrice &gt; customerCredits) {
+    return &#x27;Insufficient funds!&#x27;;
+  }
+  return `You ordered ${quantity} droids worth ${totalPrice} credits!`;
+}
+
+function task5() {
+  console.log(makeTransaction(5, 3000, 23000));  // You ordered 5 droids worth 15000 credits!
+  console.log(makeTransaction(3, 1000, 15000));  // You ordered 3 droids worth 3000 credits!
+  console.log(makeTransaction(10, 5000, 8000));  // Insufficient funds!
+  console.log(makeTransaction(8, 2000, 10000));  // Insufficient funds!
+  console.log(makeTransaction(10, 500, 5000));   // You ordered 10 droids worth 5000 credits!
+}
+</code></pre>
+      <h3>Результат виконання (Console)</h3>
+      <figure><img src="images/l4-task5.jpg" alt="Рис. 6. Завдання №5" loading="lazy"><figcaption>Рис. 6. Завдання №5</figcaption></figure>
+      <p class="note">Запустити завдання можна на живій сторінці: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/</a> — кнопка «Запустити», результат у вкладці Console (F12) та у вікні «Console» на сторінці.</p>
+    </section>
+
+    <section class="panel" id="t6">
+      <h2>Завдання №6</h2>
+      <p>Функція <code class="t">makeArray</code> об'єднує масиви через <code class="t">concat</code> і обрізає результат методом <code class="t">slice</code>, якщо він довший за maxLength.</p>
+      <span class="code-label css">JS</span><pre><code>// ---------------------------------------------------------------------
+// ЗАВДАННЯ 6 (парні номери)
+// Напиши функцію під назвою makeArray, яка приймає три параметри:
+// firstArray (масив), secondArray (масив) і maxLength (число).
+// Функція повинна створювати новий масив, який містить усі елементи з
+// firstArray, а потім усі елементи з secondArray.
+//  - Якщо кількість елементів у новому масиві перевищує maxLength,
+//    функція повинна повернути копію масиву з довжиною maxLength елементів.
+//  - В іншому випадку функція повинна повернути весь новий масив.
+// ---------------------------------------------------------------------
+function makeArray(firstArray, secondArray, maxLength) {
+  const newArray = firstArray.concat(secondArray);
+
+  if (newArray.length &gt; maxLength) {
+    return newArray.slice(0, maxLength);
+  }
+  return newArray;
+}
+
+function task6() {
+  console.log(makeArray([&#x27;Mango&#x27;, &#x27;Poly&#x27;], [&#x27;Ajax&#x27;, &#x27;Chelsea&#x27;], 3));        // [&#x27;Mango&#x27;, &#x27;Poly&#x27;, &#x27;Ajax&#x27;]
+  console.log(makeArray([&#x27;Mango&#x27;, &#x27;Poly&#x27;, &#x27;Houston&#x27;], [&#x27;Ajax&#x27;, &#x27;Chelsea&#x27;], 4)); // [&#x27;Mango&#x27;, &#x27;Poly&#x27;, &#x27;Houston&#x27;, &#x27;Ajax&#x27;]
+  console.log(makeArray([&#x27;Mango&#x27;], [&#x27;Ajax&#x27;, &#x27;Chelsea&#x27;, &#x27;Poly&#x27;, &#x27;Houston&#x27;], 3)); // [&#x27;Mango&#x27;, &#x27;Ajax&#x27;, &#x27;Chelsea&#x27;]
+  console.log(makeArray([&#x27;Earth&#x27;, &#x27;Jupiter&#x27;], [&#x27;Neptune&#x27;, &#x27;Uranus&#x27;], 2));   // [&#x27;Earth&#x27;, &#x27;Jupiter&#x27;]
+  console.log(makeArray([&#x27;Earth&#x27;, &#x27;Jupiter&#x27;], [&#x27;Neptune&#x27;, &#x27;Uranus&#x27;], 10));  // [&#x27;Earth&#x27;, &#x27;Jupiter&#x27;, &#x27;Neptune&#x27;, &#x27;Uranus&#x27;]
+}
+</code></pre>
+      <h3>Результат виконання (Console)</h3>
+      <figure><img src="images/l4-task6.jpg" alt="Рис. 7. Завдання №6" loading="lazy"><figcaption>Рис. 7. Завдання №6</figcaption></figure>
+      <p class="note">Запустити завдання можна на живій сторінці: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/</a> — кнопка «Запустити», результат у вкладці Console (F12) та у вікні «Console» на сторінці.</p>
+    </section>
+
+    <section class="panel" id="t7">
+      <h2>Завдання №7 (варіант 4)</h2>
+      <p>Масиви A і B з 10 випадкових цілих чисел; масив C: <code class="t">c[i] = 1/(a[i] − b[i])</code>, якщо <code class="t">a[i] ≠ b[i]</code>, інакше <code class="t">1</code>. Максимальний елемент C міняється місцями з першим, потім масив сортується бульбашкою за зростанням. Кожна дія — окрема функція.</p>
+      <span class="code-label css">JS</span><pre><code>// ---------------------------------------------------------------------
+// ЗАВДАННЯ 7 (варіант 4)
+// 1. Задані одновимірні масиви А, В з 10 чисел. Побудувати масив С,
+//    кожний елемент якого обчислюється за формулою:
+//         c[i] = 1 / (a[i] - b[i]),  якщо a[i] ≠ b[i]
+//         c[i] = 1,                  якщо a[i] = b[i]
+//    В масиві С поміняти максимальний елемент і перший. Вивести масиви
+//    до переставлення елементів та після. Застосувати функції.
+// 2. Упорядкувати масив у порядку зростання методом бульбашки.
+//    Надрукувати вхідний та вихідний масив. Застосувати функції.
+// ---------------------------------------------------------------------
+
+// випадкове ціле число в діапазоні [min, max]
+function randomInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+// масив з n випадкових цілих чисел
+function createRandomArray(n, min = -10, max = 10) {
+  const arr = [];
+  for (let i = 0; i &lt; n; i++) arr.push(randomInt(min, max));
+  return arr;
+}
+
+// побудова масиву C за формулою
+function buildC(a, b) {
+  const c = [];
+  for (let i = 0; i &lt; a.length; i++) {
+    c.push(a[i] !== b[i] ? 1 / (a[i] - b[i]) : 1);
+  }
+  return c;
+}
+
+// індекс максимального елемента
+function indexOfMax(arr) {
+  let idx = 0;
+  for (let i = 1; i &lt; arr.length; i++) {
+    if (arr[i] &gt; arr[idx]) idx = i;
+  }
+  return idx;
+}
+
+// поміняти місцями максимальний і перший елементи (повертає новий масив)
+function swapMaxWithFirst(arr) {
+  const res = [...arr];
+  const iMax = indexOfMax(res);
+  [res[0], res[iMax]] = [res[iMax], res[0]];
+  return res;
+}
+
+// сортування бульбашкою за зростанням (повертає новий масив)
+function bubbleSort(arr) {
+  const res = [...arr];
+  for (let i = 0; i &lt; res.length - 1; i++) {
+    let swapped = false;
+    for (let j = 0; j &lt; res.length - 1 - i; j++) {
+      if (res[j] &gt; res[j + 1]) {
+        [res[j], res[j + 1]] = [res[j + 1], res[j]];
+        swapped = true;
+      }
+    }
+    if (!swapped) break;   // масив уже відсортований
+  }
+  return res;
+}
+
+const round3 = arr =&gt; arr.map(x =&gt; Math.round(x * 1000) / 1000);
+
+function task7() {
+  const A = createRandomArray(10);
+  const B = createRandomArray(10);
+  B[3] = A[3];                      // гарантуємо хоча б один випадок a[i] = b[i]
+  const C = buildC(A, B);
+
+  console.log(`A = [${A.join(&#x27;, &#x27;)}]`);
+  console.log(`B = [${B.join(&#x27;, &#x27;)}]`);
+  console.log(`C до переставлення:    [${round3(C).join(&#x27;, &#x27;)}]`);
+
+  const C2 = swapMaxWithFirst(C);
+  console.log(`Максимальний елемент C: ${round3([C[indexOfMax(C)]])[0]} (індекс ${indexOfMax(C)})`);
+  console.log(`C після переставлення: [${round3(C2).join(&#x27;, &#x27;)}]`);
+
+  const sorted = bubbleSort(C2);
+  console.log(`Вхідний масив:   [${round3(C2).join(&#x27;, &#x27;)}]`);
+  console.log(`Вихідний масив (бульбашка, за зростанням): [${round3(sorted).join(&#x27;, &#x27;)}]`);
+}
+</code></pre>
+      <h3>Результат виконання (Console)</h3>
+      <figure><img src="images/l4-task7.jpg" alt="Рис. 8. Завдання №7: масиви A, B, C до/після обміну та після сортування" loading="lazy"><figcaption>Рис. 8. Завдання №7: масиви A, B, C до/після обміну та після сортування</figcaption></figure>
+      <p class="note">Запустити завдання можна на живій сторінці: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/</a> — кнопка «Запустити», результат у вкладці Console (F12) та у вікні «Console» на сторінці.</p>
+    </section>
+
+    <section class="panel" id="t8">
+      <h2>Завдання №8</h2>
+      <p>Двовимірний масив 4×5 заповнюється випадковими числами від −50 до 50; перший <code class="t">matrix[0][0]</code> і останній елементи зберігаються у змінні; у кожен рядок після другого елемента вставляється 25 методом <code class="t">splice(2, 0, 25)</code>.</p>
+      <span class="code-label css">JS</span><pre><code>// ---------------------------------------------------------------------
+// ЗАВДАННЯ 8 (парні номери)
+// Є двовимірний масив додатніх і від&#x27;ємних чисел (об&#x27;явити,
+// проініціалізувати генератором випадкових чисел). Вивести у Console.
+// Збережи перший і останній елементи масиву в окремі змінні.
+// Вставити 25 після другого елемента масиву. Вивести у Console браузера.
+// ---------------------------------------------------------------------
+function createRandomMatrix(rows, cols, min = -50, max = 50) {
+  const m = [];
+  for (let i = 0; i &lt; rows; i++) {
+    m.push(createRandomArray(cols, min, max));
+  }
+  return m;
+}
+
+function task8() {
+  const matrix = createRandomMatrix(4, 5);
+  console.log(&#x27;Двовимірний масив:&#x27;);
+  console.table(matrix);
+  console.log(JSON.stringify(matrix));
+
+  // перший і останній елементи двовимірного масиву
+  const first = matrix[0][0];
+  const lastRow = matrix[matrix.length - 1];
+  const last = lastRow[lastRow.length - 1];
+  console.log(`Перший елемент: ${first}, останній елемент: ${last}`);
+
+  // вставити 25 після другого елемента: у кожному рядку — через splice
+  matrix.forEach(row =&gt; row.splice(2, 0, 25));
+  console.log(&#x27;Після вставки 25 після другого елемента кожного рядка:&#x27;);
+  console.table(matrix);
+  console.log(JSON.stringify(matrix));
+}
+</code></pre>
+      <h3>Результат виконання (Console)</h3>
+      <figure><img src="images/l4-task8.jpg" alt="Рис. 9. Завдання №8" loading="lazy"><figcaption>Рис. 9. Завдання №8</figcaption></figure>
+      <p class="note">Запустити завдання можна на живій сторінці: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/</a> — кнопка «Запустити», результат у вкладці Console (F12) та у вікні «Console» на сторінці.</p>
+    </section>
+    <section class="panel" id="t9">
+      <h2>Завдання №9 (варіант 4). Текстовий редактор</h2>
+      <p>Редактор: текст вводиться в поле ліворуч, форматований результат — в окремому вікні праворуч. Кнопки: <b>B</b> (напівжирний), <i>I</i> (курсив), <u>U</u> (підкреслення), вибір кольору, регістр (як є / ВЕЛИКІ / малі / Кожне Слово). Стан форматування зберігається в об'єкті <code class="t">state</code>, функція <code class="t">render()</code> застосовує його до вікна виводу.</p>
+      <figure><img src="images/l4-task9.jpg" alt="Рис. 10. Текстовий редактор: напівжирний + підкреслення + фіолетовий колір + «Кожне Слово»" loading="lazy"><figcaption>Рис. 10. Текстовий редактор: напівжирний + підкреслення + фіолетовий колір + «Кожне Слово»</figcaption></figure>
+      <span class="code-label">HTML</span><pre><code>&lt;!-- Завдання 9: текстовий редактор --&gt;
+      &lt;article class=&quot;task task--wide&quot; id=&quot;task9&quot;&gt;
+        &lt;h3&gt;Завдання 9 · варіант 4 — Текстовий редактор&lt;/h3&gt;
+        &lt;div class=&quot;toolbar&quot;&gt;
+          &lt;button data-toggle=&quot;bold&quot; title=&quot;Напівжирний&quot;&gt;&lt;b&gt;B&lt;/b&gt;&lt;/button&gt;
+          &lt;button data-toggle=&quot;italic&quot; title=&quot;Курсив&quot;&gt;&lt;i&gt;I&lt;/i&gt;&lt;/button&gt;
+          &lt;button data-toggle=&quot;underline&quot; title=&quot;Підкреслення&quot;&gt;&lt;u&gt;U&lt;/u&gt;&lt;/button&gt;
+          &lt;label class=&quot;color&quot;&gt;Колір &lt;input type=&quot;color&quot; id=&quot;editor-color&quot; value=&quot;#111827&quot;&gt;&lt;/label&gt;
+          &lt;span class=&quot;sep&quot;&gt;&lt;/span&gt;
+          &lt;button data-case=&quot;none&quot; class=&quot;on&quot;&gt;Як є&lt;/button&gt;
+          &lt;button data-case=&quot;upper&quot;&gt;ВЕЛИКІ&lt;/button&gt;
+          &lt;button data-case=&quot;lower&quot;&gt;малі&lt;/button&gt;
+          &lt;button data-case=&quot;title&quot;&gt;Кожне Слово&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;editor&quot;&gt;
+          &lt;textarea id=&quot;editor-input&quot; placeholder=&quot;Введіть текст…&quot;&gt;Привіт! Це текстовий редактор на JavaScript.&lt;/textarea&gt;
+          &lt;div id=&quot;editor-output&quot; class=&quot;output&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;</code></pre>
+      <span class="code-label css">JS</span><pre><code>// ---------------------------------------------------------------------
+// ЗАВДАННЯ 9 (варіант 4) — Текстовий редактор
+// Реалізувати редактор, який би дозволяв виконувати форматування тексту,
+// який уводиться. Обов&#x27;язкові елементи форматування: напівжирність,
+// нахил, підкреслювання, колір тексту, регістр символів.
+// Елементи форматування мають бути доступними через відповідні кнопки,
+// форматований текст – у окремому вікні на сторінці.
+// ---------------------------------------------------------------------
+function initEditor() {
+  const input = document.getElementById(&#x27;editor-input&#x27;);
+  const output = document.getElementById(&#x27;editor-output&#x27;);
+  const color = document.getElementById(&#x27;editor-color&#x27;);
+  if (!input || !output) return;
+
+  // стан форматування
+  const state = { bold: false, italic: false, underline: false, color: &#x27;#111827&#x27;, textCase: &#x27;none&#x27; };
+
+  const caseFns = {
+    none: t =&gt; t,
+    upper: t =&gt; t.toUpperCase(),
+    lower: t =&gt; t.toLowerCase(),
+    title: t =&gt; t.toLowerCase().replace(/(^|\s)(\S)/g, (m, s, ch) =&gt; s + ch.toUpperCase()),
+  };
+
+  function render() {
+    output.textContent = caseFns[state.textCase](input.value) || &#x27;Тут з\&#x27;явиться форматований текст…&#x27;;
+    output.style.fontWeight = state.bold ? &#x27;700&#x27; : &#x27;400&#x27;;
+    output.style.fontStyle = state.italic ? &#x27;italic&#x27; : &#x27;normal&#x27;;
+    output.style.textDecoration = state.underline ? &#x27;underline&#x27; : &#x27;none&#x27;;
+    output.style.color = state.color;
+    console.log(`Редактор: ${JSON.stringify(state)}`);
+  }
+
+  // кнопки-перемикачі B / I / U
+  document.querySelectorAll(&#x27;[data-toggle]&#x27;).forEach(btn =&gt; {
+    btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+      const key = btn.dataset.toggle;
+      state[key] = !state[key];
+      btn.classList.toggle(&#x27;on&#x27;, state[key]);
+      render();
+    });
+  });
+
+  // кнопки регістру
+  document.querySelectorAll(&#x27;[data-case]&#x27;).forEach(btn =&gt; {
+    btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+      state.textCase = btn.dataset.case;
+      document.querySelectorAll(&#x27;[data-case]&#x27;).forEach(b =&gt; b.classList.toggle(&#x27;on&#x27;, b === btn));
+      render();
+    });
+  });
+
+  color.addEventListener(&#x27;input&#x27;, () =&gt; { state.color = color.value; render(); });
+  input.addEventListener(&#x27;input&#x27;, render);
+  render();
+}
+</code></pre>
+      <p class="note">Запустити завдання можна на живій сторінці: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/</a> — кнопка «Запустити», результат у вкладці Console (F12) та у вікні «Console» на сторінці.</p>
+    </section>
+
+    <section class="panel" id="t10">
+      <h2>Завдання №10. Вікно авторизації у власному WEB-застосунку</h2>
+      <p>У шапці сайту GadgetMarket додано кнопку «Увійти», яка відкриває модальне вікно. Валідація:</p>
+      <ul>
+        <li><b>E-mail</b> — обов'язковий, формат <code class="t">name@domain.zone</code> (регулярний вираз);</li>
+        <li><b>Пароль</b> — обов'язковий, щонайменше 8 символів, хоча б одна літера й одна цифра, без пробілів;</li>
+        <li>помилки показуються під полями (червона рамка), коректні поля — зелена рамка; перевірка «на льоту» після першого виходу з поля;</li>
+        <li>при помилках форма «труситься» (CSS-анімація), при успіху — привітання і ім'я користувача на кнопці; закриття — ×, клік по фону або Esc.</li>
+      </ul>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <div style="flex:1 1 320px"><figure><img src="images/l4-auth-error.jpg" alt="Рис. 11. Помилки валідації" loading="lazy"><figcaption>Рис. 11. Помилки валідації</figcaption></figure></div>
+        <div style="flex:1 1 320px"><figure><img src="images/l4-auth-ok.jpg" alt="Рис. 12. Успішна авторизація" loading="lazy"><figcaption>Рис. 12. Успішна авторизація</figcaption></figure></div>
+      </div>
+      <p>Перевірити: <a href="https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/" target="_blank">https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/</a> → кнопка «Увійти».</p>
+      <span class="code-label">HTML</span><pre><code>&lt;button class=&quot;login-btn&quot; id=&quot;login-open&quot; type=&quot;button&quot;&gt;👤 Увійти&lt;/button&gt;
+
+&lt;div class=&quot;modal&quot; id=&quot;auth-modal&quot; hidden&gt;
+  &lt;div class=&quot;modal-backdrop&quot; data-close&gt;&lt;/div&gt;
+  &lt;form class=&quot;modal-box&quot; id=&quot;auth-form&quot; novalidate aria-labelledby=&quot;auth-title&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;modal-close&quot; data-close aria-label=&quot;Закрити&quot;&gt;×&lt;/button&gt;
+    &lt;h2 id=&quot;auth-title&quot;&gt;Вхід до кабінету&lt;/h2&gt;
+
+    &lt;label for=&quot;auth-email&quot;&gt;E-mail *&lt;/label&gt;
+    &lt;input type=&quot;email&quot; id=&quot;auth-email&quot; name=&quot;email&quot; placeholder=&quot;you@example.com&quot; autocomplete=&quot;email&quot;&gt;
+    &lt;small class=&quot;error&quot; data-for=&quot;auth-email&quot;&gt;&lt;/small&gt;
+
+    &lt;label for=&quot;auth-pass&quot;&gt;Пароль *&lt;/label&gt;
+    &lt;div class=&quot;pass-wrap&quot;&gt;
+      &lt;input type=&quot;password&quot; id=&quot;auth-pass&quot; name=&quot;password&quot; placeholder=&quot;Мінімум 8 символів&quot; autocomplete=&quot;current-password&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;pass-toggle&quot; id=&quot;pass-toggle&quot; aria-label=&quot;Показати пароль&quot;&gt;👁&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;small class=&quot;error&quot; data-for=&quot;auth-pass&quot;&gt;&lt;/small&gt;
+
+    &lt;label class=&quot;remember&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;auth-remember&quot;&gt; Запам&#x27;ятати мене&lt;/label&gt;
+
+    &lt;button type=&quot;submit&quot; class=&quot;auth-submit&quot;&gt;Увійти&lt;/button&gt;
+    &lt;p class=&quot;auth-result&quot; id=&quot;auth-result&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+  &lt;/form&gt;
+&lt;/div&gt;</code></pre>
+      <span class="code-label css">JS</span><pre><code>// ===== Вікно авторизації з валідацією (ЛР №4, завдання 10) =====
+
+const modal = document.getElementById(&#x27;auth-modal&#x27;);
+const form = document.getElementById(&#x27;auth-form&#x27;);
+const openBtn = document.getElementById(&#x27;login-open&#x27;);
+const email = document.getElementById(&#x27;auth-email&#x27;);
+const pass = document.getElementById(&#x27;auth-pass&#x27;);
+const result = document.getElementById(&#x27;auth-result&#x27;);
+
+// правила валідації
+const rules = {
+  &#x27;auth-email&#x27;: value =&gt; {
+    if (value.trim() === &#x27;&#x27;) return &#x27;Введіть e-mail&#x27;;
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(value.trim())) return &#x27;Невірний формат e-mail, напр. name@mail.com&#x27;;
+    return &#x27;&#x27;;
+  },
+  &#x27;auth-pass&#x27;: value =&gt; {
+    if (value === &#x27;&#x27;) return &#x27;Введіть пароль&#x27;;
+    if (value.length &lt; 8) return `Пароль закороткий: ${value.length} з 8 символів`;
+    if (!/[A-Za-zА-Яа-яІіЇїЄєҐґ]/.test(value)) return &#x27;Пароль має містити хоча б одну літеру&#x27;;
+    if (!/\d/.test(value)) return &#x27;Пароль має містити хоча б одну цифру&#x27;;
+    if (/\s/.test(value)) return &#x27;Пароль не може містити пробіли&#x27;;
+    return &#x27;&#x27;;
+  },
+};
+
+// перевірка одного поля: показує/ховає повідомлення та підсвітку
+function validateField(input) {
+  const message = rules[input.id](input.value);
+  const error = form.querySelector(`.error[data-for=&quot;${input.id}&quot;]`);
+  error.textContent = message;
+  input.classList.toggle(&#x27;invalid&#x27;, message !== &#x27;&#x27;);
+  input.classList.toggle(&#x27;valid&#x27;, message === &#x27;&#x27; &amp;&amp; input.value !== &#x27;&#x27;);
+  return message === &#x27;&#x27;;
+}
+
+function openModal() {
+  modal.hidden = false;
+  requestAnimationFrame(() =&gt; modal.classList.add(&#x27;open&#x27;));
+  email.focus();
+}
+
+function closeModal() {
+  modal.classList.remove(&#x27;open&#x27;);
+  setTimeout(() =&gt; { modal.hidden = true; }, 250);
+}
+
+openBtn.addEventListener(&#x27;click&#x27;, openModal);
+modal.querySelectorAll(&#x27;[data-close]&#x27;).forEach(el =&gt; el.addEventListener(&#x27;click&#x27;, closeModal));
+document.addEventListener(&#x27;keydown&#x27;, e =&gt; { if (e.key === &#x27;Escape&#x27; &amp;&amp; !modal.hidden) closeModal(); });
+
+// перевірка «на льоту» після першого виходу з поля
+[email, pass].forEach(input =&gt; {
+  input.addEventListener(&#x27;blur&#x27;, () =&gt; validateField(input));
+  input.addEventListener(&#x27;input&#x27;, () =&gt; { if (input.classList.contains(&#x27;invalid&#x27;) || input.classList.contains(&#x27;valid&#x27;)) validateField(input); });
+});
+
+document.getElementById(&#x27;pass-toggle&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {
+  pass.type = pass.type === &#x27;password&#x27; ? &#x27;text&#x27; : &#x27;password&#x27;;
+});
+
+form.addEventListener(&#x27;submit&#x27;, e =&gt; {
+  e.preventDefault();
+  const ok = [email, pass].map(validateField).every(Boolean);
+
+  if (!ok) {
+    result.textContent = &#x27;Виправте помилки у формі&#x27;;
+    result.className = &#x27;auth-result fail&#x27;;
+    form.classList.remove(&#x27;shake&#x27;); void form.offsetWidth; form.classList.add(&#x27;shake&#x27;);
+    return;
+  }
+
+  const name = email.value.trim().split(&#x27;@&#x27;)[0];
+  result.textContent = `Вітаємо, ${name}! Ви успішно увійшли.`;
+  result.className = &#x27;auth-result ok&#x27;;
+  console.log(`Авторизація: ${email.value.trim()}, запам&#x27;ятати: ${document.getElementById(&#x27;auth-remember&#x27;).checked}`);
+  openBtn.textContent = `👤 ${name}`;
+  setTimeout(closeModal, 1500);
+});
+</code></pre>
+      <span class="code-label css">CSS</span><pre><code>/* ===== ЛР №4: вікно авторизації ===== */
+.login-btn {
+  order: 3;                         /* на десктопі — праворуч від меню */
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--primary);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--primary);
+  font: 700 0.9rem &quot;Montserrat&quot;, sans-serif;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.login-btn:hover { background: var(--primary); color: #fff; }
+
+.modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1rem; }
+.modal[hidden] { display: none; }   /* атрибут hidden має перемагати display: grid */
+.modal-backdrop { position: absolute; inset: 0; background: rgba(15, 23, 42, .55); opacity: 0; transition: opacity .25s; }
+.modal-box {
+  position: relative;
+  width: min(100%, 25rem);
+  display: flex; flex-direction: column; gap: 0.4rem;
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 2rem 1.75rem 1.5rem;
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, .25);
+  transform: translateY(1.5rem) scale(.96); opacity: 0;
+  transition: transform .25s, opacity .25s;
+}
+.modal.open .modal-backdrop { opacity: 1; }
+.modal.open .modal-box { transform: none; opacity: 1; }
+.modal-box h2 { margin-bottom: 0.6rem; }
+.modal-box label { font-weight: 600; font-size: 0.9rem; margin-top: 0.4rem; }
+.modal-box input[type=email], .modal-box input[type=password], .modal-box input[type=text] {
+  width: 100%; padding: 0.7rem 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit;
+}
+.modal-box input.invalid { border-color: var(--hot); background: #fff5f5; }
+.modal-box input.valid { border-color: #16a34a; }
+.error { color: var(--hot); font-size: 0.8rem; min-height: 1em; }
+.pass-wrap { position: relative; }
+.pass-toggle { position: absolute; right: 0.4rem; top: 50%; transform: translateY(-50%); border: 0; background: none; cursor: pointer; font-size: 1.1rem; }
+.remember { display: flex; align-items: center; gap: 0.5rem; font-weight: 400 !important; }
+.auth-submit { margin-top: 0.6rem; padding: 0.8rem; border: 0; border-radius: 8px; background: var(--primary); color: #fff; font: 700 1rem &quot;Montserrat&quot;, sans-serif; cursor: pointer; }
+.auth-submit:hover { background: var(--primary-dark); }
+.modal-close { position: absolute; right: 0.8rem; top: 0.5rem; border: 0; background: none; font-size: 1.8rem; cursor: pointer; color: var(--muted); }
+.auth-result { font-weight: 600; text-align: center; min-height: 1.3em; }
+.auth-result.ok { color: #16a34a; }
+.auth-result.fail { color: var(--hot); }
+.shake { animation: shake .35s; }
+@keyframes shake { 25% { transform: translateX(-8px); } 50% { transform: translateX(8px); } 75% { transform: translateX(-4px); } }
+
+@media (max-width: 1023px) {
+  .login-btn { order: 0; margin-left: auto; padding: 0.45rem 0.7rem; font-size: 0.8rem; white-space: nowrap; }
+  .burger { order: 1; }
+}</code></pre>
+    </section>
+
+    <section class="panel" id="vysnovky">
+      <h2>Висновки до ЛР №4</h2>
+      <p>Створено окремий репозиторій <b>LR_IK-43_Kyrashchuk</b> для JS-завдань зі структурою <code class="t">index.html</code> + <code class="t">style.css</code> + <code class="t">js/lesson-4.js</code>, опубліковано його на GitHub Pages. Умови всіх завдань записано коментарями поруч із розв'язками.</p>
+      <p>Відпрацьовано введення/виведення через <code class="t">prompt()</code>, <code class="t">alert()</code> та <code class="t">console.log()</code>, шаблонні рядки, розгалуження <code class="t">if/else</code> і <code class="t">switch-case</code>, цикли, перевірку введених даних. Написано функції з параметрами та поверненням результату (getShippingMessage, makeTransaction, makeArray), роботу з одно- і двовимірними масивами та методами <code class="t">concat</code>, <code class="t">slice</code>, <code class="t">splice</code>, <code class="t">map</code>, <code class="t">forEach</code>, реалізовано сортування бульбашкою.</p>
+      <p>За варіантом 4 створено текстовий редактор з форматуванням через кнопки, а у власному сайті — вікно авторизації з валідацією e-mail і пароля. Для наочності вивід консолі продубльовано на сторінці.</p>
+    </section>
+
+    <section class="panel" id="pytannya">
+      <h2>Контрольні питання</h2>
+      <h4>1. Які основні способи підключення JavaScript до HTML-документа?</h4><p>Вбудований код у тезі <code class="t">&lt;script&gt;…&lt;/script&gt;</code>; зовнішній файл <code class="t">&lt;script src="js/lesson-4.js"&gt;</code> (з атрибутами <code class="t">defer</code>/<code class="t">async</code>); інлайн-обробники в атрибутах (<code class="t">onclick="…"</code>) — небажано; модулі <code class="t">type="module"</code>.</p><h4>2. Для чого використовується тег &lt;script&gt;?</h4><p>Для вбудовування або підключення сценаріїв JavaScript. Розміщується в <code class="t">&lt;head&gt;</code> з <code class="t">defer</code> або перед <code class="t">&lt;/body&gt;</code>, щоб скрипт виконувався після побудови DOM.</p><h4>3. Які типи даних підтримує JavaScript?</h4><p>Примітиви: <code class="t">number</code>, <code class="t">bigint</code>, <code class="t">string</code>, <code class="t">boolean</code>, <code class="t">undefined</code>, <code class="t">null</code>, <code class="t">symbol</code>; складний тип — <code class="t">object</code> (масиви, функції, дати теж об'єкти).</p><h4>4. Що таке змінна та які ключові слова використовуються для її оголошення?</h4><p>Іменоване сховище значення. <code class="t">let</code> — змінна з блочною областю; <code class="t">const</code> — константа (не можна перепризначити); <code class="t">var</code> — застаріле, функціональна область видимості.</p><h4>5. Що таке шаблонні рядки і як вони створюються?</h4><p>Рядки у зворотних лапках <code class="t">`…`</code>, що підтримують підстановку виразів <code class="t">${…}</code> і багаторядковість.</p><h4>6. Для чого використовуються зворотні лапки (`)?</h4><p>Позначають шаблонний рядок: усередині можна вставляти змінні/вирази та переносити рядки без <code class="t">\n</code>.</p><h4>7. Як здійснюється підстановка значень у шаблонні рядки?</h4><p>Через конструкцію <code class="t">${вираз}</code>, напр. <code class="t">`You ordered ${quantity} droids worth ${quantity * price} credits!`</code>.</p><h4>8. Що таке оператори та їх основні категорії?</h4><p>Символи, що виконують дії над операндами: арифметичні (+ − * / % **), присвоєння (= += …), порівняння (== === != &lt; &gt;), логічні (&amp;&amp; || !), тернарний (?:), рядкові (+), <code class="t">typeof</code>, <code class="t">in</code>, оператор розширення <code class="t">...</code>.</p><h4>9. Який пріоритет арифметичних операторів?</h4><p>Спочатку <code class="t">**</code>, потім унарні, потім <code class="t">* / %</code>, потім <code class="t">+ -</code>; оператори одного рівня — зліва направо (крім ** — справа наліво).</p><h4>10. Для чого використовуються круглі дужки у виразах?</h4><p>Змінюють порядок обчислень — вираз у дужках обчислюється першим: <code class="t">(2 + 3) * 4 = 20</code>, а <code class="t">2 + 3 * 4 = 14</code>.</p><h4>11. Що таке масив і як його оголосити?</h4><p>Впорядкована колекція значень з доступом за індексом: <code class="t">const arr = [1, 2, 3]</code> або <code class="t">new Array(5)</code>.</p><h4>12. Як отримати доступ до елемента за індексом?</h4><p><code class="t">arr[i]</code>; останній — <code class="t">arr[arr.length - 1]</code> або <code class="t">arr.at(-1)</code>.</p><h4>13. З якого числа починається індексація?</h4><p>З 0.</p><h4>14. Як визначити кількість елементів масиву?</h4><p>Властивість <code class="t">arr.length</code>.</p><h4>15. Способи додавання та видалення елементів</h4><p><code class="t">push/pop</code> (кінець), <code class="t">unshift/shift</code> (початок), <code class="t">splice</code> (будь-яке місце), присвоєння за індексом, <code class="t">concat</code>, оператор розширення.</p><h4>16. Для чого push() і pop()?</h4><p><code class="t">push</code> додає елементи в кінець і повертає нову довжину; <code class="t">pop</code> видаляє та повертає останній елемент.</p><h4>17. Відмінність між shift() і unshift()?</h4><p><code class="t">shift</code> видаляє перший елемент і повертає його; <code class="t">unshift</code> додає елементи на початок і повертає нову довжину.</p><h4>18. Призначення slice() і splice()?</h4><p><code class="t">slice(start, end)</code> повертає копію частини масиву, не змінюючи оригінал (використано в makeArray); <code class="t">splice(start, deleteCount, ...items)</code> змінює масив — видаляє/вставляє елементи (використано для вставки 25 у завданні 8).</p><h4>19. Для чого indexOf() і includes()?</h4><p><code class="t">indexOf</code> повертає індекс першого входження або −1; <code class="t">includes</code> повертає true/false — чи є значення в масиві/рядку.</p><h4>20. Що таке функція і її призначення?</h4><p>Іменований блок коду, який можна викликати багато разів з різними аргументами; дозволяє уникати дублювання і структурувати програму.</p><h4>21. Способи оголошення функцій</h4><p>Function Declaration <code class="t">function f() {}</code>, Function Expression <code class="t">const f = function () {}</code>, стрілкова <code class="t">const f = () =&gt; {}</code>, метод об'єкта, конструктор <code class="t">new Function</code>.</p><h4>22. Параметри та аргументи функції</h4><p>Параметри — імена в оголошенні (<code class="t">country, price, deliveryFee</code>); аргументи — фактичні значення при виклику (<code class="t">'Germany', 80, 20</code>).</p><h4>23. Для чого оператор return?</h4><p>Завершує функцію і повертає значення в місце виклику; без return функція повертає <code class="t">undefined</code>.</p><h4>24. Стрілкова функція та особливості синтаксису</h4><p><code class="t">(a, b) =&gt; a + b</code>; при одному виразі — неявний return; не має власних <code class="t">this</code> і <code class="t">arguments</code>; не може бути конструктором.</p><h4>25. Область видимості змінних</h4><p>Частина коду, де змінна доступна: глобальна, функціональна, блочна (<code class="t">let/const</code> у <code class="t">{ }</code>).</p><h4>26. Різниця між Function Expression і Function Declaration</h4><p>Declaration піднімається (hoisting) — її можна викликати до оголошення; Expression створюється лише при виконанні рядка присвоєння.</p><h4>27. Що таке callback-функція?</h4><p>Функція, передана як аргумент іншій функції для виклику пізніше: обробники подій (<code class="t">addEventListener('click', fn)</code>), методи масивів (<code class="t">forEach</code>, <code class="t">map</code>), таймери.</p><h4>28. Переваги функцій і методів масивів</h4><p>Повторне використання коду, читабельність, менше помилок, декларативний стиль (<code class="t">map/filter/reduce</code> замість ручних циклів), легше тестування.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer>&copy; 2026 Киращук Микола Петрович, КПІ ім. Ігоря Сікорського, ФІОТ</footer>
+</body>
+</html>

@@ -19,7 +19,7 @@
   </div>
 </header>
 
-<nav class="labs"><a class="lab " href="index.html">Лабораторна<br>робота №1</a><a class="lab " href="lab2.html">Лабораторна<br>робота №2</a><a class="lab active" href="lab3.html">Лабораторна<br>робота №3</a><a class="lab disabled" href="#">Лабораторна<br>робота №4</a><a class="lab disabled" href="#">Лабораторна<br>робота №5</a><a class="lab disabled" href="#">Лабораторна<br>робота №6</a><a class="lab disabled" href="#">Лабораторна<br>робота №7</a><a class="lab disabled" href="#">Лабораторна<br>робота №8</a><a class="lab disabled" href="#">Лабораторна<br>робота №9</a><a class="lab extra" href="resume.html">Резюме</a></nav>
+<nav class="labs"><a class="lab " href="index.html">Лабораторна<br>робота №1</a><a class="lab " href="lab2.html">Лабораторна<br>робота №2</a><a class="lab active" href="lab3.html">Лабораторна<br>робота №3</a><a class="lab " href="lab4.html">Лабораторна<br>робота №4</a><a class="lab disabled" href="#">Лабораторна<br>робота №5</a><a class="lab disabled" href="#">Лабораторна<br>робота №6</a><a class="lab disabled" href="#">Лабораторна<br>робота №7</a><a class="lab disabled" href="#">Лабораторна<br>робота №8</a><a class="lab disabled" href="#">Лабораторна<br>робота №9</a><a class="lab extra" href="resume.html">Резюме</a></nav>
 
 <div class="layout">
   <nav class="side">
@@ -265,6 +265,7 @@ h2 { font-size: clamp(1.4rem, 1rem + 1.2vw, 1.75rem); }
   &lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&amp;family=Roboto+Slab:wght@400;700&amp;display=swap&quot;&gt;
   &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;
   &lt;script src=&quot;js/main.js&quot; defer&gt;&lt;/script&gt;
+  &lt;script src=&quot;js/auth.js&quot; defer&gt;&lt;/script&gt;
 &lt;/head&gt;
 &lt;body&gt;
 
@@ -274,6 +275,9 @@ h2 { font-size: clamp(1.4rem, 1rem + 1.2vw, 1.75rem); }
       &lt;img src=&quot;images/logo.svg&quot; alt=&quot;Логотип GadgetMarket&quot; width=&quot;48&quot; height=&quot;48&quot;&gt;
       &lt;span&gt;GadgetMarket&lt;/span&gt;
     &lt;/a&gt;
+    &lt;!-- L4-AUTHBTN-START --&gt;
+    &lt;button class=&quot;login-btn&quot; id=&quot;login-open&quot; type=&quot;button&quot;&gt;👤 Увійти&lt;/button&gt;
+    &lt;!-- L4-AUTHBTN-END --&gt;
     &lt;!-- L3-BURGER-START --&gt;
     &lt;button class=&quot;burger&quot; id=&quot;burger&quot; aria-label=&quot;Відкрити меню&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;main-nav&quot;&gt;
       &lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;
@@ -525,6 +529,33 @@ h2 { font-size: clamp(1.4rem, 1rem + 1.2vw, 1.75rem); }
       &lt;!-- FORM-END --&gt;
     &lt;/section&gt;
   &lt;/main&gt;
+
+  &lt;!-- ===== ВІКНО АВТОРИЗАЦІЇ (ЛР №4, завдання 10) ===== --&gt;
+  &lt;!-- L4-AUTH-START --&gt;
+  &lt;div class=&quot;modal&quot; id=&quot;auth-modal&quot; hidden&gt;
+    &lt;div class=&quot;modal-backdrop&quot; data-close&gt;&lt;/div&gt;
+    &lt;form class=&quot;modal-box&quot; id=&quot;auth-form&quot; novalidate aria-labelledby=&quot;auth-title&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;modal-close&quot; data-close aria-label=&quot;Закрити&quot;&gt;×&lt;/button&gt;
+      &lt;h2 id=&quot;auth-title&quot;&gt;Вхід до кабінету&lt;/h2&gt;
+
+      &lt;label for=&quot;auth-email&quot;&gt;E-mail *&lt;/label&gt;
+      &lt;input type=&quot;email&quot; id=&quot;auth-email&quot; name=&quot;email&quot; placeholder=&quot;you@example.com&quot; autocomplete=&quot;email&quot;&gt;
+      &lt;small class=&quot;error&quot; data-for=&quot;auth-email&quot;&gt;&lt;/small&gt;
+
+      &lt;label for=&quot;auth-pass&quot;&gt;Пароль *&lt;/label&gt;
+      &lt;div class=&quot;pass-wrap&quot;&gt;
+        &lt;input type=&quot;password&quot; id=&quot;auth-pass&quot; name=&quot;password&quot; placeholder=&quot;Мінімум 8 символів&quot; autocomplete=&quot;current-password&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;pass-toggle&quot; id=&quot;pass-toggle&quot; aria-label=&quot;Показати пароль&quot;&gt;👁&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;small class=&quot;error&quot; data-for=&quot;auth-pass&quot;&gt;&lt;/small&gt;
+
+      &lt;label class=&quot;remember&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;auth-remember&quot;&gt; Запам&#x27;ятати мене&lt;/label&gt;
+
+      &lt;button type=&quot;submit&quot; class=&quot;auth-submit&quot;&gt;Увійти&lt;/button&gt;
+      &lt;p class=&quot;auth-result&quot; id=&quot;auth-result&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/div&gt;
+  &lt;!-- L4-AUTH-END --&gt;
 
   &lt;!-- ===== ПІДВАЛ ===== --&gt;
   &lt;footer class=&quot;footer&quot;&gt;

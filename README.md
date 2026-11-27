@@ -10,5 +10,6 @@
 | №1 — Теги та атрибути HTML. Git, GitHub. Опис логіки WEB-застосунку | ✅ |
 | №2 — CSS: селектори, оформлення тексту, таблиць, списків | ✅ |
 | №3 — Блокова, таблична, Flexbox та адаптивна верстка | ✅ |
+| №4 — Основи JavaScript, масиви, функції | ✅ |
 
 📄 **Резюме:** https://kyrashchuk3.github.io/IK-43_appRECORD-KyrashchukMykola-FIOT-2026/resume.html
