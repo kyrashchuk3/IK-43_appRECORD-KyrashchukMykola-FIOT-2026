@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Звіти з лабораторних робіт — Киращук Микола Петрович</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Times New Roman", Times, serif; background: #f4f6fb; color: #111827; }
+    header { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 20px 32px 8px; max-width: 1280px; margin: 0 auto; }
+    header h1 { margin: 0; font-size: 24px; text-align: center; text-transform: uppercase; }
+    header .author { text-align: center; font-weight: bold; font-size: 18px; margin: 10px 0 0; }
+    .photo { width: 110px; height: 130px; border: 1px solid #111; display: flex; align-items: center; justify-content: center; text-align: center; background: #fff; overflow: hidden; }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+    .labs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 12px 32px; max-width: 1280px; margin: 0 auto; }
+    .lab { display: block; padding: 10px 14px; border: 1px solid #111; border-radius: 14px; background: #fff; color: #111; text-decoration: none; font-size: 14px; text-align: center; }
+    .lab.active { background: #fde047; font-weight: bold; }
+    .lab.disabled { color: #9ca3af; border-color: #d1d5db; pointer-events: none; }
+    .layout { display: grid; grid-template-columns: 300px 1fr; gap: 20px; padding: 12px 32px 40px; max-width: 1280px; margin: 0 auto; align-items: start; }
+    nav.side { display: flex; flex-direction: column; gap: 10px; position: sticky; top: 12px; }
+    nav.side a { display: block; padding: 12px 18px; border: 1px solid #111; border-radius: 40px; background: #fff; color: #111; text-decoration: none; font-weight: bold; }
+    nav.side a.sub { margin-left: 50px; font-family: Arial, sans-serif; font-size: 13px; text-align: center; padding: 9px; }
+    nav.side a:hover { background: #e0e7ff; }
+    .content { background: #fff; border: 1px solid #111; min-height: 600px; padding: 8px 28px 28px; font-size: 17px; line-height: 1.5; }
+    .panel { display: none; }
+    .panel:target, .content:not(:has(.panel:target)) #tema { display: block; }
+    .panel h2 { border-bottom: 2px solid #1d4ed8; padding-bottom: 4px; color: #1d4ed8; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 6px; overflow: auto; font-size: 13px; line-height: 1.45; max-height: 600px; }
+    figure { margin: 16px 0; }
+    figure img { max-width: 100%; border: 1px solid #cbd5e1; }
+    figcaption { font-style: italic; text-align: center; font-size: 15px; }
+    table.th { border-collapse: collapse; width: 100%; font-size: 15px; }
+    table.th th, table.th td { border: 1px solid #94a3b8; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.th th { background: #e0e7ff; }
+    code.t { background: #eef2ff; padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+    dl.links dt { font-weight: bold; margin-top: 8px; }
+    footer { text-align: center; padding: 16px; font-size: 14px; color: #6b7280; }
+    @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } nav.side { position: static; } header { grid-template-columns: 1fr; } .photo { margin: 0 auto; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Звіти з лабораторних робіт<br>з дисципліни «WEB-орієнтовані технології. Frontend розробки»</h1>
+    <p class="author">Виконавець: студент групи ІК-43 Киращук Микола Петрович</p>
+  </div>
+  <div class="photo">
+    <!-- Замініть на своє фото: покладіть файл images/photo.jpg і розкоментуйте рядок нижче -->
+    <!-- <img src="images/photo.jpg" alt="Фото студента"> -->
+    ФОТО<br>студента
+  </div>
+</header>
+
+<nav class="labs"><a class="lab active" href="#tema">Лабораторна<br>робота №1</a><a class="lab disabled" href="#">Лабораторна<br>робота №2</a><a class="lab disabled" href="#">Лабораторна<br>робота №3</a><a class="lab disabled" href="#">Лабораторна<br>робота №4</a><a class="lab disabled" href="#">Лабораторна<br>робота №5</a><a class="lab disabled" href="#">Лабораторна<br>робота №6</a><a class="lab disabled" href="#">Лабораторна<br>робота №7</a><a class="lab disabled" href="#">Лабораторна<br>робота №8</a><a class="lab disabled" href="#">Лабораторна<br>робота №9</a></nav>
+
+<div class="layout">
+  <nav class="side">
+    <a href="#tema">Тема, мета, місце розташування сайту, звіту</a>
+    <a href="#opys">Опис предметного середовища. Опис бізнес-логіки</a>
+    <a href="#struktura">Структура документа</a>
+    <a class="sub" href="#table">HTML-код ТАБЛИЦІ</a>
+    <a class="sub" href="#image">HTML-код ЗОБРАЖЕННЯ</a>
+    <a class="sub" href="#lists">HTML-код СПИСКІВ</a>
+    <a class="sub" href="#form">HTML-код ФОРМИ</a>
+    <a class="sub" href="#links">HTML-код ПОСИЛАНЬ</a>
+    <a href="#main">Головна сторінка WEB-застосунку</a>
+    <a href="#maincode">Код головної сторінки WEB-застосунку</a>
+    <a href="#vysnovky">ВИСНОВКИ</a>
+    <a href="#pytannya">Контрольні питання</a>
+  </nav>
+
+  <main class="content">
+
+    <!-- ===== ТЕМА, МЕТА ===== -->
+    <section class="panel" id="tema">
+      <h2>Лабораторна робота №1.1</h2>
+      <p><strong>Тема:</strong> Теги та атрибути HTML-документа. Структурна розмітка. Git. GitHub. Робота з репозиторіями. Опис логіки власного WEB-застосунку.</p>
+      <p><strong>Мета:</strong> придбати практичні навички роботи з GitHub, репозиторіями, HTML-документом, таблицями, зображеннями, посиланнями, списками, формами. Створити шаблон звітного HTML-документа для відображення результатів роботи всіх лабораторних робіт.</p>
+      <h3>Місце розташування</h3>
+      <dl class="links">
+        <dt>Власний WEB-застосунок</dt>
+        <dd>Репозиторій: <a href="https://github.com/kyrashchuk3/IK-43_appWEB-KyrashchukMykola-FIOT-2026" target="_blank">https://github.com/kyrashchuk3/IK-43_appWEB-KyrashchukMykola-FIOT-2026</a></dd>
+        <dd>Жива сторінка: <a href="https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/" target="_blank">https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/</a></dd>
+        <dt>Звітний HTML-документ</dt>
+        <dd>Репозиторій: <a href="https://github.com/kyrashchuk3/IK-43_appRECORD-KyrashchukMykola-FIOT-2026" target="_blank">https://github.com/kyrashchuk3/IK-43_appRECORD-KyrashchukMykola-FIOT-2026</a></dd>
+        <dd>Жива сторінка: <a href="https://kyrashchuk3.github.io/IK-43_appRECORD-KyrashchukMykola-FIOT-2026/" target="_blank">https://kyrashchuk3.github.io/IK-43_appRECORD-KyrashchukMykola-FIOT-2026/</a></dd>
+        <dt>Самостійні роботи</dt>
+        <dd>Репозиторій: <a href="https://github.com/kyrashchuk3/IK-43_INDEPENDENT-KyrashchukMykola-FIOT-2026" target="_blank">https://github.com/kyrashchuk3/IK-43_INDEPENDENT-KyrashchukMykola-FIOT-2026</a></dd>
+        <dd>Жива сторінка: <a href="https://kyrashchuk3.github.io/IK-43_INDEPENDENT-KyrashchukMykola-FIOT-2026/" target="_blank">https://kyrashchuk3.github.io/IK-43_INDEPENDENT-KyrashchukMykola-FIOT-2026/</a></dd>
+      </dl>
+    </section>
+
+    <!-- ===== ОПИС ПРЕДМЕТНОГО СЕРЕДОВИЩА ===== -->
+    <section class="panel" id="opys">
+      <h2>Опис предметного середовища. Опис бізнес-логіки</h2>
+      
+      <h3>1. Опис предметного середовища</h3>
+      <p><strong>Предметна галузь:</strong> електронна комерція — роздрібний продаж електроніки та гаджетів через Інтернет.</p>
+      <p>
+        <strong>GadgetMarket</strong> — це інтернет-магазин, у якому покупці можуть переглядати каталог
+        смартфонів, ноутбуків, навушників, розумних годинників та аксесуарів, порівнювати характеристики
+        і ціни, додавати товари до кошика та оформлювати замовлення з доставкою по Україні.
+      </p>
+      <p>Користувачі системи:</p>
+      <ul>
+        <li><strong>Гість</strong> — переглядає каталог, шукає та фільтрує товари, читає відгуки.</li>
+        <li><strong>Зареєстрований покупець</strong> — додатково оформлює замовлення, бачить історію покупок, залишає відгуки, має список бажань.</li>
+        <li><strong>Адміністратор (менеджер)</strong> — керує товарами, цінами, акціями та статусами замовлень.</li>
+      </ul>
+      <p>Основний функціонал застосунку:</p>
+      <ul>
+        <li>каталог товарів із категоріями;</li>
+        <li>пошук, фільтрація (ціна, бренд, наявність) та сортування;</li>
+        <li>сторінка товару з фото, характеристиками та відгуками;</li>
+        <li>кошик і оформлення замовлення;</li>
+        <li>реєстрація, вхід та особистий кабінет;</li>
+        <li>акції та знижки;</li>
+        <li>форма зворотного зв'язку.</li>
+      </ul>
+    
+
+    
+      <h3>2. Опис бізнес-логіки (сценарій)</h3>
+      <h3>Сценарій «Оформлення замовлення»</h3>
+      <ol>
+        <li>Користувач відкриває головну сторінку магазину.</li>
+        <li>Обирає категорію в каталозі або вводить запит у пошук.</li>
+        <li>Система показує список товарів; користувач застосовує фільтри та сортування.</li>
+        <li>Користувач відкриває сторінку товару та переглядає характеристики, ціну, відгуки.</li>
+        <li>Натискає «Додати в кошик»; система перевіряє наявність товару на складі.</li>
+        <li>Користувач переходить у кошик, змінює кількість або видаляє товари; система перераховує суму з урахуванням знижок.</li>
+        <li>Натискає «Оформити замовлення». Якщо користувач не авторизований — система пропонує увійти або продовжити як гість.</li>
+        <li>Користувач вводить контактні дані, обирає спосіб доставки та оплати.</li>
+        <li>Система перевіряє коректність даних і створює замовлення зі статусом «Нове».</li>
+        <li>Користувач отримує підтвердження на e-mail.</li>
+        <li>Менеджер обробляє замовлення та змінює статус: «Підтверджено» → «Відправлено» → «Доставлено».</li>
+        <li>Після отримання товару покупець може залишити відгук.</li>
+      </ol>
+    
+
+    
+      <h3>3. Вимоги до системи</h3>
+      <h4>3.1 Функціональні вимоги</h4>
+      <ol>
+        <li>Система повинна відображати каталог товарів за категоріями.</li>
+        <li>Система повинна забезпечувати пошук товарів за назвою.</li>
+        <li>Система повинна дозволяти фільтрувати товари за ціною, брендом та наявністю.</li>
+        <li>Користувач повинен мати змогу додавати, видаляти товари з кошика та змінювати їх кількість.</li>
+        <li>Система повинна автоматично розраховувати загальну вартість замовлення.</li>
+        <li>Користувач повинен мати змогу зареєструватися та увійти до особистого кабінету.</li>
+        <li>Система повинна зберігати історію замовлень покупця.</li>
+        <li>Покупець повинен мати змогу залишати відгуки та оцінки товарів.</li>
+        <li>Адміністратор повинен мати змогу додавати, редагувати та видаляти товари.</li>
+        <li>Система повинна надавати форму зворотного зв'язку.</li>
+      </ol>
+      <h4>3.2 Нефункціональні вимоги</h4>
+      <ul>
+        <li><strong>Продуктивність:</strong> головна сторінка завантажується не довше ніж за 3 секунди.</li>
+        <li><strong>Адаптивність:</strong> коректне відображення на ПК, планшетах і смартфонах.</li>
+        <li><strong>Сумісність:</strong> підтримка актуальних версій Chrome, Firefox, Edge, Safari.</li>
+        <li><strong>Безпека:</strong> передача даних по HTTPS, паролі зберігаються у хешованому вигляді.</li>
+        <li><strong>Зручність:</strong> оформлення замовлення не більше ніж за 3 кроки.</li>
+        <li><strong>Доступність:</strong> усі зображення мають атрибут alt, елементи форм мають підписи.</li>
+        <li><strong>Мова інтерфейсу:</strong> українська.</li>
+      </ul>
+    
+    </section>
+
+    <!-- ===== СТРУКТУРА ДОКУМЕНТА ===== -->
+    <section class="panel" id="struktura">
+      <h2>Структура головної сторінки WEB-застосунку</h2>
+      <p>Головна сторінка інтернет-магазину <strong>GadgetMarket</strong> складається з шапки (логотип і меню), основної частини з банером, каталогом (списки), картками товарів (зображення), таблицею порівняння товарів, формою зворотного зв'язку та підвалу з посиланнями. Сторінка використовує семантичні теги HTML5: <code class="t">&lt;header&gt;</code>, <code class="t">&lt;nav&gt;</code>, <code class="t">&lt;main&gt;</code>, <code class="t">&lt;section&gt;</code>, <code class="t">&lt;figure&gt;</code>, <code class="t">&lt;footer&gt;</code>.</p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;uk&quot;&gt;
+&lt;head&gt; ... meta, title, link на style.css ... &lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;    логотип (img) + меню навігації (ul &gt; li &gt; a) &lt;/header&gt;
+  &lt;main&gt;
+    &lt;h1&gt;       заголовок сторінки
+    &lt;section class=&quot;hero&quot;&gt;     банер (img)
+    &lt;section id=&quot;catalog&quot;&gt;     h2, h3, ul, ol, dl  (списки)
+    &lt;section id=&quot;products&quot;&gt;    h2, figure &gt; img + figcaption (зображення)
+    &lt;section id=&quot;prices&quot;&gt;      h2, table (таблиця)
+    &lt;section id=&quot;feedback&quot;&gt;    h2, form (форма)
+  &lt;/main&gt;
+  &lt;footer&gt;    копірайт + посилання (about.html, mailto, GitHub) &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <p>Детальний код кожного елемента — у підрозділах: <a href="#table">таблиця</a>, <a href="#image">зображення</a>, <a href="#lists">списки</a>, <a href="#form">форма</a>, <a href="#links">посилання</a>.</p>
+    </section>
+
+    <!-- ===== ТАБЛИЦЯ ===== -->
+    <section class="panel" id="table">
+      <h2>HTML-код таблиці</h2>
+      <pre><code>&lt;table border=&quot;1&quot; cellpadding=&quot;8&quot; cellspacing=&quot;0&quot;&gt;
+  &lt;caption&gt;Таблиця 1. Характеристики та ціни популярних товарів&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th rowspan=&quot;2&quot;&gt;Категорія&lt;/th&gt;
+      &lt;th rowspan=&quot;2&quot;&gt;Товар&lt;/th&gt;
+      &lt;th colspan=&quot;2&quot;&gt;Ціна, грн&lt;/th&gt;
+      &lt;th rowspan=&quot;2&quot;&gt;Наявність&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Звичайна&lt;/th&gt;
+      &lt;th&gt;Зі знижкою&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td rowspan=&quot;2&quot;&gt;Смартфони&lt;/td&gt;
+      &lt;td&gt;Nova X&lt;/td&gt;
+      &lt;td align=&quot;right&quot;&gt;14 999&lt;/td&gt;
+      &lt;td align=&quot;right&quot;&gt;12 999&lt;/td&gt;
+      &lt;td&gt;Є в наявності&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Nova Lite&lt;/td&gt;
+      &lt;td align=&quot;right&quot;&gt;8 499&lt;/td&gt;
+      &lt;td align=&quot;right&quot;&gt;7 299&lt;/td&gt;
+      &lt;td&gt;Закінчується&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Ноутбуки&lt;/td&gt;
+      &lt;td&gt;AirBook 14&lt;/td&gt;
+      &lt;td align=&quot;right&quot;&gt;36 999&lt;/td&gt;
+      &lt;td align=&quot;right&quot;&gt;32 499&lt;/td&gt;
+      &lt;td&gt;Є в наявності&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Аудіо&lt;/td&gt;
+      &lt;td&gt;SoundMax&lt;/td&gt;
+      &lt;td align=&quot;right&quot;&gt;3 299&lt;/td&gt;
+      &lt;td align=&quot;right&quot;&gt;2 799&lt;/td&gt;
+      &lt;td&gt;Під замовлення&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;td colspan=&quot;5&quot;&gt;* Ціни дійсні до 30.11.2026&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+      <figure>
+        <img src="images/table.jpg" alt="Скріншот таблиці порівняння товарів">
+        <figcaption>Рис. 1. Скріншот таблиці на головній сторінці WEB-застосунку</figcaption>
+      </figure>
+      <h3>Теорія: теги та атрибути таблиць</h3>
+      <table class="th">
+        <tr><th>Тег</th><th>Призначення</th></tr>
+        <tr><td><code class="t">&lt;table&gt;</code></td><td>Контейнер таблиці.</td></tr>
+        <tr><td><code class="t">&lt;caption&gt;</code></td><td>Заголовок (підпис) таблиці; розміщується одразу після <code class="t">&lt;table&gt;</code>.</td></tr>
+        <tr><td><code class="t">&lt;thead&gt;</code>, <code class="t">&lt;tbody&gt;</code>, <code class="t">&lt;tfoot&gt;</code></td><td>Групи рядків: шапка, тіло та підсумковий рядок таблиці.</td></tr>
+        <tr><td><code class="t">&lt;tr&gt;</code></td><td>Рядок таблиці.</td></tr>
+        <tr><td><code class="t">&lt;th&gt;</code></td><td>Комірка-заголовок (за замовчуванням жирний шрифт і вирівнювання по центру).</td></tr>
+        <tr><td><code class="t">&lt;td&gt;</code></td><td>Звичайна комірка з даними.</td></tr>
+        <tr><td><code class="t">&lt;colgroup&gt;</code>, <code class="t">&lt;col&gt;</code></td><td>Групування стовпців для спільного оформлення.</td></tr>
+      </table>
+      <br>
+      <table class="th">
+        <tr><th>Атрибут</th><th>Призначення</th></tr>
+        <tr><td><code class="t">colspan</code></td><td>Об'єднання комірки на кілька стовпців (у прикладі — «Ціна, грн» на 2 стовпці).</td></tr>
+        <tr><td><code class="t">rowspan</code></td><td>Об'єднання комірки на кілька рядків (у прикладі — «Смартфони» на 2 рядки).</td></tr>
+        <tr><td><code class="t">border</code></td><td>Товщина рамки таблиці (застарілий, краще CSS <code class="t">border</code>).</td></tr>
+        <tr><td><code class="t">cellpadding</code></td><td>Відступ від рамки комірки до її вмісту (застарілий, CSS <code class="t">padding</code>).</td></tr>
+        <tr><td><code class="t">cellspacing</code></td><td>Відстань між комірками (застарілий, CSS <code class="t">border-spacing</code>/<code class="t">border-collapse</code>).</td></tr>
+        <tr><td><code class="t">align</code>, <code class="t">valign</code></td><td>Горизонтальне та вертикальне вирівнювання вмісту (застарілі, CSS <code class="t">text-align</code>, <code class="t">vertical-align</code>).</td></tr>
+        <tr><td><code class="t">width</code>, <code class="t">height</code></td><td>Ширина та висота таблиці/комірки.</td></tr>
+        <tr><td><code class="t">scope</code></td><td>Для <code class="t">&lt;th&gt;</code>: вказує, до чого належить заголовок — <code class="t">row</code> чи <code class="t">col</code> (доступність).</td></tr>
+      </table>
+    </section>
+
+    <!-- ===== ЗОБРАЖЕННЯ ===== -->
+    <section class="panel" id="image">
+      <h2>HTML-код зображень</h2>
+      <pre><code>&lt;div class=&quot;cards&quot;&gt;
+  &lt;figure class=&quot;card&quot;&gt;
+    &lt;img src=&quot;images/phone.svg&quot; alt=&quot;Смартфон Nova X&quot; title=&quot;Смартфон Nova X&quot; width=&quot;200&quot; height=&quot;160&quot; loading=&quot;lazy&quot;&gt;
+    &lt;figcaption&gt;Смартфон Nova X&lt;br&gt;12 999 грн&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure class=&quot;card&quot;&gt;
+    &lt;img src=&quot;images/laptop.svg&quot; alt=&quot;Ноутбук AirBook 14&quot; title=&quot;Ноутбук AirBook 14&quot; width=&quot;200&quot; height=&quot;160&quot; loading=&quot;lazy&quot;&gt;
+    &lt;figcaption&gt;Ноутбук AirBook 14&lt;br&gt;32 499 грн&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure class=&quot;card&quot;&gt;
+    &lt;img src=&quot;images/headphones.svg&quot; alt=&quot;Навушники SoundMax&quot; title=&quot;Навушники SoundMax&quot; width=&quot;200&quot; height=&quot;160&quot; loading=&quot;lazy&quot;&gt;
+    &lt;figcaption&gt;Навушники SoundMax&lt;br&gt;2 799 грн&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure class=&quot;card&quot;&gt;
+    &lt;img src=&quot;images/watch.svg&quot; alt=&quot;Розумний годинник FitTime&quot; title=&quot;Розумний годинник FitTime&quot; width=&quot;200&quot; height=&quot;160&quot; loading=&quot;lazy&quot;&gt;
+    &lt;figcaption&gt;Годинник FitTime&lt;br&gt;4 599 грн&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;</code></pre>
+      <figure>
+        <img src="images/images.jpg" alt="Скріншот карток товарів із зображеннями">
+        <figcaption>Рис. 2. Скріншот зображень (карток товарів) на головній сторінці</figcaption>
+      </figure>
+      <h3>Теорія: тег &lt;img&gt; та його атрибути</h3>
+      <p>Тег <code class="t">&lt;img&gt;</code> вставляє зображення на сторінку. Він одиночний (не має закриваючого тегу). Для підпису до зображення використовують пару <code class="t">&lt;figure&gt;</code> + <code class="t">&lt;figcaption&gt;</code>.</p>
+      <table class="th">
+        <tr><th>Атрибут</th><th>Призначення</th></tr>
+        <tr><td><code class="t">src</code></td><td>Обов'язковий. Шлях (відносний або абсолютний URL) до файлу зображення.</td></tr>
+        <tr><td><code class="t">alt</code></td><td>Обов'язковий. Альтернативний текст: показується, якщо зображення не завантажилось, і читається екранними читачами.</td></tr>
+        <tr><td><code class="t">width</code>, <code class="t">height</code></td><td>Ширина та висота в пікселях; резервують місце і запобігають «стрибкам» сторінки під час завантаження.</td></tr>
+        <tr><td><code class="t">title</code></td><td>Спливаюча підказка при наведенні курсора.</td></tr>
+        <tr><td><code class="t">loading</code></td><td><code class="t">lazy</code> — відкладене завантаження, поки зображення не наблизиться до видимої області; <code class="t">eager</code> — одразу.</td></tr>
+        <tr><td><code class="t">srcset</code>, <code class="t">sizes</code></td><td>Набір зображень різної роздільності для адаптивних сторінок.</td></tr>
+        <tr><td><code class="t">usemap</code></td><td>Прив'язка до карти зображення <code class="t">&lt;map&gt;</code> з активними областями <code class="t">&lt;area&gt;</code>.</td></tr>
+        <tr><td><code class="t">align</code>, <code class="t">border</code>, <code class="t">hspace</code>, <code class="t">vspace</code></td><td>Застарілі атрибути оформлення; у HTML5 замість них використовують CSS.</td></tr>
+      </table>
+    </section>
+
+    <!-- ===== СПИСКИ ===== -->
+    <section class="panel" id="lists">
+      <h2>HTML-код списків</h2>
+      <pre><code>&lt;h3&gt;Категорії&lt;/h3&gt;
+&lt;ul type=&quot;disc&quot;&gt;
+  &lt;li&gt;Смартфони
+    &lt;ul type=&quot;circle&quot;&gt;
+      &lt;li&gt;Android&lt;/li&gt;
+      &lt;li&gt;iOS&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Ноутбуки&lt;/li&gt;
+  &lt;li&gt;Навушники та аудіо&lt;/li&gt;
+  &lt;li&gt;Розумні годинники&lt;/li&gt;
+  &lt;li&gt;Аксесуари&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;Як зробити замовлення&lt;/h3&gt;
+&lt;ol type=&quot;1&quot; start=&quot;1&quot; id=&quot;order&quot;&gt;
+  &lt;li&gt;Оберіть товар у каталозі.&lt;/li&gt;
+  &lt;li&gt;Натисніть «Додати в кошик».&lt;/li&gt;
+  &lt;li&gt;Перейдіть у кошик і перевірте замовлення.&lt;/li&gt;
+  &lt;li&gt;Заповніть дані доставки та оберіть спосіб оплати.&lt;/li&gt;
+  &lt;li&gt;Підтвердіть замовлення — менеджер зв&#x27;яжеться з вами.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h3&gt;Способи доставки&lt;/h3&gt;
+&lt;ol type=&quot;A&quot;&gt;
+  &lt;li&gt;Нова пошта (1–2 дні)&lt;/li&gt;
+  &lt;li&gt;Укрпошта (2–5 днів)&lt;/li&gt;
+  &lt;li&gt;Самовивіз з магазину (у день замовлення)&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h3&gt;Терміни&lt;/h3&gt;
+&lt;dl&gt;
+  &lt;dt&gt;Гарантія&lt;/dt&gt;
+  &lt;dd&gt;Офіційна гарантія виробника від 12 місяців.&lt;/dd&gt;
+  &lt;dt&gt;Повернення&lt;/dt&gt;
+  &lt;dd&gt;Протягом 14 днів без пояснення причин.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+      <figure>
+        <img src="images/lists.jpg" alt="Скріншот списків">
+        <figcaption>Рис. 3. Скріншот маркованого, нумерованих та списку визначень</figcaption>
+      </figure>
+      <h3>Теорія: теги та атрибути списків</h3>
+      <table class="th">
+        <tr><th>Тег / атрибут</th><th>Призначення</th></tr>
+        <tr><td><code class="t">&lt;ul&gt;</code></td><td>Маркований (невпорядкований) список.</td></tr>
+        <tr><td><code class="t">&lt;ol&gt;</code></td><td>Нумерований (впорядкований) список.</td></tr>
+        <tr><td><code class="t">&lt;li&gt;</code></td><td>Елемент списку; всередині може містити вкладений список.</td></tr>
+        <tr><td><code class="t">&lt;dl&gt;</code>, <code class="t">&lt;dt&gt;</code>, <code class="t">&lt;dd&gt;</code></td><td>Список визначень: термін (<code class="t">dt</code>) та його опис (<code class="t">dd</code>).</td></tr>
+        <tr><td><code class="t">type</code> для <code class="t">&lt;ul&gt;</code></td><td>Вид маркера: <code class="t">disc</code> (●), <code class="t">circle</code> (○), <code class="t">square</code> (■). Сучасний аналог — CSS <code class="t">list-style-type</code>.</td></tr>
+        <tr><td><code class="t">type</code> для <code class="t">&lt;ol&gt;</code></td><td>Вид нумерації: <code class="t">1</code>, <code class="t">A</code>, <code class="t">a</code>, <code class="t">I</code>, <code class="t">i</code>.</td></tr>
+        <tr><td><code class="t">start</code></td><td>Число, з якого починається нумерація <code class="t">&lt;ol&gt;</code>.</td></tr>
+        <tr><td><code class="t">reversed</code></td><td>Нумерація у зворотному порядку.</td></tr>
+        <tr><td><code class="t">value</code></td><td>Для <code class="t">&lt;li&gt;</code> у <code class="t">&lt;ol&gt;</code>: задає номер конкретного пункту.</td></tr>
+      </table>
+    </section>
+
+    <!-- ===== ФОРМА ===== -->
+    <section class="panel" id="form">
+      <h2>HTML-код форми</h2>
+      <pre><code>&lt;form action=&quot;#&quot; method=&quot;post&quot; class=&quot;form&quot;&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Залиште заявку&lt;/legend&gt;
+
+    &lt;label for=&quot;name&quot;&gt;Ім&#x27;я:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; placeholder=&quot;Ваше ім&#x27;я&quot; required&gt;
+
+    &lt;label for=&quot;email&quot;&gt;E-mail:&lt;/label&gt;
+    &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; placeholder=&quot;example@mail.com&quot; required&gt;
+
+    &lt;label for=&quot;phone&quot;&gt;Телефон:&lt;/label&gt;
+    &lt;input type=&quot;tel&quot; id=&quot;phone&quot; name=&quot;phone&quot; placeholder=&quot;+380XXXXXXXXX&quot;&gt;
+
+    &lt;label for=&quot;topic&quot;&gt;Тема звернення:&lt;/label&gt;
+    &lt;select id=&quot;topic&quot; name=&quot;topic&quot;&gt;
+      &lt;option value=&quot;order&quot;&gt;Питання щодо замовлення&lt;/option&gt;
+      &lt;option value=&quot;product&quot;&gt;Консультація по товару&lt;/option&gt;
+      &lt;option value=&quot;return&quot;&gt;Повернення / обмін&lt;/option&gt;
+    &lt;/select&gt;
+
+    &lt;p&gt;Спосіб зв&#x27;язку:&lt;/p&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;contact&quot; value=&quot;phone&quot; checked&gt; Телефон&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;contact&quot; value=&quot;email&quot;&gt; E-mail&lt;/label&gt;
+
+    &lt;label for=&quot;message&quot;&gt;Повідомлення:&lt;/label&gt;
+    &lt;textarea id=&quot;message&quot; name=&quot;message&quot; rows=&quot;4&quot; placeholder=&quot;Ваше питання&quot;&gt;&lt;/textarea&gt;
+
+    &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;news&quot; value=&quot;yes&quot;&gt; Підписатися на розсилку знижок&lt;/label&gt;
+
+    &lt;button type=&quot;submit&quot;&gt;Надіслати&lt;/button&gt;
+    &lt;button type=&quot;reset&quot;&gt;Очистити&lt;/button&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;</code></pre>
+      <figure>
+        <img src="images/form.jpg" alt="Скріншот форми зворотного зв'язку">
+        <figcaption>Рис. 4. Скріншот форми зворотного зв'язку</figcaption>
+      </figure>
+      <h3>Теорія: основні елементи форми</h3>
+      <ul>
+        <li><code class="t">&lt;form&gt;</code> — контейнер форми; атрибути <code class="t">action</code> (куди надсилати дані) та <code class="t">method</code> (<code class="t">get</code> / <code class="t">post</code>).</li>
+        <li><code class="t">&lt;fieldset&gt;</code> і <code class="t">&lt;legend&gt;</code> — групування полів та заголовок групи.</li>
+        <li><code class="t">&lt;label&gt;</code> — підпис до поля; атрибут <code class="t">for</code> пов'язує його з <code class="t">id</code> поля.</li>
+        <li><code class="t">&lt;input&gt;</code> — поле введення; тип задає атрибут <code class="t">type</code>: <code class="t">text</code>, <code class="t">email</code>, <code class="t">tel</code>, <code class="t">radio</code>, <code class="t">checkbox</code> тощо. Атрибути <code class="t">name</code>, <code class="t">placeholder</code>, <code class="t">required</code>, <code class="t">checked</code>.</li>
+        <li><code class="t">&lt;select&gt;</code> + <code class="t">&lt;option&gt;</code> — випадаючий список.</li>
+        <li><code class="t">&lt;textarea&gt;</code> — багаторядкове поле (атрибути <code class="t">rows</code>, <code class="t">cols</code>).</li>
+        <li><code class="t">&lt;button&gt;</code> — кнопка (<code class="t">type="submit"</code> надсилає, <code class="t">type="reset"</code> очищає форму).</li>
+      </ul>
+    </section>
+
+    <!-- ===== ПОСИЛАННЯ ===== -->
+    <section class="panel" id="links">
+      <h2>HTML-код посилань</h2>
+      <pre><code>&lt;!-- внутрішнє посилання на іншу сторінку проєкту --&gt;
+&lt;a href=&quot;about.html&quot; title=&quot;Опис предметної галузі та бізнес-логіки&quot;&gt;Про проєкт&lt;/a&gt;
+
+&lt;!-- якір на розділ поточної сторінки --&gt;
+&lt;a href=&quot;#prices&quot;&gt;Ціни&lt;/a&gt;
+
+&lt;!-- посилання на e-mail --&gt;
+&lt;a href=&quot;mailto:info@gadgetmarket.ua&quot;&gt;info@gadgetmarket.ua&lt;/a&gt;
+
+&lt;!-- зовнішнє посилання у новій вкладці --&gt;
+&lt;a href=&quot;https://github.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;GitHub&lt;/a&gt;</code></pre>
+      <h3>Теорія: тег &lt;a&gt; та його атрибути</h3>
+      <ul>
+        <li><code class="t">href</code> — адреса посилання: інша сторінка, якір <code class="t">#id</code>, <code class="t">mailto:</code>, <code class="t">tel:</code>, зовнішній URL.</li>
+        <li><code class="t">target</code> — де відкрити: <code class="t">_self</code> (у тій же вкладці), <code class="t">_blank</code> (у новій).</li>
+        <li><code class="t">title</code> — підказка при наведенні.</li>
+        <li><code class="t">rel="noopener"</code> — захищає сторінку при відкритті зовнішнього посилання в новій вкладці.</li>
+        <li><code class="t">download</code> — завантажити файл замість відкриття.</li>
+      </ul>
+      <p>Сторінка з описом предметної галузі: <a href="https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/about.html" target="_blank">https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/about.html</a></p>
+    </section>
+
+    <!-- ===== ГОЛОВНА СТОРІНКА ===== -->
+    <section class="panel" id="main">
+      <h2>Головна сторінка WEB-застосунку</h2>
+      <p>Жива сторінка: <a href="https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/" target="_blank">https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/</a></p>
+      <figure>
+        <img src="images/main-page.jpg" alt="Скріншот головної сторінки інтернет-магазину GadgetMarket">
+        <figcaption>Рис. 5. Головна сторінка WEB-застосунку «GadgetMarket»</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== КОД ГОЛОВНОЇ СТОРІНКИ ===== -->
+    <section class="panel" id="maincode">
+      <h2>Код головної сторінки WEB-застосунку (index.html)</h2>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;uk&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;meta name=&quot;description&quot; content=&quot;GadgetMarket — інтернет-магазин електроніки та гаджетів&quot;&gt;
+  &lt;title&gt;GadgetMarket — інтернет-магазин електроніки&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;!-- ===== ШАПКА САЙТУ ===== --&gt;
+  &lt;header class=&quot;header&quot;&gt;
+    &lt;a href=&quot;index.html&quot; class=&quot;logo&quot;&gt;
+      &lt;img src=&quot;images/logo.svg&quot; alt=&quot;Логотип GadgetMarket&quot; width=&quot;48&quot; height=&quot;48&quot;&gt;
+      &lt;span&gt;GadgetMarket&lt;/span&gt;
+    &lt;/a&gt;
+    &lt;nav&gt;
+      &lt;ul class=&quot;menu&quot;&gt;
+        &lt;li&gt;&lt;a href=&quot;#catalog&quot;&gt;Каталог&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#products&quot;&gt;Товари&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#prices&quot;&gt;Ціни&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#order&quot;&gt;Як замовити&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#feedback&quot;&gt;Зворотний зв&#x27;язок&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;about.html&quot; title=&quot;Опис предметної галузі та бізнес-логіки&quot;&gt;Про проєкт&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;h1&gt;Інтернет-магазин електроніки GadgetMarket&lt;/h1&gt;
+
+    &lt;!-- ===== ЗОБРАЖЕННЯ: БАНЕР ===== --&gt;
+    &lt;section class=&quot;hero&quot;&gt;
+      &lt;img src=&quot;images/banner.svg&quot; alt=&quot;Банер акції: знижка 20% на гаджети&quot; width=&quot;900&quot; height=&quot;260&quot;&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ===== МАРКОВАНИЙ СПИСОК: КАТЕГОРІЇ ===== --&gt;
+    &lt;section id=&quot;catalog&quot;&gt;
+      &lt;h2&gt;Каталог товарів&lt;/h2&gt;
+      &lt;!-- LISTS-START --&gt;
+      &lt;h3&gt;Категорії&lt;/h3&gt;
+      &lt;ul type=&quot;disc&quot;&gt;
+        &lt;li&gt;Смартфони
+          &lt;ul type=&quot;circle&quot;&gt;
+            &lt;li&gt;Android&lt;/li&gt;
+            &lt;li&gt;iOS&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/li&gt;
+        &lt;li&gt;Ноутбуки&lt;/li&gt;
+        &lt;li&gt;Навушники та аудіо&lt;/li&gt;
+        &lt;li&gt;Розумні годинники&lt;/li&gt;
+        &lt;li&gt;Аксесуари&lt;/li&gt;
+      &lt;/ul&gt;
+
+      &lt;h3&gt;Як зробити замовлення&lt;/h3&gt;
+      &lt;ol type=&quot;1&quot; start=&quot;1&quot; id=&quot;order&quot;&gt;
+        &lt;li&gt;Оберіть товар у каталозі.&lt;/li&gt;
+        &lt;li&gt;Натисніть «Додати в кошик».&lt;/li&gt;
+        &lt;li&gt;Перейдіть у кошик і перевірте замовлення.&lt;/li&gt;
+        &lt;li&gt;Заповніть дані доставки та оберіть спосіб оплати.&lt;/li&gt;
+        &lt;li&gt;Підтвердіть замовлення — менеджер зв&#x27;яжеться з вами.&lt;/li&gt;
+      &lt;/ol&gt;
+
+      &lt;h3&gt;Способи доставки&lt;/h3&gt;
+      &lt;ol type=&quot;A&quot;&gt;
+        &lt;li&gt;Нова пошта (1–2 дні)&lt;/li&gt;
+        &lt;li&gt;Укрпошта (2–5 днів)&lt;/li&gt;
+        &lt;li&gt;Самовивіз з магазину (у день замовлення)&lt;/li&gt;
+      &lt;/ol&gt;
+
+      &lt;h3&gt;Терміни&lt;/h3&gt;
+      &lt;dl&gt;
+        &lt;dt&gt;Гарантія&lt;/dt&gt;
+        &lt;dd&gt;Офіційна гарантія виробника від 12 місяців.&lt;/dd&gt;
+        &lt;dt&gt;Повернення&lt;/dt&gt;
+        &lt;dd&gt;Протягом 14 днів без пояснення причин.&lt;/dd&gt;
+      &lt;/dl&gt;
+      &lt;!-- LISTS-END --&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ===== ЗОБРАЖЕННЯ: КАРТКИ ТОВАРІВ ===== --&gt;
+    &lt;section id=&quot;products&quot;&gt;
+      &lt;h2&gt;Популярні товари&lt;/h2&gt;
+      &lt;!-- IMAGES-START --&gt;
+      &lt;div class=&quot;cards&quot;&gt;
+        &lt;figure class=&quot;card&quot;&gt;
+          &lt;img src=&quot;images/phone.svg&quot; alt=&quot;Смартфон Nova X&quot; title=&quot;Смартфон Nova X&quot; width=&quot;200&quot; height=&quot;160&quot; loading=&quot;lazy&quot;&gt;
+          &lt;figcaption&gt;Смартфон Nova X&lt;br&gt;12 999 грн&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;figure class=&quot;card&quot;&gt;
+          &lt;img src=&quot;images/laptop.svg&quot; alt=&quot;Ноутбук AirBook 14&quot; title=&quot;Ноутбук AirBook 14&quot; width=&quot;200&quot; height=&quot;160&quot; loading=&quot;lazy&quot;&gt;
+          &lt;figcaption&gt;Ноутбук AirBook 14&lt;br&gt;32 499 грн&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;figure class=&quot;card&quot;&gt;
+          &lt;img src=&quot;images/headphones.svg&quot; alt=&quot;Навушники SoundMax&quot; title=&quot;Навушники SoundMax&quot; width=&quot;200&quot; height=&quot;160&quot; loading=&quot;lazy&quot;&gt;
+          &lt;figcaption&gt;Навушники SoundMax&lt;br&gt;2 799 грн&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;figure class=&quot;card&quot;&gt;
+          &lt;img src=&quot;images/watch.svg&quot; alt=&quot;Розумний годинник FitTime&quot; title=&quot;Розумний годинник FitTime&quot; width=&quot;200&quot; height=&quot;160&quot; loading=&quot;lazy&quot;&gt;
+          &lt;figcaption&gt;Годинник FitTime&lt;br&gt;4 599 грн&lt;/figcaption&gt;
+        &lt;/figure&gt;
+      &lt;/div&gt;
+      &lt;!-- IMAGES-END --&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ===== ТАБЛИЦЯ ===== --&gt;
+    &lt;section id=&quot;prices&quot;&gt;
+      &lt;h2&gt;Порівняння товарів&lt;/h2&gt;
+      &lt;!-- TABLE-START --&gt;
+      &lt;table border=&quot;1&quot; cellpadding=&quot;8&quot; cellspacing=&quot;0&quot;&gt;
+        &lt;caption&gt;Таблиця 1. Характеристики та ціни популярних товарів&lt;/caption&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;
+            &lt;th rowspan=&quot;2&quot;&gt;Категорія&lt;/th&gt;
+            &lt;th rowspan=&quot;2&quot;&gt;Товар&lt;/th&gt;
+            &lt;th colspan=&quot;2&quot;&gt;Ціна, грн&lt;/th&gt;
+            &lt;th rowspan=&quot;2&quot;&gt;Наявність&lt;/th&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;th&gt;Звичайна&lt;/th&gt;
+            &lt;th&gt;Зі знижкою&lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;tr&gt;
+            &lt;td rowspan=&quot;2&quot;&gt;Смартфони&lt;/td&gt;
+            &lt;td&gt;Nova X&lt;/td&gt;
+            &lt;td align=&quot;right&quot;&gt;14 999&lt;/td&gt;
+            &lt;td align=&quot;right&quot;&gt;12 999&lt;/td&gt;
+            &lt;td&gt;Є в наявності&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td&gt;Nova Lite&lt;/td&gt;
+            &lt;td align=&quot;right&quot;&gt;8 499&lt;/td&gt;
+            &lt;td align=&quot;right&quot;&gt;7 299&lt;/td&gt;
+            &lt;td&gt;Закінчується&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td&gt;Ноутбуки&lt;/td&gt;
+            &lt;td&gt;AirBook 14&lt;/td&gt;
+            &lt;td align=&quot;right&quot;&gt;36 999&lt;/td&gt;
+            &lt;td align=&quot;right&quot;&gt;32 499&lt;/td&gt;
+            &lt;td&gt;Є в наявності&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td&gt;Аудіо&lt;/td&gt;
+            &lt;td&gt;SoundMax&lt;/td&gt;
+            &lt;td align=&quot;right&quot;&gt;3 299&lt;/td&gt;
+            &lt;td align=&quot;right&quot;&gt;2 799&lt;/td&gt;
+            &lt;td&gt;Під замовлення&lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tbody&gt;
+        &lt;tfoot&gt;
+          &lt;tr&gt;
+            &lt;td colspan=&quot;5&quot;&gt;* Ціни дійсні до 30.11.2026&lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tfoot&gt;
+      &lt;/table&gt;
+      &lt;!-- TABLE-END --&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ===== ФОРМА ===== --&gt;
+    &lt;section id=&quot;feedback&quot;&gt;
+      &lt;h2&gt;Зворотний зв&#x27;язок&lt;/h2&gt;
+      &lt;!-- FORM-START --&gt;
+      &lt;form action=&quot;#&quot; method=&quot;post&quot; class=&quot;form&quot;&gt;
+        &lt;fieldset&gt;
+          &lt;legend&gt;Залиште заявку&lt;/legend&gt;
+
+          &lt;label for=&quot;name&quot;&gt;Ім&#x27;я:&lt;/label&gt;
+          &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; placeholder=&quot;Ваше ім&#x27;я&quot; required&gt;
+
+          &lt;label for=&quot;email&quot;&gt;E-mail:&lt;/label&gt;
+          &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; placeholder=&quot;example@mail.com&quot; required&gt;
+
+          &lt;label for=&quot;phone&quot;&gt;Телефон:&lt;/label&gt;
+          &lt;input type=&quot;tel&quot; id=&quot;phone&quot; name=&quot;phone&quot; placeholder=&quot;+380XXXXXXXXX&quot;&gt;
+
+          &lt;label for=&quot;topic&quot;&gt;Тема звернення:&lt;/label&gt;
+          &lt;select id=&quot;topic&quot; name=&quot;topic&quot;&gt;
+            &lt;option value=&quot;order&quot;&gt;Питання щодо замовлення&lt;/option&gt;
+            &lt;option value=&quot;product&quot;&gt;Консультація по товару&lt;/option&gt;
+            &lt;option value=&quot;return&quot;&gt;Повернення / обмін&lt;/option&gt;
+          &lt;/select&gt;
+
+          &lt;p&gt;Спосіб зв&#x27;язку:&lt;/p&gt;
+          &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;contact&quot; value=&quot;phone&quot; checked&gt; Телефон&lt;/label&gt;
+          &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;contact&quot; value=&quot;email&quot;&gt; E-mail&lt;/label&gt;
+
+          &lt;label for=&quot;message&quot;&gt;Повідомлення:&lt;/label&gt;
+          &lt;textarea id=&quot;message&quot; name=&quot;message&quot; rows=&quot;4&quot; placeholder=&quot;Ваше питання&quot;&gt;&lt;/textarea&gt;
+
+          &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;news&quot; value=&quot;yes&quot;&gt; Підписатися на розсилку знижок&lt;/label&gt;
+
+          &lt;button type=&quot;submit&quot;&gt;Надіслати&lt;/button&gt;
+          &lt;button type=&quot;reset&quot;&gt;Очистити&lt;/button&gt;
+        &lt;/fieldset&gt;
+      &lt;/form&gt;
+      &lt;!-- FORM-END --&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;!-- ===== ПІДВАЛ ===== --&gt;
+  &lt;footer class=&quot;footer&quot;&gt;
+    &lt;p&gt;&amp;copy; 2026 GadgetMarket. Навчальний проєкт з дисципліни «WEB-орієнтовані технології. Frontend розробки».&lt;/p&gt;
+    &lt;p&gt;
+      &lt;a href=&quot;about.html&quot;&gt;Опис предметної галузі та бізнес-логіки&lt;/a&gt; |
+      &lt;a href=&quot;mailto:info@gadgetmarket.ua&quot;&gt;info@gadgetmarket.ua&lt;/a&gt; |
+      &lt;a href=&quot;https://github.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;GitHub&lt;/a&gt;
+    &lt;/p&gt;
+  &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+    </section>
+
+    <!-- ===== ВИСНОВКИ ===== -->
+    <section class="panel" id="vysnovky">
+      <h2>Висновки</h2>
+      <p>У ході виконання лабораторної роботи №1.1 було обрано предметну галузь «Інтернет-магазин електроніки», описано її функціонал, бізнес-логіку у вигляді сценарію, а також функціональні та нефункціональні вимоги до майбутнього WEB-застосунку.</p>
+      <p>Створено макет застосунку у Figma. Встановлено Git та GitHub Desktop, створено три репозиторії (WEB-застосунок, самостійні роботи, звітний документ), налаштовано GitHub Pages та отримано посилання на живі сторінки.</p>
+      <p>Розроблено головну сторінку WEB-застосунку з використанням заголовків різних рівнів, зображень, таблиці з об'єднаними комірками, маркованих, нумерованих списків і списку визначень, форми та посилань, а також окрему сторінку з описом предметної галузі. Створено шаблон звітного HTML-документа для всіх лабораторних робіт.</p>
+      <p>Набуто практичних навичок роботи з тегами та атрибутами HTML, структурною розміткою документа, системою контролю версій Git та сервісом GitHub.</p>
+    </section>
+
+    <!-- ===== КОНТРОЛЬНІ ПИТАННЯ ===== -->
+    <section class="panel" id="pytannya">
+      <h2>Контрольні питання</h2>
+      <h3>1. Яка структура HTML-документу?</h3>
+      <p>Документ починається з <code class="t">&lt;!DOCTYPE html&gt;</code>, далі кореневий елемент <code class="t">&lt;html&gt;</code>, у якому є <code class="t">&lt;head&gt;</code> (службова інформація: <code class="t">meta</code>, <code class="t">title</code>, підключення стилів і скриптів) та <code class="t">&lt;body&gt;</code> (вміст, який бачить користувач).</p>
+      <h3>2. Дати визначення тега</h3>
+      <p>Тег — це елемент розмітки HTML у кутових дужках (<code class="t">&lt;p&gt;</code>), який вказує браузеру, як інтерпретувати вміст. Теги бувають парні (<code class="t">&lt;p&gt;...&lt;/p&gt;</code>) та одиночні (<code class="t">&lt;img&gt;</code>, <code class="t">&lt;br&gt;</code>) і можуть мати атрибути, що уточнюють їх поведінку.</p>
+      <h3>3. Які теги використовуються при роботі з таблицями?</h3>
+      <p><code class="t">table</code>, <code class="t">caption</code>, <code class="t">thead</code>, <code class="t">tbody</code>, <code class="t">tfoot</code>, <code class="t">tr</code>, <code class="t">th</code>, <code class="t">td</code>, <code class="t">colgroup</code>, <code class="t">col</code>.</p>
+      <h3>4. Які теги використовуються при роботі з зображеннями?</h3>
+      <p><code class="t">img</code>, <code class="t">figure</code>, <code class="t">figcaption</code>, <code class="t">picture</code> + <code class="t">source</code>, <code class="t">map</code> + <code class="t">area</code>, а також <code class="t">svg</code> і <code class="t">canvas</code>.</p>
+      <h3>5. Які теги використовуються при роботі зі списками?</h3>
+      <p><code class="t">ul</code> (маркований), <code class="t">ol</code> (нумерований), <code class="t">li</code> (елемент), <code class="t">dl</code>, <code class="t">dt</code>, <code class="t">dd</code> (список визначень).</p>
+      <h3>6. Перерахувати засоби опису таблиць в HTML</h3>
+      <p>Структурні теги (<code class="t">table</code>, <code class="t">tr</code>, <code class="t">th</code>, <code class="t">td</code>, групи рядків <code class="t">thead/tbody/tfoot</code>, групи стовпців <code class="t">colgroup/col</code>, підпис <code class="t">caption</code>); атрибути об'єднання комірок <code class="t">colspan</code> і <code class="t">rowspan</code>; атрибут <code class="t">scope</code>; атрибути оформлення <code class="t">border</code>, <code class="t">cellpadding</code>, <code class="t">cellspacing</code>, <code class="t">width</code>, <code class="t">align</code>, <code class="t">valign</code>, <code class="t">bgcolor</code> (застарілі) та CSS-властивості (<code class="t">border-collapse</code>, <code class="t">padding</code>, <code class="t">text-align</code> тощо).</p>
+    </section>
+
+  </main>
+</div>
+
+<footer>&copy; 2026 Киращук Микола Петрович, КПІ ім. Ігоря Сікорського, ФІОТ</footer>
+</body>
+</html>
