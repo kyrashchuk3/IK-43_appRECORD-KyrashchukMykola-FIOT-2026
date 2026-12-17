@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР №7 — Звіти з лабораторних робіт — Киращук Микола Петрович</title>
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Звіти з лабораторних робіт<br>з дисципліни «WEB-орієнтовані технології. Frontend розробки»</h1>
+    <p class="author">Виконавець: студент групи <b>ІК-43</b> <b>Киращук Микола Петрович</b></p>
+  </div>
+  <div class="photo">
+    <!-- <img src="images/photo.jpg" alt="Фото студента"> -->
+    ФОТО<br>студента
+  </div>
+</header>
+
+<nav class="labs"><a class="lab " href="index.html">Лабораторна<br>робота №1</a><a class="lab " href="lab2.html">Лабораторна<br>робота №2</a><a class="lab " href="lab3.html">Лабораторна<br>робота №3</a><a class="lab " href="lab4.html">Лабораторна<br>робота №4</a><a class="lab " href="lab5.html">Лабораторна<br>робота №5</a><a class="lab " href="lab6.html">Лабораторна<br>робота №6</a><a class="lab active" href="lab7.html">Лабораторна<br>робота №7</a><a class="lab disabled" href="#">Лабораторна<br>робота №8</a><a class="lab disabled" href="#">Лабораторна<br>робота №9</a><a class="lab extra" href="resume.html">Резюме</a></nav>
+
+<div class="layout">
+  <nav class="side">
+    <a href="#tema">Тема. Мета. Місце розташування</a>
+    <a href="#cart">ЗАВДАННЯ 1 &nbsp;1. Кошик з пагінацією</a>
+    <a class="sub" href="#repo">2–5. Репозиторій і структура</a>
+    <a class="sub" href="#maket">6. Макет у Figma</a>
+    <a class="sub" href="#gallery">7–11. Галерея і делегування</a>
+    <a class="sub" href="#lightbox">12–13. basicLightbox</a>
+    <a href="#form">ЗАВДАННЯ 2 &nbsp;Форма зворотного зв'язку</a>
+    <a href="#vysnovky">ВИСНОВКИ</a>
+  </nav>
+
+  <main class="content">
+
+    <section class="panel default" id="tema">
+      <h2>Лабораторна робота №7</h2>
+      <p><strong>Тема:</strong> WEB-сховище. Web Storage API. Модульність коду. JSON. Асинхронність. Проміси. HTTP-запити. REST API. AJAX. Пагінація. CRUD.</p>
+      <p><strong>Мета:</strong> придбати практичні навички створення модального вікна; повторити процес створення макету, зокрема макету галереї довільних зображень; закріпити навички роботи з делегуванням подій.</p>
+      <h3>Постановка задачі</h3>
+      <p><b>Завдання №1.</b> У власному застосунку створити кошик з пагінацією. Створити окремий репозиторій з живою сторінкою, файлами <code class="t">index.html</code>, <code class="t">css/style.css</code>, <code class="t">js/gallery.js</code>; у Figma — макет галереї; зверстати галерею з масиву <code class="t">images</code> (preview, original, description), створити розмітку в JS, застосувати делегування на <code class="t">ul.gallery</code> і відкривати збільшене зображення у модальному вікні бібліотеки basicLightbox (CDN jsdelivr).</p>
+      <p><b>Завдання №2.</b> Форма зворотного зв'язку у файлах <code class="t">2-form.html</code> і <code class="t">2-form.js</code>: збереження полів у localStorage під ключем <code class="t">"feedback-form-state"</code>, відновлення після перезавантаження, перевірка і очищення при сабміті.</p>
+      <p class="note">🎨 <b>Макети у Figma:</b> <a href="https://www.figma.com/design/XR4GpPiYVsjTWAoILmr8F8" target="_blank">https://www.figma.com/design/XR4GpPiYVsjTWAoILmr8F8</a> — фрейми «<a href="https://www.figma.com/design/XR4GpPiYVsjTWAoILmr8F8?node-id=15-143" target="_blank">ЛР7 — Галерея зображень</a>», «<a href="https://www.figma.com/design/XR4GpPiYVsjTWAoILmr8F8?node-id=15-203" target="_blank">Модальне вікно basicLightbox</a>», «<a href="https://www.figma.com/design/XR4GpPiYVsjTWAoILmr8F8?node-id=15-211" target="_blank">Форма зворотного зв'язку</a>», «<a href="https://www.figma.com/design/XR4GpPiYVsjTWAoILmr8F8?node-id=14-151" target="_blank">Кошик з пагінацією</a>».</p>
+      <h3>Місце розташування</h3>
+      <table class="th"><tr><th></th><th>Репозиторій</th><th>Жива сторінка</th></tr><tr><td>Галерея + форма (новий репозиторій)</td><td><a href="https://github.com/kyrashchuk3/IK-43_appGALLERY-KyrashchukMykola-FIOT-2026" target="_blank">https://github.com/kyrashchuk3/IK-43_appGALLERY-KyrashchukMykola-FIOT-2026</a></td><td><a href="https://kyrashchuk3.github.io/IK-43_appGALLERY-KyrashchukMykola-FIOT-2026/" target="_blank">https://kyrashchuk3.github.io/IK-43_appGALLERY-KyrashchukMykola-FIOT-2026/</a></td></tr><tr><td>Кошик у власному застосунку</td><td><a href="https://github.com/kyrashchuk3/IK-43_appWEB-KyrashchukMykola-FIOT-2026" target="_blank">https://github.com/kyrashchuk3/IK-43_appWEB-KyrashchukMykola-FIOT-2026</a></td><td><a href="https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/" target="_blank">https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/</a></td></tr><tr><td>Звітний HTML-документ</td><td><a href="https://github.com/kyrashchuk3/IK-43_appRECORD-KyrashchukMykola-FIOT-2026" target="_blank">https://github.com/kyrashchuk3/IK-43_appRECORD-KyrashchukMykola-FIOT-2026</a></td><td><a href="https://kyrashchuk3.github.io/IK-43_appRECORD-KyrashchukMykola-FIOT-2026/lab7.html" target="_blank">https://kyrashchuk3.github.io/IK-43_appRECORD-KyrashchukMykola-FIOT-2026/lab7.html</a></td></tr></table>
+    </section>
+
+    <section class="panel" id="cart">
+      <h2>Завдання 1, п. 1. Кошик з пагінацією у застосунку GadgetMarket</h2>
+      <p>У шапці сайту з'явилась кнопка 🛒 з лічильником. Товар додається кнопкою «У кошик» на картці або в модальному вікні опису (ЛР №6). Вміст кошика — масив <code class="t">[{ id, qty }]</code>, який зберігається в <b>localStorage</b> під ключем <code class="t">gadgetmarket-cart</code> у форматі <b>JSON</b> (<code class="t">JSON.stringify</code> / <code class="t">JSON.parse</code>), тому кошик не зникає після оновлення сторінки.</p>
+      <p><b>Пагінація:</b> на сторінці кошика показується <code class="t">PAGE_SIZE = 3</code> позиції. Кількість сторінок — <code class="t">Math.ceil(cart.length / PAGE_SIZE)</code>, позиції поточної сторінки — <code class="t">cart.slice(start, start + PAGE_SIZE)</code>. Кнопки «‹ 1 2 3 ›» генеруються в JS і обробляються одним делегованим слухачем на вікні кошика (так само, як −, +, ✕). Реалізовано CRUD: додавання, перегляд, зміна кількості, видалення, очищення.</p>
+      <h3>HTML-розмітка вікна кошика</h3>
+      <span class="code-label css">HTML</span><pre><code>&lt;div class=&quot;modal&quot; id=&quot;cart-modal&quot; hidden&gt;
+  &lt;div class=&quot;modal-backdrop&quot; data-close&gt;&lt;/div&gt;
+  &lt;div class=&quot;modal-box cart-box&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;cart-title&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;modal-close&quot; data-close aria-label=&quot;Закрити&quot;&gt;×&lt;/button&gt;
+    &lt;h2 id=&quot;cart-title&quot;&gt;🛒 Кошик&lt;/h2&gt;
+    &lt;ul class=&quot;cart-list&quot; id=&quot;cart-list&quot;&gt;&lt;/ul&gt;
+    &lt;nav class=&quot;cart-pager&quot; id=&quot;cart-pager&quot; aria-label=&quot;Сторінки кошика&quot;&gt;&lt;/nav&gt;
+    &lt;p class=&quot;cart-total-row&quot;&gt;Разом: &lt;b id=&quot;cart-total&quot;&gt;0 грн&lt;/b&gt;&lt;/p&gt;
+    &lt;div class=&quot;cart-actions&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;cart-clear&quot; id=&quot;cart-clear&quot;&gt;Очистити&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;auth-submit&quot; id=&quot;cart-checkout&quot;&gt;Оформити замовлення&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;cart-toast&quot; id=&quot;cart-toast&quot; role=&quot;status&quot;&gt;&lt;/div&gt;</code></pre>
+      <h3>Скрін програмного коду (js/cart.js)</h3>
+      <figure><img src="images/l7-code-cart.jpg" alt="Програмний код кошика з пагінацією" loading="lazy"><figcaption>Програмний код кошика з пагінацією</figcaption></figure>
+      <h3>Результат</h3>
+      <figure><img src="images/l7-toast.jpg" alt="Товари додано в кошик: лічильник у шапці і спливне повідомлення" loading="lazy"><figcaption>Товари додано в кошик: лічильник у шапці і спливне повідомлення</figcaption></figure>
+      <figure><img src="images/l7-cart1.jpg" alt="Кошик, сторінка 1 з 3 (по 3 позиції на сторінку)" loading="lazy"><figcaption>Кошик, сторінка 1 з 3 (по 3 позиції на сторінку)</figcaption></figure>
+      <figure><img src="images/l7-cart3.jpg" alt="Кошик, сторінка 3 — остання позиція; сума рахується по всьому кошику" loading="lazy"><figcaption>Кошик, сторінка 3 — остання позиція; сума рахується по всьому кошику</figcaption></figure>
+      <p>Жива сторінка: <a href="https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/" target="_blank">https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/</a> → кнопка 🛒.</p>
+    </section>
+
+    <section class="panel" id="repo">
+      <h2>Завдання 1, пп. 2–5. Репозиторій і структура проєкту</h2>
+      <p>Створено окремий репозиторій <b>IK-43_appGALLERY-KyrashchukMykola-FIOT-2026</b> з увімкненим GitHub Pages, склоновано його на комп'ютер і створено файл <code class="t">index.html</code> та папки <code class="t">css</code>, <code class="t">js</code> з файлами <code class="t">style.css</code> і <code class="t">gallery.js</code>.</p>
+      <table class="th"><tr><th>Репозиторій</th><td><a href="https://github.com/kyrashchuk3/IK-43_appGALLERY-KyrashchukMykola-FIOT-2026" target="_blank">https://github.com/kyrashchuk3/IK-43_appGALLERY-KyrashchukMykola-FIOT-2026</a></td></tr><tr><th>Жива сторінка</th><td><a href="https://kyrashchuk3.github.io/IK-43_appGALLERY-KyrashchukMykola-FIOT-2026/" target="_blank">https://kyrashchuk3.github.io/IK-43_appGALLERY-KyrashchukMykola-FIOT-2026/</a></td></tr><tr><th>Клонування</th><td><code class="t">git clone https://github.com/kyrashchuk3/IK-43_appGALLERY-KyrashchukMykola-FIOT-2026.git</code></td></tr></table>
+      <span class="code-label css">TEXT</span><pre><code>IK-43_appGALLERY-KyrashchukMykola-FIOT-2026/
+├── index.html          ← галерея (завдання 1)
+├── 2-form.html         ← форма зворотного зв&#x27;язку (завдання 2)
+├── css/
+│   └── style.css
+├── js/
+│   ├── gallery.js
+│   └── 2-form.js
+├── images/
+│   ├── preview/        ← маленькі версії 360×240
+│   └── original/       ← великі версії 1280×854
+└── README.md</code></pre>
+    </section>
+
+    <section class="panel" id="maket">
+      <h2>Завдання 1, п. 6. Макет галереї у Figma</h2>
+      <p>Макет створено у файлі <a href="https://www.figma.com/design/XR4GpPiYVsjTWAoILmr8F8" target="_blank">Figma</a> (фрейм «ЛР7 завд.1 — Галерея зображень (Desktop 1200)»). Елемент галереї оформлено як компонент <b>GalleryItem</b> (360×240, радіус 12px, дві тіні), з якого зібрано сітку 3×3 з відступами 24px. Окремо намальовано стан модального вікна та форму зворотного зв'язку.</p>
+      <ul>
+        <li><a href="https://www.figma.com/design/XR4GpPiYVsjTWAoILmr8F8?node-id=15-143" target="_blank">Галерея зображень (Desktop 1200)</a></li>
+        <li><a href="https://www.figma.com/design/XR4GpPiYVsjTWAoILmr8F8?node-id=15-203" target="_blank">Модальне вікно basicLightbox</a></li>
+        <li><a href="https://www.figma.com/design/XR4GpPiYVsjTWAoILmr8F8?node-id=15-211" target="_blank">Форма зворотного зв'язку (2-form.html)</a></li>
+        <li><a href="https://www.figma.com/design/XR4GpPiYVsjTWAoILmr8F8?node-id=14-151" target="_blank">Кошик з пагінацією</a> та <a href="https://www.figma.com/design/XR4GpPiYVsjTWAoILmr8F8?node-id=14-102" target="_blank">модальне вікно опису товару (ЛР6)</a></li>
+      </ul>
+    </section>
+
+    <section class="panel" id="gallery">
+      <h2>Завдання 1, пп. 7–11. Галерея, розмітка в JS і делегування</h2>
+      <p>У <code class="t">index.html</code> є лише порожній контейнер <code class="t">&lt;ul class="gallery"&gt;&lt;/ul&gt;</code>. Скрипт перетворює масив <code class="t">images</code> методом <code class="t">map()</code> на рядок розмітки і вставляє його в DOM однією операцією <code class="t">insertAdjacentHTML</code>. Посилання на велике зображення записано в <code class="t">href</code> і в <code class="t">data-source</code>. Клік обробляє один слухач на <code class="t">ul.gallery</code>: <code class="t">preventDefault()</code> скасовує перехід за посиланням, перевірка <code class="t">nodeName</code> відсікає кліки між елементами, у консоль виводиться посилання на велике зображення.</p>
+      <h3>HTML (index.html)</h3>
+      <span class="code-label css">HTML</span><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;uk&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Галерея пейзажів — ЛР №7 — Киращук М.П., ІК-43&lt;/title&gt;
+  &lt;!-- бібліотека basicLightbox з CDN jsdelivr (мініфіковані файли) --&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/basiclightbox@5.0.4/dist/basicLightbox.min.css&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class=&quot;header&quot;&gt;
+    &lt;a class=&quot;logo&quot; href=&quot;index.html&quot;&gt;Landscape&lt;span&gt;Gallery&lt;/span&gt;&lt;/a&gt;
+    &lt;nav class=&quot;nav&quot;&gt;
+      &lt;a href=&quot;index.html&quot; class=&quot;active&quot;&gt;Галерея&lt;/a&gt;
+      &lt;a href=&quot;2-form.html&quot;&gt;Форма зворотного зв&#x27;язку&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main class=&quot;container&quot;&gt;
+    &lt;h1 class=&quot;title&quot;&gt;Галерея пейзажів&lt;/h1&gt;
+    &lt;p class=&quot;subtitle&quot;&gt;Натисніть на зображення, щоб відкрити його збільшену версію&lt;/p&gt;
+
+    &lt;!-- контейнер галереї: розмітку елементів створює js/gallery.js --&gt;
+    &lt;ul class=&quot;gallery&quot;&gt;&lt;/ul&gt;
+  &lt;/main&gt;
+
+  &lt;footer class=&quot;footer&quot;&gt;© 2026 Киращук Микола Петрович · ІК-43 · КПІ ім. Ігоря Сікорського, ФІОТ&lt;/footer&gt;
+
+  &lt;script src=&quot;https://cdn.jsdelivr.net/npm/basiclightbox@5.0.4/dist/basicLightbox.min.js&quot;&gt;&lt;/script&gt;
+  &lt;script src=&quot;js/gallery.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <h3>Скрін програмного коду (js/gallery.js)</h3>
+      <figure><img src="images/l7-code-gallery.jpg" alt="Програмний код галереї" loading="lazy"><figcaption>Програмний код галереї</figcaption></figure>
+      <h3>Результат</h3>
+      <figure><img src="images/l7-gallery.jpg" alt="Галерея з масиву images (сторінка цілком)" loading="lazy"><figcaption>Галерея з масиву images (сторінка цілком)</figcaption></figure>
+      <figure><img src="images/l7-gallery-hover.jpg" alt="Ефект при наведенні на елемент галереї" loading="lazy"><figcaption>Ефект при наведенні на елемент галереї</figcaption></figure>
+      <figure><img src="images/l7-gallery-console.jpg" alt="Console: при кліку виводиться посилання на велике зображення" loading="lazy"><figcaption>Console: при кліку виводиться посилання на велике зображення</figcaption></figure>
+      <h3>Перевірка за пунктом «Варто звернути увагу»</h3>
+      <table class="th"><tr><th>Вимога методички</th><th>Виконання</th></tr><tr><td>На живій сторінці відображається галерея зображень із масиву даних images</td><td>✅ Так — 9 зображень, рис. «Галерея»</td></tr><tr><td>Галерея зображень стилізована згідно з макетом</td><td>✅ Так — сітка 3 колонки, gap 24px, радіус 12px, тінь (макет у Figma)</td></tr><tr><td>Дані для галереї створені динамічно в JS</td><td>✅ Так — <code class="t">images.map(...).join('')</code> + <code class="t">insertAdjacentHTML</code></td></tr><tr><td>Під час прослуховування кліку використано делегування</td><td>✅ Так — один слухач на <code class="t">ul.gallery</code></td></tr><tr><td>При кліку між елементами галереї нічого не відбувається</td><td>✅ Так — перевірка <code class="t">event.target.nodeName !== 'IMG'</code></td></tr><tr><td>Підключена бібліотека basicLightbox</td><td>✅ Так — .min.css і .min.js з CDN jsdelivr</td></tr><tr><td>При кліку відкривається модальне вікно зі збільшеною версією зображення</td><td>✅ Так — <code class="t">basicLightbox.create(...).show()</code>, src = data-source</td></tr></table>
+    </section>
+
+    <section class="panel" id="lightbox">
+      <h2>Завдання 1, пп. 12–13. Бібліотека basicLightbox</h2>
+      <p>Бібліотеку підключено через CDN jsdelivr мініфікованими файлами: CSS — у <code class="t">&lt;head&gt;</code>, JS — перед власним скриптом. Модальне вікно створюється методом <code class="t">basicLightbox.create(html, options)</code> і показується <code class="t">instance.show()</code>. Через опції <code class="t">onShow</code> / <code class="t">onClose</code> слухач клавіші Escape додається лише на час показу вікна і знімається після закриття. Вікно також закривається кліком по фону.</p>
+      <span class="code-label css">HTML</span><pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/basiclightbox@5.0.4/dist/basicLightbox.min.css&quot;&gt;
+…
+&lt;script src=&quot;https://cdn.jsdelivr.net/npm/basiclightbox@5.0.4/dist/basicLightbox.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;js/gallery.js&quot;&gt;&lt;/script&gt;</code></pre>
+      <span class="code-label css">JS</span><pre><code>function openModal(src, description) {
+  const instance = basicLightbox.create(
+    `&lt;figure class=&quot;lightbox&quot;&gt;
+       &lt;img src=&quot;${src}&quot; alt=&quot;${description}&quot; width=&quot;1280&quot; height=&quot;854&quot;&gt;
+       &lt;figcaption&gt;${description}&lt;/figcaption&gt;
+     &lt;/figure&gt;`,
+    {
+      // закриття клавішею Escape: слухач додається лише на час показу вікна
+      onShow: () =&gt; document.addEventListener(&#x27;keydown&#x27;, onEscape),
+      onClose: () =&gt; document.removeEventListener(&#x27;keydown&#x27;, onEscape),
+    }
+  );
+
+  function onEscape(event) {
+    if (event.code === &#x27;Escape&#x27;) instance.close();
+  }
+
+  instance.show();
+}</code></pre>
+      <figure><img src="images/l7-lightbox.jpg" alt="Модальне вікно basicLightbox зі збільшеною версією зображення і підписом" loading="lazy"><figcaption>Модальне вікно basicLightbox зі збільшеною версією зображення і підписом</figcaption></figure>
+    </section>
+
+    <section class="panel" id="form">
+      <h2>Завдання 2. Форма зворотного зв'язку (Web Storage API)</h2>
+      <p>Об'єкт <code class="t">formData = { email: "", message: "" }</code> оголошено поза функціями. Подія <code class="t">input</code> слухається на всій формі (делегування): з <code class="t">event.target</code> беруться <code class="t">name</code> і <code class="t">value</code>, значення обрізається <code class="t">trim()</code> і весь об'єкт записується в localStorage як JSON. При завантаженні сторінки дані зчитуються і підставляються в поля. При сабміті перевіряється, що обидва поля заповнені; після успішної відправки об'єкт виводиться в консоль, а сховище, <code class="t">formData</code> і поля очищуються.</p>
+      <h3>HTML (2-form.html)</h3>
+      <span class="code-label css">HTML</span><pre><code>&lt;form class=&quot;feedback-form&quot; autocomplete=&quot;off&quot;&gt;
+  &lt;label&gt;
+    Email
+    &lt;input type=&quot;email&quot; name=&quot;email&quot; autofocus /&gt;
+  &lt;/label&gt;
+  &lt;label&gt;
+    Message
+    &lt;textarea name=&quot;message&quot; rows=&quot;8&quot;&gt;&lt;/textarea&gt;
+  &lt;/label&gt;
+  &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+      <h3>Скрін програмного коду (js/2-form.js)</h3>
+      <figure><img src="images/l7-code-form.jpg" alt="Програмний код форми зворотного зв&#x27;язку" loading="lazy"><figcaption>Програмний код форми зворотного зв'язку</figcaption></figure>
+      <h3>Результат</h3>
+      <figure><img src="images/l7-form.jpg" alt="Після оновлення сторінки дані з localStorage підставлено в поля" loading="lazy"><figcaption>Після оновлення сторінки дані з localStorage підставлено в поля</figcaption></figure>
+      <figure><img src="images/l7-form-storage.jpg" alt="localStorage: ключ feedback-form-state, значення без пробілів по краях" loading="lazy"><figcaption>localStorage: ключ feedback-form-state, значення без пробілів по краях</figcaption></figure>
+      <figure><img src="images/l7-form-console.jpg" alt="Console: порожня форма → alert, заповнена → об&#x27;єкт formData" loading="lazy"><figcaption>Console: порожня форма → alert, заповнена → об'єкт formData</figcaption></figure>
+      <h3>Перевірка за пунктом «Варто звернути увагу»</h3>
+      <table class="th"><tr><th>Вимога методички</th><th>Виконання</th></tr><tr><td>Форма з двома елементами і кнопкою типу submit</td><td>✅ Так</td></tr><tr><td>Форма стилізована згідно з макетом</td><td>✅ Так — ширина 408px, поля з рамкою #808080, кнопка #4E75FF</td></tr><tr><td>Прослуховуються події input і submit</td><td>✅ Так — обидві на елементі form (делегування)</td></tr><tr><td>Дані записуються у сховище під ключем "feedback-form-state", без пробілів по краях</td><td>✅ Так — <code class="t">value.trim()</code></td></tr><tr><td>Введення в одне поле не видаляє дані іншого</td><td>✅ Так — оновлюється лише <code class="t">formData[name]</code></td></tr><tr><td>Після оновлення дані підставляються у форму, немає undefined</td><td>✅ Так — <code class="t">parsed.email ?? ''</code></td></tr><tr><td>При сабміті перевіряється заповнення обох полів</td><td>✅ Так — alert «Fill please all fields»</td></tr><tr><td>При успішному сабміті об'єкт виводиться в консоль, сховище і поля очищуються</td><td>✅ Так — <code class="t">console.log</code>, <code class="t">removeItem</code>, <code class="t">reset()</code></td></tr><tr><td>Після сабміту в сховищі немає даних попереднього сабміту</td><td>✅ Так — <code class="t">formData</code> скидається до порожніх рядків</td></tr></table>
+      <p>Жива сторінка: <a href="https://kyrashchuk3.github.io/IK-43_appGALLERY-KyrashchukMykola-FIOT-2026/2-form.html" target="_blank">https://kyrashchuk3.github.io/IK-43_appGALLERY-KyrashchukMykola-FIOT-2026/2-form.html</a></p>
+    </section>
+
+    <section class="panel" id="vysnovky">
+      <h2>Висновки</h2>
+      <p>У лабораторній роботі №7 опрацьовано Web Storage API: дані кошика і форми зворотного зв'язку зберігаються в localStorage у форматі JSON і відновлюються після перезавантаження сторінки; пошкоджені дані обробляються через <code class="t">try…catch</code>.</p>
+      <p>У власному застосунку реалізовано кошик з пагінацією (по 3 позиції на сторінку) та операціями CRUD. Створено окремий репозиторій з галереєю, макет якої попередньо намальовано у Figma: розмітка генерується з масиву даних, клік обробляється делегуванням на списку, а збільшене зображення відкривається в модальному вікні підключеної через CDN бібліотеки basicLightbox.</p>
+      <p>Закріплено роботу з подіями <code class="t">input</code> і <code class="t">submit</code>, об'єктом події, методами <code class="t">map</code>, <code class="t">slice</code>, <code class="t">reduce</code>, <code class="t">find</code>, <code class="t">filter</code> і поділ коду на окремі модулі-файли (products.js, cart.js, catalog.js).</p>
+    </section>
+
+  </main>
+</div>
+
+<footer>&copy; 2026 Киращук Микола Петрович, КПІ ім. Ігоря Сікорського, ФІОТ</footer>
+</body>
+</html>

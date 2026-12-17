@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР №6 — Звіти з лабораторних робіт — Киращук Микола Петрович</title>
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Звіти з лабораторних робіт<br>з дисципліни «WEB-орієнтовані технології. Frontend розробки»</h1>
+    <p class="author">Виконавець: студент групи <b>ІК-43</b> <b>Киращук Микола Петрович</b></p>
+  </div>
+  <div class="photo">
+    <!-- <img src="images/photo.jpg" alt="Фото студента"> -->
+    ФОТО<br>студента
+  </div>
+</header>
+
+<nav class="labs"><a class="lab " href="index.html">Лабораторна<br>робота №1</a><a class="lab " href="lab2.html">Лабораторна<br>робота №2</a><a class="lab " href="lab3.html">Лабораторна<br>робота №3</a><a class="lab " href="lab4.html">Лабораторна<br>робота №4</a><a class="lab " href="lab5.html">Лабораторна<br>робота №5</a><a class="lab active" href="lab6.html">Лабораторна<br>робота №6</a><a class="lab " href="lab7.html">Лабораторна<br>робота №7</a><a class="lab disabled" href="#">Лабораторна<br>робота №8</a><a class="lab disabled" href="#">Лабораторна<br>робота №9</a><a class="lab extra" href="resume.html">Резюме</a></nav>
+
+<div class="layout">
+  <nav class="side">
+    <a href="#tema">Тема. Мета. Місце розташування</a>
+    <a href="#p3">П.3 Делегування подій у застосунку</a>
+    <a href="#tab1">Таблиця №1 — варіанти</a>
+    <a class="sub" href="#v2">Варіант 2</a>
+    <a class="sub" href="#v4">Варіант 4</a>
+    <a class="sub" href="#v6">Варіант 6</a>
+    <a class="sub" href="#v7">Варіант 7</a>
+    <a class="sub" href="#v8">Варіант 8</a>
+    <a class="sub" href="#v9">Варіант 9</a>
+    <a class="sub" href="#v10">Варіант 10</a>
+    <a href="#vysnovky">ВИСНОВКИ</a>
+  </nav>
+
+  <main class="content">
+
+    <section class="panel default" id="tema">
+      <h2>Лабораторна робота №6</h2>
+      <p><strong>Тема:</strong> Прототипи. Класи. Об'єктна модель документа (DOM). Події. Об'єкт події. Делегування подій.</p>
+      <p><strong>Мета:</strong> придбати практичні навички роботи з DOM, подіями, делегуванням подій.</p>
+      <h3>Постановка задачі</h3>
+      <ol>
+        <li>У власному WEB-застосунку створити програмний код делегування подій: при виборі елемента в колекції елементів має відкриватися модальне вікно з описом цього елемента (товару).</li>
+        <li>Використовуючи сценарій на JavaScript, виконати завдання з Таблиці №1. Номер у списку групи — 4 (парний), тому виконано варіанти <b>2, 4, 6, 7, 8, 9, 10</b>; для всіх варіантів підключено загальний файл <code class="t">style.css</code>.</li>
+        <li>Розмістити програмний код і результати виконання у звітному HTML-документі.</li>
+      </ol>
+      <p class="note">🎨 <b>Макет у Figma:</b> <a href="https://www.figma.com/design/XR4GpPiYVsjTWAoILmr8F8?node-id=14-102" target="_blank">https://www.figma.com/design/XR4GpPiYVsjTWAoILmr8F8</a> — фрейм «ЛР6 п.3 — Делегування: модальне вікно з описом товару».</p>
+      <h3>Місце розташування</h3>
+      <table class="th"><tr><th></th><th>Репозиторій</th><th>Жива сторінка</th></tr><tr><td>Власний WEB-застосунок (п. 3)</td><td><a href="https://github.com/kyrashchuk3/IK-43_appWEB-KyrashchukMykola-FIOT-2026" target="_blank">https://github.com/kyrashchuk3/IK-43_appWEB-KyrashchukMykola-FIOT-2026</a></td><td><a href="https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/#products" target="_blank">https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/#products</a></td></tr><tr><td>Варіанти Таблиці №1</td><td><a href="https://github.com/kyrashchuk3/LR_IK-43_Kyrashchuk" target="_blank">https://github.com/kyrashchuk3/LR_IK-43_Kyrashchuk</a></td><td><a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/lab6/task2.html" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/lab6/task2.html</a></td></tr><tr><td>Звітний HTML-документ</td><td><a href="https://github.com/kyrashchuk3/IK-43_appRECORD-KyrashchukMykola-FIOT-2026" target="_blank">https://github.com/kyrashchuk3/IK-43_appRECORD-KyrashchukMykola-FIOT-2026</a></td><td><a href="https://kyrashchuk3.github.io/IK-43_appRECORD-KyrashchukMykola-FIOT-2026/lab6.html" target="_blank">https://kyrashchuk3.github.io/IK-43_appRECORD-KyrashchukMykola-FIOT-2026/lab6.html</a></td></tr></table>
+      <h3>Назви файлів HTML-документів</h3>
+      <table class="th"><tr><th>Варіант</th><th>Завдання</th><th>Файли (репозиторій LR_IK-43_Kyrashchuk, папка lab6/)</th></tr><tr><td>2</td><td>SWAP ME — обмін вмістом двох інпутів</td><td><a href="#v2">task2.html</a> + js/task2.js</td></tr><tr><td>4</td><td>Квадрат: «Зменшити» / «Збільшити» на 15px</td><td><a href="#v4">task4.html</a> + js/task4.js</td></tr><tr><td>6</td><td>«Подвоїти» значення списку</td><td><a href="#v6">task6.html</a> + js/task6.js</td></tr><tr><td>7</td><td>Категорії: forEach() і навігація по DOM</td><td><a href="#v7">task7.html</a> + js/task7.js</td></tr><tr><td>8</td><td>Форма логіна: submit, form.elements, reset()</td><td><a href="#v8">task8.html</a> + js/task8.js</td></tr><tr><td>9</td><td>Change color — випадковий колір фону body</td><td><a href="#v9">task9.html</a> + js/task9.js</td></tr><tr><td>10</td><td>Create / Destroy — колекція квадратів</td><td><a href="#v10">task10.html</a> + js/task10.js</td></tr></table>
+    </section>
+
+    <section class="panel" id="p3">
+      <h2>П. 3. Делегування подій у власному застосунку GadgetMarket</h2>
+      <p>У каталозі 8 карток товарів. Замість восьми окремих слухачів один обробник <code class="t">click</code> встановлено на спільний контейнер <code class="t">.cards</code>. Через спливання (bubbling) подія від будь-якої картки доходить до контейнера, а <code class="t">event.target.closest('.card')</code> визначає, по якій саме картці клікнули. За атрибутом <code class="t">data-id</code> у масиві <code class="t">products</code> знаходиться об'єкт товару, і його опис виводиться в модальне вікно. Клік між картками ігнорується. Кнопка «У кошик» на картці обробляється тим самим слухачем і додає товар у кошик (ЛР №7).</p>
+      <h3>HTML: колекція елементів з data-id (index.html)</h3>
+      <span class="code-label css">HTML</span><pre><code>&lt;div class=&quot;cards&quot;&gt;
+  &lt;figure class=&quot;card&quot; data-id=&quot;nova-x&quot;&gt;
+    &lt;img src=&quot;images/phone.svg&quot; alt=&quot;Смартфон Nova X&quot; title=&quot;Смартфон Nova X&quot; width=&quot;200&quot; height=&quot;160&quot; loading=&quot;lazy&quot;&gt;
+    &lt;figcaption&gt;Смартфон Nova X&lt;br&gt;12 999 грн&lt;/figcaption&gt;
+    &lt;button class=&quot;card-add&quot; type=&quot;button&quot; data-add&gt;🛒 У кошик&lt;/button&gt;
+  &lt;/figure&gt;
+  &lt;!-- … ще 7 карток з data-id … --&gt;
+&lt;/div&gt;</code></pre>
+      <h3>HTML: модальне вікно</h3>
+      <span class="code-label css">HTML</span><pre><code>&lt;div class=&quot;modal&quot; id=&quot;product-modal&quot; hidden&gt;
+  &lt;div class=&quot;modal-backdrop&quot; data-close&gt;&lt;/div&gt;
+  &lt;div class=&quot;modal-box product-box&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;product-title&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;modal-close&quot; data-close aria-label=&quot;Закрити&quot;&gt;×&lt;/button&gt;
+    &lt;div class=&quot;product-body&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <h3>Дані товарів (js/products.js, скорочено)</h3>
+      <span class="code-label css">JS</span><pre><code>// ===== Дані товарів (спільні для ЛР №6 і ЛР №7) =====
+// Кожен об&#x27;єкт описує один товар каталогу; id збігається з data-id картки.
+const products = [
+  {
+    id: &#x27;nova-x&#x27;,
+    title: &#x27;Смартфон Nova X&#x27;,
+    category: &#x27;Смартфони&#x27;,
+    price: 12999,
+    oldPrice: 14999,
+    img: &#x27;images/phone.svg&#x27;,
+    description: &#x27;Флагманський смартфон з яскравим AMOLED-екраном 6,7″, потрійною камерою 50 Мп і батареєю на 5000 мА·год. Підтримує 5G та швидку зарядку 67 Вт.&#x27;,
+    specs: [&#x27;Екран 6,7″ AMOLED, 120 Гц&#x27;, &#x27;8 ГБ / 256 ГБ&#x27;, &#x27;Камера 50 + 12 + 8 Мп&#x27;, &#x27;Батарея 5000 мА·год&#x27;],
+  },
+  // … ще 7 товарів …
+];
+
+// форматування ціни: 12999 → &quot;12 999 грн&quot;
+const formatPrice = value =&gt; `${value.toLocaleString(&#x27;uk-UA&#x27;)} грн`;</code></pre>
+      <h3>Скрін програмного коду делегування (js/catalog.js)</h3>
+      <figure><img src="images/l6-code-catalog.jpg" alt="Програмний код делегування подій" loading="lazy"><figcaption>Програмний код делегування подій</figcaption></figure>
+      <h3>Результат</h3>
+      <figure><img src="images/l6-cards.jpg" alt="Колекція елементів — картки товарів" loading="lazy"><figcaption>Колекція елементів — картки товарів</figcaption></figure>
+      <figure><img src="images/l6-modal.jpg" alt="Після кліку по картці «Ноутбук AirBook 14» відкрилось модальне вікно з описом" loading="lazy"><figcaption>Після кліку по картці «Ноутбук AirBook 14» відкрилось модальне вікно з описом</figcaption></figure>
+      <p>Закрити вікно можна кнопкою ×, кліком по затемненому фону або клавішею Esc. Жива сторінка: <a href="https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/#products" target="_blank">https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/#products</a></p>
+    </section>
+
+    <section class="panel" id="tab1">
+      <h2>Таблиця №1 — варіанти для парних номерів</h2>
+      <p>Кожен варіант — окремий HTML-документ у папці <code class="t">lab6/</code> репозиторію LR_IK-43_Kyrashchuk. Усі сторінки підключають спільний <code class="t">style.css</code> і скрипт <code class="t">js/console.js</code>, який дублює вивід <code class="t">console.log</code> і <code class="t">alert</code> у вікно «Console» внизу сторінки, щоб результат було видно без DevTools.</p>
+      <table class="th"><tr><th>Варіант</th><th>Завдання</th><th>Файли</th></tr><tr><td>2</td><td>SWAP ME — обмін вмістом двох інпутів</td><td><a href="#v2">task2.html</a> + js/task2.js</td></tr><tr><td>4</td><td>Квадрат: «Зменшити» / «Збільшити» на 15px</td><td><a href="#v4">task4.html</a> + js/task4.js</td></tr><tr><td>6</td><td>«Подвоїти» значення списку</td><td><a href="#v6">task6.html</a> + js/task6.js</td></tr><tr><td>7</td><td>Категорії: forEach() і навігація по DOM</td><td><a href="#v7">task7.html</a> + js/task7.js</td></tr><tr><td>8</td><td>Форма логіна: submit, form.elements, reset()</td><td><a href="#v8">task8.html</a> + js/task8.js</td></tr><tr><td>9</td><td>Change color — випадковий колір фону body</td><td><a href="#v9">task9.html</a> + js/task9.js</td></tr><tr><td>10</td><td>Create / Destroy — колекція квадратів</td><td><a href="#v10">task10.html</a> + js/task10.js</td></tr></table>
+      <span class="code-label css">JS</span><pre><code>// Дублює console.log та alert у вікно «Console» внизу сторінки
+// (щоб результат було видно без відкриття DevTools).
+(function () {
+  const log = document.getElementById(&#x27;log&#x27;);
+  if (!log) return;
+  const fmt = a =&gt; (typeof a === &#x27;string&#x27; ? a : JSON.stringify(a));
+  const write = (cls, text) =&gt; {
+    const line = document.createElement(&#x27;div&#x27;);
+    line.className = cls;
+    line.textContent = text;
+    log.appendChild(line);
+    log.scrollTop = log.scrollHeight;
+  };
+  const origLog = console.log;
+  const origAlert = window.alert;
+  console.log = function (...args) {
+    origLog.apply(console, args);
+    write(&#x27;out&#x27;, args.map(fmt).join(&#x27; &#x27;));
+  };
+  window.alert = function (msg) {
+    write(&#x27;alert&#x27;, &#x27;⚠ alert: &#x27; + msg);
+    origAlert(msg);
+  };
+  document.getElementById(&#x27;clear-log&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {
+    log.innerHTML = &#x27;&#x27;;
+  });
+})();</code></pre>
+    </section>
+
+    <section class="panel" id="v2">
+      <h2>Варіант 2. SWAP ME — обмін вмістом двох інпутів</h2>
+      <p><b>Файли:</b> <code class="t">lab6/task2.html</code>, <code class="t">lab6/js/task2.js</code>, спільний <code class="t">lab6/style.css</code>. Жива сторінка: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/lab6/task2.html" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/lab6/task2.html</a></p>
+      <h3>HTML-розмітка (task2.html)</h3>
+      <span class="code-label css">HTML</span><pre><code>&lt;div class=&quot;task-box&quot;&gt;
+  &lt;h2&gt;Завдання 2&lt;/h2&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;button type=&quot;button&quot; id=&quot;swap-btn&quot;&gt;SWAP ME&lt;/button&gt;
+    &lt;input type=&quot;text&quot; id=&quot;first&quot; value=&quot;???&quot;&gt;
+    &lt;input type=&quot;text&quot; id=&quot;second&quot; value=&quot;!!!&quot;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <h3>Скрін програмного коду (js/task2.js)</h3>
+      <figure><img src="images/l6-code2.jpg" alt="Програмний код варіанта 2" loading="lazy"><figcaption>Програмний код варіанта 2</figcaption></figure>
+      <h3>Результат виконання</h3>
+      <p>Після двох натискань: спочатку значення «???» і «!!!» помінялися місцями, потім у перше поле введено «Привіт» і вони помінялися знову.</p>
+      <figure><img src="images/l6-task2.jpg" alt="Рис. Варіант 2 — результат виконання" loading="lazy"><figcaption>Рис. Варіант 2 — результат виконання</figcaption></figure>
+    </section>
+    <section class="panel" id="v4">
+      <h2>Варіант 4. Квадрат: «Зменшити» / «Збільшити» на 15px</h2>
+      <p><b>Файли:</b> <code class="t">lab6/task4.html</code>, <code class="t">lab6/js/task4.js</code>, спільний <code class="t">lab6/style.css</code>. Жива сторінка: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/lab6/task4.html" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/lab6/task4.html</a></p>
+      <h3>HTML-розмітка (task4.html)</h3>
+      <span class="code-label css">HTML</span><pre><code>&lt;div class=&quot;task-box&quot;&gt;
+  &lt;h2&gt;Завдання 4&lt;/h2&gt;
+  &lt;div class=&quot;square&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;button type=&quot;button&quot; data-action=&quot;decrease&quot;&gt;Зменшити&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-action=&quot;increase&quot;&gt;Збільшити&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <h3>Скрін програмного коду (js/task4.js)</h3>
+      <figure><img src="images/l6-code4.jpg" alt="Програмний код варіанта 4" loading="lazy"><figcaption>Програмний код варіанта 4</figcaption></figure>
+      <h3>Результат виконання</h3>
+      <p>Дві кнопки обробляє один слухач на батьківському .row (делегування): дія визначається атрибутом data-action. Розмір обмежено 5–500px.</p>
+      <figure><img src="images/l6-task4a.jpg" alt="Рис. Варіант 4 — результат виконання (зменшення)" loading="lazy"><figcaption>Рис. Варіант 4 — результат виконання (зменшення)</figcaption></figure><figure><img src="images/l6-task4b.jpg" alt="Рис. Варіант 4 — результат виконання (збільшення)" loading="lazy"><figcaption>Рис. Варіант 4 — результат виконання (збільшення)</figcaption></figure>
+    </section>
+    <section class="panel" id="v6">
+      <h2>Варіант 6. «Подвоїти» значення списку</h2>
+      <p><b>Файли:</b> <code class="t">lab6/task6.html</code>, <code class="t">lab6/js/task6.js</code>, спільний <code class="t">lab6/style.css</code>. Жива сторінка: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/lab6/task6.html" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/lab6/task6.html</a></p>
+      <h3>HTML-розмітка (task6.html)</h3>
+      <span class="code-label css">HTML</span><pre><code>&lt;div class=&quot;task-box&quot;&gt;
+  &lt;h2&gt;Завдання 6&lt;/h2&gt;
+  &lt;ul class=&quot;numbers&quot;&gt;
+    &lt;li&gt;1&lt;/li&gt;
+    &lt;li&gt;4&lt;/li&gt;
+    &lt;li&gt;8&lt;/li&gt;
+    &lt;li&gt;16&lt;/li&gt;
+    &lt;li&gt;20&lt;/li&gt;
+    &lt;li&gt;30&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;button type=&quot;button&quot; id=&quot;double-btn&quot;&gt;Подвоїти&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+      <h3>Скрін програмного коду (js/task6.js)</h3>
+      <figure><img src="images/l6-code6.jpg" alt="Програмний код варіанта 6" loading="lazy"><figcaption>Програмний код варіанта 6</figcaption></figure>
+      <h3>Результат виконання</h3>
+      <p>Після двох натискань. Значення змінюються так, як на рисунках результату в методичці (1, 4, 8 → 1, 16, 64), тобто підносяться до квадрата; варіант «×2» залишено в коментарі.</p>
+      <figure><img src="images/l6-task6.jpg" alt="Рис. Варіант 6 — результат виконання" loading="lazy"><figcaption>Рис. Варіант 6 — результат виконання</figcaption></figure>
+    </section>
+    <section class="panel" id="v7">
+      <h2>Варіант 7. Категорії: forEach() і навігація по DOM</h2>
+      <p><b>Файли:</b> <code class="t">lab6/task7.html</code>, <code class="t">lab6/js/task7.js</code>, спільний <code class="t">lab6/style.css</code>. Жива сторінка: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/lab6/task7.html" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/lab6/task7.html</a></p>
+      <h3>HTML-розмітка (task7.html)</h3>
+      <span class="code-label css">HTML</span><pre><code>&lt;div class=&quot;task-box&quot;&gt;
+  &lt;h2&gt;Завдання 7&lt;/h2&gt;
+  &lt;ul id=&quot;categories&quot;&gt;
+    &lt;li class=&quot;item&quot;&gt;
+      &lt;h2&gt;Animals&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Cat&lt;/li&gt;
+        &lt;li&gt;Hamster&lt;/li&gt;
+        &lt;li&gt;Horse&lt;/li&gt;
+        &lt;li&gt;Parrot&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;item&quot;&gt;
+      &lt;h2&gt;Products&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Bread&lt;/li&gt;
+        &lt;li&gt;Parsley&lt;/li&gt;
+        &lt;li&gt;Cheese&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;item&quot;&gt;
+      &lt;h2&gt;Technologies&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;HTML&lt;/li&gt;
+        &lt;li&gt;CSS&lt;/li&gt;
+        &lt;li&gt;JavaScript&lt;/li&gt;
+        &lt;li&gt;React&lt;/li&gt;
+        &lt;li&gt;Node.js&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+      <h3>Скрін програмного коду (js/task7.js)</h3>
+      <figure><img src="images/l6-code7.jpg" alt="Програмний код варіанта 7" loading="lazy"><figcaption>Програмний код варіанта 7</figcaption></figure>
+      <h3>Результат виконання</h3>
+      <p>Результат у Console збігається з очікуваним у методичці: Number of categories: 3; Animals — 4; Products — 3; Technologies — 5.</p>
+      <figure><img src="images/l6-task7.jpg" alt="Рис. Варіант 7 — результат виконання" loading="lazy"><figcaption>Рис. Варіант 7 — результат виконання</figcaption></figure>
+    </section>
+    <section class="panel" id="v8">
+      <h2>Варіант 8. Форма логіна: submit, form.elements, reset()</h2>
+      <p><b>Файли:</b> <code class="t">lab6/task8.html</code>, <code class="t">lab6/js/task8.js</code>, спільний <code class="t">lab6/style.css</code>. Жива сторінка: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/lab6/task8.html" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/lab6/task8.html</a></p>
+      <h3>HTML-розмітка (task8.html)</h3>
+      <span class="code-label css">HTML</span><pre><code>&lt;div class=&quot;task-box&quot;&gt;
+  &lt;h2&gt;Завдання 8&lt;/h2&gt;
+  &lt;form class=&quot;login-form&quot;&gt;
+    &lt;label&gt;
+      Email
+      &lt;input type=&quot;email&quot; name=&quot;email&quot; /&gt;
+    &lt;/label&gt;
+    &lt;label&gt;
+      Password
+      &lt;input type=&quot;password&quot; name=&quot;password&quot; /&gt;
+    &lt;/label&gt;
+    &lt;button type=&quot;submit&quot;&gt;Log in&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/div&gt;</code></pre>
+      <h3>Скрін програмного коду (js/task8.js)</h3>
+      <figure><img src="images/l6-code8.jpg" alt="Програмний код варіанта 8" loading="lazy"><figcaption>Програмний код варіанта 8</figcaption></figure>
+      <h3>Результат виконання</h3>
+      <p>Спершу відправлено форму з порожнім паролем → alert. Потім введено email з пробілами по краях і пароль → в консоль виведено об’єкт з очищеними значеннями, форму скинуто.</p>
+      <figure><img src="images/l6-task8.jpg" alt="Рис. Варіант 8 — результат виконання" loading="lazy"><figcaption>Рис. Варіант 8 — результат виконання</figcaption></figure>
+    </section>
+    <section class="panel" id="v9">
+      <h2>Варіант 9. Change color — випадковий колір фону body</h2>
+      <p><b>Файли:</b> <code class="t">lab6/task9.html</code>, <code class="t">lab6/js/task9.js</code>, спільний <code class="t">lab6/style.css</code>. Жива сторінка: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/lab6/task9.html" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/lab6/task9.html</a></p>
+      <h3>HTML-розмітка (task9.html)</h3>
+      <span class="code-label css">HTML</span><pre><code>&lt;div class=&quot;task-box&quot;&gt;
+  &lt;h2&gt;Завдання 9&lt;/h2&gt;
+  &lt;div class=&quot;widget&quot;&gt;
+    &lt;p&gt;Background color: &lt;span class=&quot;color&quot;&gt;-&lt;/span&gt;&lt;/p&gt;
+    &lt;button type=&quot;button&quot; class=&quot;change-color&quot;&gt;Change color&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <h3>Скрін програмного коду (js/task9.js)</h3>
+      <figure><img src="images/l6-code9.jpg" alt="Програмний код варіанта 9" loading="lazy"><figcaption>Програмний код варіанта 9</figcaption></figure>
+      <h3>Результат виконання</h3>
+      <p>Колір фону body задається інлайн-стилем, а значення hex записується у span.color.</p>
+      <figure><img src="images/l6-task9.jpg" alt="Рис. Варіант 9 — результат виконання" loading="lazy"><figcaption>Рис. Варіант 9 — результат виконання</figcaption></figure>
+    </section>
+    <section class="panel" id="v10">
+      <h2>Варіант 10. Create / Destroy — колекція квадратів</h2>
+      <p><b>Файли:</b> <code class="t">lab6/task10.html</code>, <code class="t">lab6/js/task10.js</code>, спільний <code class="t">lab6/style.css</code>. Жива сторінка: <a href="https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/lab6/task10.html" target="_blank">https://kyrashchuk3.github.io/LR_IK-43_Kyrashchuk/lab6/task10.html</a></p>
+      <h3>HTML-розмітка (task10.html)</h3>
+      <span class="code-label css">HTML</span><pre><code>&lt;div class=&quot;task-box&quot; style=&quot;display:block&quot;&gt;
+  &lt;h2&gt;Завдання 10&lt;/h2&gt;
+  &lt;div id=&quot;controls&quot;&gt;
+    &lt;input type=&quot;number&quot; min=&quot;1&quot; max=&quot;100&quot; step=&quot;1&quot; /&gt;
+    &lt;button type=&quot;button&quot; data-create&gt;Create&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-destroy&gt;Destroy&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div id=&quot;boxes&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <h3>Скрін програмного коду (js/task10.js)</h3>
+      <figure><img src="images/l6-code10.jpg" alt="Програмний код варіанта 10" loading="lazy"><figcaption>Програмний код варіанта 10</figcaption></figure>
+      <h3>Результат виконання</h3>
+      <p>Значення 150 не пройшло валідацію (1–100), після введення 8 створено 8 квадратів: 30×30, 40×40 … 100×100 px з випадковими кольорами.</p>
+      <figure><img src="images/l6-task10.jpg" alt="Рис. Варіант 10 — результат виконання" loading="lazy"><figcaption>Рис. Варіант 10 — результат виконання</figcaption></figure>
+    </section>
+
+    <section class="panel" id="vysnovky">
+      <h2>Висновки</h2>
+      <p>У лабораторній роботі №6 відпрацьовано роботу з об'єктною моделлю документа: пошук елементів (<code class="t">querySelector</code>, <code class="t">querySelectorAll</code>), навігацію по DOM (<code class="t">firstElementChild</code>, <code class="t">nextElementSibling</code>, <code class="t">children</code>), зміну вмісту (<code class="t">textContent</code>, <code class="t">value</code>, <code class="t">innerHTML</code>) і стилів (<code class="t">element.style</code>), створення елементів (<code class="t">createElement</code>, <code class="t">append</code>).</p>
+      <p>Обробники подій <code class="t">click</code>, <code class="t">submit</code>, <code class="t">keydown</code> підключено методом <code class="t">addEventListener</code>; використано об'єкт події (<code class="t">event.target</code>, <code class="t">event.currentTarget</code>, <code class="t">preventDefault()</code>) та колекцію <code class="t">form.elements</code>.</p>
+      <p>У власному застосунку GadgetMarket реалізовано делегування подій: один слухач на контейнері карток відкриває модальне вікно з описом обраного товару. Варіанти 2, 4, 6, 7, 8, 9, 10 оформлено окремими HTML-документами зі спільним файлом стилів і опубліковано на GitHub Pages.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer>&copy; 2026 Киращук Микола Петрович, КПІ ім. Ігоря Сікорського, ФІОТ</footer>
+</body>
+</html>
