@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР №8 — Звіти з лабораторних робіт — Киращук Микола Петрович</title>
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Звіти з лабораторних робіт<br>з дисципліни «WEB-орієнтовані технології. Frontend розробки»</h1>
+    <p class="author">Виконавець: студент групи <b>ІК-43</b> <b>Киращук Микола Петрович</b></p>
+  </div>
+  <div class="photo">
+    <!-- <img src="images/photo.jpg" alt="Фото студента"> -->
+    ФОТО<br>студента
+  </div>
+</header>
+
+<nav class="labs"><a class="lab " href="index.html">Лабораторна<br>робота №1</a><a class="lab " href="lab2.html">Лабораторна<br>робота №2</a><a class="lab " href="lab3.html">Лабораторна<br>робота №3</a><a class="lab " href="lab4.html">Лабораторна<br>робота №4</a><a class="lab " href="lab5.html">Лабораторна<br>робота №5</a><a class="lab " href="lab6.html">Лабораторна<br>робота №6</a><a class="lab " href="lab7.html">Лабораторна<br>робота №7</a><a class="lab active" href="lab8.html">Лабораторна<br>робота №8</a><a class="lab " href="lab9.html">Лабораторна<br>робота №9</a><a class="lab extra" href="resume.html">Резюме</a></nav>
+
+<div class="layout">
+  <nav class="side">
+    <a href="#tema">Тема. Мета. Місце розташування</a>
+    <a href="#course">ЗАВДАННЯ 1 &nbsp;Курс Udemy: прогрес</a>
+    <a class="sub" href="#repo">Структура репозиторію</a>
+    <a class="sub" href="#essentials">03. React Essentials</a>
+    <a class="sub" href="#tictactoe">04. Tic-Tac-Toe</a>
+    <a class="sub" href="#investment">05. Investment Calculator</a>
+    <a href="#vysnovky">ВИСНОВКИ</a>
+    <a href="#pytannya">Контрольні питання</a>
+  </nav>
+
+  <main class="content">
+
+    <section class="panel default" id="tema">
+      <h2>Лабораторна робота №8</h2>
+      <p><strong>Тема:</strong> Бібліотека React. Компоненти, JSX, props, state. Обробка подій. Умовний рендеринг і списки. Хуки. Курс «React — The Complete Guide (incl. Next.js, Redux)».</p>
+      <p><strong>Мета:</strong> опанувати основи React на практичних завданнях онлайн-курсу Udemy; навчитися будувати інтерфейс з компонентів, керувати станом і подіями, розміщувати всі виконані завдання курсу на GitHub.</p>
+      <h3>Постановка задачі</h3>
+      <p>Пройти курс в Udemy <a href="https://ua.udemy.com/course/react-the-complete-guide-incl-redux/" target="_blank">«React — The Complete Guide (incl. Next.js, Redux)»</a> і одночасно виконувати проєкт на React. Усі завдання курсу та фінальний проєкт обов'язково розмістити на GitHub. Фінальний проєкт описано у звіті <a href="lab9.html">ЛР №9</a>.</p>
+      <h3>Місце розташування</h3>
+      <table class="th"><tr><th></th><th>Репозиторій</th><th>Жива сторінка</th></tr><tr><td>Завдання курсу (монорепозиторій)</td><td><a href="https://github.com/kyrashchuk3/react-complete-guide" target="_blank">https://github.com/kyrashchuk3/react-complete-guide</a></td><td>—</td></tr><tr><td>Фінальний проєкт (ЛР №9)</td><td><a href="https://github.com/kyrashchuk3/gadgetmarket-react" target="_blank">https://github.com/kyrashchuk3/gadgetmarket-react</a></td><td><a href="https://kyrashchuk3.github.io/gadgetmarket-react/" target="_blank">https://kyrashchuk3.github.io/gadgetmarket-react/</a></td></tr><tr><td>Звітний HTML-документ</td><td><a href="https://github.com/kyrashchuk3/IK-43_appRECORD-KyrashchukMykola-FIOT-2026" target="_blank">https://github.com/kyrashchuk3/IK-43_appRECORD-KyrashchukMykola-FIOT-2026</a></td><td><a href="https://kyrashchuk3.github.io/IK-43_appRECORD-KyrashchukMykola-FIOT-2026/lab8.html" target="_blank">https://kyrashchuk3.github.io/IK-43_appRECORD-KyrashchukMykola-FIOT-2026/lab8.html</a></td></tr></table>
+    </section>
+
+    <section class="panel" id="course">
+      <h2>Завдання 1. Проходження курсу: прогрес</h2>
+      <p>Курс складається з 40 розділів. Секції 01–02 (вступ і повторення JavaScript) теоретичні, далі кожен розділ закінчується практичним проєктом. Кожен проєкт — окремий застосунок у папці <code class="t">sections/</code>; виконано 3 з 26 практичних блоків, решта додається в репозиторій у міру проходження курсу.</p>
+      <table class="th"><tr><th>#</th><th>Розділ курсу</th><th>Проєкт</th><th>Статус</th></tr><tr><td>03</td><td>React Essentials — Components, JSX, Props, State</td><td><a href="https://github.com/kyrashchuk3/react-complete-guide/tree/main/sections/03-react-essentials" target="_blank">Ключові концепції React</a></td><td>✅</td></tr><tr><td>04</td><td>React Essentials — Deep Dive</td><td><a href="https://github.com/kyrashchuk3/react-complete-guide/tree/main/sections/04-tic-tac-toe" target="_blank">Tic-Tac-Toe</a></td><td>✅</td></tr><tr><td>05</td><td>Practice Project</td><td><a href="https://github.com/kyrashchuk3/react-complete-guide/tree/main/sections/05-investment-calculator" target="_blank">Investment Calculator</a></td><td>✅</td></tr><tr><td>06</td><td>Styling React Components</td><td>Auth form: CSS Modules, styled-components, Tailwind</td><td>⏳</td></tr><tr><td>07</td><td>Debugging React Apps</td><td>—</td><td>⏳</td></tr><tr><td>08</td><td>Refs & Portals</td><td>Countdown timer game</td><td>⏳</td></tr><tr><td>09</td><td>Practice Project</td><td>Project Management App</td><td>⏳</td></tr><tr><td>10</td><td>Context API & useReducer</td><td>Shopping cart</td><td>⏳</td></tr><tr><td>11</td><td>Side Effects & useEffect</td><td>Place Picker</td><td>⏳</td></tr><tr><td>12</td><td>Practice Project</td><td>Quiz App</td><td>⏳</td></tr><tr><td>13</td><td>Behind the Scenes & Optimization</td><td>memo, useCallback, useMemo</td><td>⏳</td></tr><tr><td>14</td><td>Class-based Components</td><td>—</td><td>⏳</td></tr><tr><td>15</td><td>Sending HTTP Requests</td><td>Place Picker + backend</td><td>⏳</td></tr><tr><td>16</td><td>Custom Hooks</td><td>useFetch</td><td>⏳</td></tr><tr><td>17</td><td>Working with Forms</td><td>Login / Signup</td><td>⏳</td></tr><tr><td>18</td><td>Form Actions (React 19)</td><td>Opinions app</td><td>⏳</td></tr><tr><td>19</td><td>Practice Project</td><td>Food Order App</td><td>⏳</td></tr><tr><td>20–21</td><td>Redux & Advanced Redux</td><td>Counter, Redux cart</td><td>⏳</td></tr><tr><td>22–23</td><td>React Router & Authentication</td><td>Events app</td><td>⏳</td></tr><tr><td>24</td><td>Deployment</td><td>—</td><td>⏳</td></tr><tr><td>25</td><td>TanStack Query</td><td>Events app</td><td>⏳</td></tr><tr><td>26–27</td><td>Next.js, Server Components & Server Actions</td><td>Foodies</td><td>⏳</td></tr><tr><td>28</td><td>Animations</td><td>Challenges app (Framer Motion)</td><td>⏳</td></tr><tr><td>29</td><td>React Patterns</td><td>Compound components, render props</td><td>⏳</td></tr><tr><td>30</td><td>Testing</td><td>Vitest + Testing Library</td><td>⏳</td></tr><tr><td>31</td><td>TypeScript</td><td>Course goals app</td><td>⏳</td></tr></table>
+    </section>
+
+    <section class="panel" id="repo">
+      <h2>Структура репозиторію react-complete-guide</h2>
+      <p>Усі завдання зібрано в одному репозиторії як <b>npm workspaces</b>: одна команда <code class="t">npm install</code> ставить залежності для всіх секцій, а <code class="t">npm run build</code> збирає їх разом. Кожна секція — окремий застосунок на <b>Vite 6 + React 19</b> зі своїм README.</p>
+      <span class="code-label css">Структура</span><pre><code>react-complete-guide/
+├── package.json             ← workspaces: sections/*
+├── README.md                ← таблиця прогресу курсу
+└── sections/
+    ├── 03-react-essentials/
+    │   ├── index.html
+    │   ├── vite.config.js
+    │   └── src/  App.jsx  main.jsx  data.js  components/
+    ├── 04-tic-tac-toe/
+    └── 05-investment-calculator/</code></pre>
+      <span class="code-label css">Запуск</span><pre><code>npm install
+npm run dev -w 04-tic-tac-toe</code></pre>
+    </section>
+
+    <section class="panel" id="essentials">
+      <h2>03. React Essentials — компоненти, JSX, props, state</h2>
+      <p>Застосунок «Ключові концепції React»: картки концепцій генеруються з масиву методом <code class="t">map()</code> з атрибутом <code class="t">key</code>, а вкладки прикладів перемикаються через <code class="t">useState</code>. Опрацьовано деструктуризацію props, <code class="t">children</code>, передачу решти атрибутів через <code class="t">...props</code> і передачу компонента як prop (<code class="t">ButtonsContainer</code>).</p>
+      <figure><img src="images/l8-essentials.jpg" alt="Застосунок «React Essentials»: обрано вкладку State" loading="lazy"><figcaption>Застосунок «React Essentials»: обрано вкладку State</figcaption></figure>
+      <h3>Компонент Examples (стан і умовний рендеринг)</h3>
+      <span class="code-label css">JSX</span><pre><code>import { useState } from &#x27;react&#x27;;
+import { EXAMPLES } from &#x27;../data.js&#x27;;
+import Section from &#x27;./Section.jsx&#x27;;
+import Tabs from &#x27;./Tabs.jsx&#x27;;
+import TabButton from &#x27;./TabButton.jsx&#x27;;
+
+export default function Examples() {
+  const [selectedTopic, setSelectedTopic] = useState();
+
+  let tabContent = &lt;p&gt;Оберіть тему.&lt;/p&gt;;
+  if (selectedTopic) {
+    const { title, description, code } = EXAMPLES[selectedTopic];
+    tabContent = (
+      &lt;div id=&quot;tab-content&quot;&gt;
+        &lt;h3&gt;{title}&lt;/h3&gt;
+        &lt;p&gt;{description}&lt;/p&gt;
+        &lt;pre&gt;
+          &lt;code&gt;{code}&lt;/code&gt;
+        &lt;/pre&gt;
+      &lt;/div&gt;
+    );
+  }
+
+  return (
+    &lt;Section title=&quot;Приклади&quot; id=&quot;examples&quot;&gt;
+      &lt;Tabs
+        buttons={Object.keys(EXAMPLES).map((key) =&gt; (
+          &lt;TabButton key={key} isSelected={selectedTopic === key} onClick={() =&gt; setSelectedTopic(key)}&gt;
+            {EXAMPLES[key].title}
+          &lt;/TabButton&gt;
+        ))}
+      &gt;
+        {tabContent}
+      &lt;/Tabs&gt;
+    &lt;/Section&gt;
+  );
+}</code></pre>
+      <h3>Компонент-обгортка Tabs</h3>
+      <span class="code-label css">JSX</span><pre><code>export default function Tabs({ children, buttons, ButtonsContainer = &#x27;menu&#x27; }) {
+  return (
+    &lt;&gt;
+      &lt;ButtonsContainer&gt;{buttons}&lt;/ButtonsContainer&gt;
+      {children}
+    &lt;/&gt;
+  );
+}</code></pre>
+    </section>
+
+    <section class="panel" id="tictactoe">
+      <h2>04. React Deep Dive — гра Tic-Tac-Toe</h2>
+      <p>Гра «Хрестики-нулики» на двох гравців з редагуванням імен, журналом ходів і екраном завершення гри. Головна ідея — <b>похідний стан</b>: зберігається лише масив ходів <code class="t">gameTurns</code>, а дошка, активний гравець і переможець обчислюються з нього. Стан оновлюється тільки іммутабельно і через функцію від попереднього значення.</p>
+      <figure><img src="images/l8-tictactoe.jpg" alt="Гра завершена: переміг Гравець 1, внизу — журнал ходів" loading="lazy"><figcaption>Гра завершена: переміг Гравець 1, внизу — журнал ходів</figcaption></figure>
+      <span class="code-label css">JSX</span><pre><code>import { useState } from &#x27;react&#x27;;
+import Player from &#x27;./components/Player.jsx&#x27;;
+import GameBoard from &#x27;./components/GameBoard.jsx&#x27;;
+import Log from &#x27;./components/Log.jsx&#x27;;
+import GameOver from &#x27;./components/GameOver.jsx&#x27;;
+import { WINNING_COMBINATIONS } from &#x27;./winning-combinations.js&#x27;;
+
+const PLAYERS = { X: &#x27;Гравець 1&#x27;, O: &#x27;Гравець 2&#x27; };
+const INITIAL_GAME_BOARD = [[null, null, null], [null, null, null], [null, null, null]];
+
+// Похідний стан: усе обчислюємо з історії ходів, а не зберігаємо окремо
+function deriveActivePlayer(gameTurns) {
+  return gameTurns.length &gt; 0 &amp;&amp; gameTurns[0].player === &#x27;X&#x27; ? &#x27;O&#x27; : &#x27;X&#x27;;
+}
+
+function deriveGameBoard(gameTurns) {
+  const board = INITIAL_GAME_BOARD.map((row) =&gt; [...row]);
+  for (const { square, player } of gameTurns) board[square.row][square.col] = player;
+  return board;
+}
+
+function deriveWinner(board, players) {
+  for (const [a, b, c] of WINNING_COMBINATIONS) {
+    const first = board[a[0]][a[1]];
+    if (first &amp;&amp; first === board[b[0]][b[1]] &amp;&amp; first === board[c[0]][c[1]]) return players[first];
+  }
+  return null;
+}
+
+export default function App() {
+  const [players, setPlayers] = useState(PLAYERS);
+  const [gameTurns, setGameTurns] = useState([]);
+
+  const activePlayer = deriveActivePlayer(gameTurns);
+  const board = deriveGameBoard(gameTurns);
+  const winner = deriveWinner(board, players);
+  const hasDraw = gameTurns.length === 9 &amp;&amp; !winner;
+
+  function handleSelectSquare(row, col) {
+    setGameTurns((prevTurns) =&gt; [{ square: { row, col }, player: deriveActivePlayer(prevTurns) }, ...prevTurns]);
+  }
+
+  function handlePlayerNameChange(symbol, newName) {
+    setPlayers((prev) =&gt; ({ ...prev, [symbol]: newName }));
+  }
+
+  return (
+    &lt;main&gt;
+      &lt;div id=&quot;game-container&quot;&gt;
+        &lt;ol id=&quot;players&quot; className=&quot;highlight-player&quot;&gt;
+          &lt;Player initialName={PLAYERS.X} symbol=&quot;X&quot; isActive={activePlayer === &#x27;X&#x27;} onChangeName={handlePlayerNameChange} /&gt;
+          &lt;Player initialName={PLAYERS.O} symbol=&quot;O&quot; isActive={activePlayer === &#x27;O&#x27;} onChangeName={handlePlayerNameChange} /&gt;
+        &lt;/ol&gt;
+        {(winner || hasDraw) &amp;&amp; &lt;GameOver winner={winner} onRestart={() =&gt; setGameTurns([])} /&gt;}
+        &lt;GameBoard onSelectSquare={handleSelectSquare} board={board} /&gt;
+      &lt;/div&gt;
+      &lt;Log turns={gameTurns} /&gt;
+    &lt;/main&gt;
+  );
+}</code></pre>
+    </section>
+
+    <section class="panel" id="investment">
+      <h2>05. Practice Project — калькулятор інвестицій</h2>
+      <p>Самостійний проєкт розділу: форма з чотирма полями і таблиця результатів по роках. Стан форми — один об'єкт у <code class="t">App</code> (підйом стану), таблиця будується як похідні дані, а суми форматуються через <code class="t">Intl.NumberFormat</code> у гривнях.</p>
+      <figure><img src="images/l8-investment.jpg" alt="Калькулятор інвестицій: 10 000 грн, внесок 1 200 грн/рік, 6%, 10 років" loading="lazy"><figcaption>Калькулятор інвестицій: 10 000 грн, внесок 1 200 грн/рік, 6%, 10 років</figcaption></figure>
+      <span class="code-label css">JSX</span><pre><code>import { useState } from &#x27;react&#x27;;
+import Header from &#x27;./components/Header.jsx&#x27;;
+import UserInput from &#x27;./components/UserInput.jsx&#x27;;
+import Results from &#x27;./components/Results.jsx&#x27;;
+
+export default function App() {
+  const [userInput, setUserInput] = useState({
+    initialInvestment: 10000,
+    annualInvestment: 1200,
+    expectedReturn: 6,
+    duration: 10,
+  });
+
+  const inputIsValid = userInput.duration &gt;= 1;
+
+  function handleChange(inputIdentifier, newValue) {
+    setUserInput((prev) =&gt; ({ ...prev, [inputIdentifier]: +newValue }));
+  }
+
+  return (
+    &lt;&gt;
+      &lt;Header /&gt;
+      &lt;UserInput userInput={userInput} onChange={handleChange} /&gt;
+      {inputIsValid ? &lt;Results input={userInput} /&gt; : &lt;p className=&quot;center&quot;&gt;Введіть тривалість більше нуля.&lt;/p&gt;}
+    &lt;/&gt;
+  );
+}</code></pre>
+      <span class="code-label css">JS</span><pre><code>// Розрахунок інвестицій по роках зі щорічним внеском
+export function calculateInvestmentResults({ initialInvestment, annualInvestment, expectedReturn, duration }) {
+  const annualData = [];
+  let investmentValue = initialInvestment;
+  for (let i = 0; i &lt; duration; i++) {
+    const interestEarnedInYear = investmentValue * (expectedReturn / 100);
+    investmentValue += interestEarnedInYear + annualInvestment;
+    annualData.push({ year: i + 1, interest: interestEarnedInYear, valueEndOfYear: investmentValue, annualInvestment });
+  }
+  return annualData;
+}
+
+export const formatter = new Intl.NumberFormat(&#x27;uk-UA&#x27;, {
+  style: &#x27;currency&#x27;, currency: &#x27;UAH&#x27;, minimumFractionDigits: 0, maximumFractionDigits: 0,
+});</code></pre>
+    </section>
+
+    <section class="panel" id="vysnovky">
+      <h2>Висновки</h2>
+      <p>У лабораторній роботі №8 розпочато проходження курсу «React — The Complete Guide» і створено репозиторій <a href="https://github.com/kyrashchuk3/react-complete-guide" target="_blank">https://github.com/kyrashchuk3/react-complete-guide</a>, де кожне практичне завдання курсу є окремим застосунком на Vite + React 19.</p>
+      <p>Опрацьовано базові поняття React: функціональні компоненти і JSX, props і <code class="t">children</code>, обробку подій, хук <code class="t">useState</code>, умовний рендеринг і рендеринг списків з ключами. На прикладі гри Tic-Tac-Toe засвоєно підйом стану, іммутабельне оновлення масивів і об'єктів та обчислення похідних даних замість дублювання стану.</p>
+      <p>Знання з курсу застосовано у фінальному проєкті — React-версії магазину GadgetMarket (ЛР №9).</p>
+    </section>
+
+    <section class="panel" id="pytannya">
+      <h2>Контрольні питання</h2>
+      <p><b>1. Що таке React і в чому його декларативний підхід?</b><br>React — бібліотека для побудови інтерфейсів з компонентів. Розробник описує, як має виглядати UI для поточного стану, а React сам оновлює DOM, коли стан змінюється.</p><p><b>2. Що таке JSX?</b><br>Розширення синтаксису JavaScript, яке дозволяє писати HTML-подібну розмітку в коді. Під час збірки JSX перетворюється на виклики створення елементів React. Вирази вставляються у фігурних дужках.</p><p><b>3. Чим props відрізняються від state?</b><br>Props передаються компоненту ззовні батьківським компонентом і не змінюються ним. State — внутрішні дані компонента, керовані через useState; зміна стану спричиняє повторний рендер.</p><p><b>4. Навіщо атрибут key при рендерингу списків?</b><br>Key допомагає React зіставити елементи між рендерами і правильно оновлювати, додавати чи видаляти лише змінені елементи. Ключ має бути стабільним і унікальним серед сусідів.</p><p><b>5. Чому стан оновлюють функцією від попереднього значення?</b><br>Оновлення стану плануються, тому поточна змінна може бути застарілою. Форма setState(prev =&gt; …) гарантує, що нове значення обчислюється з актуального стану.</p><p><b>6. Що таке підйом стану (lifting state up)?</b><br>Перенесення стану в найближчий спільний батьківський компонент, коли кільком дочірнім компонентам потрібні ті самі дані. Батько передає дані і функції-обробники через props.</p><p><b>7. Що таке похідний стан?</b><br>Значення, які можна обчислити з наявного стану або props. Їх не зберігають окремо в useState, а обчислюють під час рендеру, щоб уникнути розсинхронізації.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer>&copy; 2026 Киращук Микола Петрович, КПІ ім. Ігоря Сікорського, ФІОТ</footer>
+</body>
+</html>

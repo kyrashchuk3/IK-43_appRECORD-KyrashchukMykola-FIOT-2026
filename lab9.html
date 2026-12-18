@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР №9 — Звіти з лабораторних робіт — Киращук Микола Петрович</title>
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Звіти з лабораторних робіт<br>з дисципліни «WEB-орієнтовані технології. Frontend розробки»</h1>
+    <p class="author">Виконавець: студент групи <b>ІК-43</b> <b>Киращук Микола Петрович</b></p>
+  </div>
+  <div class="photo">
+    <!-- <img src="images/photo.jpg" alt="Фото студента"> -->
+    ФОТО<br>студента
+  </div>
+</header>
+
+<nav class="labs"><a class="lab " href="index.html">Лабораторна<br>робота №1</a><a class="lab " href="lab2.html">Лабораторна<br>робота №2</a><a class="lab " href="lab3.html">Лабораторна<br>робота №3</a><a class="lab " href="lab4.html">Лабораторна<br>робота №4</a><a class="lab " href="lab5.html">Лабораторна<br>робота №5</a><a class="lab " href="lab6.html">Лабораторна<br>робота №6</a><a class="lab " href="lab7.html">Лабораторна<br>робота №7</a><a class="lab " href="lab8.html">Лабораторна<br>робота №8</a><a class="lab active" href="lab9.html">Лабораторна<br>робота №9</a><a class="lab extra" href="resume.html">Резюме</a></nav>
+
+<div class="layout">
+  <nav class="side">
+    <a href="#tema">Тема. Мета. Місце розташування</a>
+    <a href="#opys">Опис проєкту і стек</a>
+    <a class="sub" href="#struktura">Структура проєкту</a>
+    <a href="#catalog">ЗАВДАННЯ 1 &nbsp;Каталог і маршрутизація</a>
+    <a class="sub" href="#product">Сторінка товару</a>
+    <a href="#redux">ЗАВДАННЯ 2 &nbsp;Кошик на Redux Toolkit</a>
+    <a class="sub" href="#cartui">Сторінка кошика</a>
+    <a href="#checkout">ЗАВДАННЯ 3 &nbsp;Оформлення замовлення</a>
+    <a href="#adaptive">Адаптивність</a>
+    <a href="#deploy">Тести і деплой</a>
+    <a href="#vysnovky">ВИСНОВКИ</a>
+    <a href="#pytannya">Контрольні питання</a>
+  </nav>
+
+  <main class="content">
+
+    <section class="panel default" id="tema">
+      <h2>Лабораторна робота №9</h2>
+      <p><strong>Тема:</strong> Розробка SPA на React. Маршрутизація з Next.js (App Router). Керування станом з Redux Toolkit. Форми і валідація. Тестування і розгортання React-застосунку.</p>
+      <p><strong>Мета:</strong> застосувати знання з курсу «React — The Complete Guide» для створення повноцінного фінального проєкту: переписати власний WEB-застосунок GadgetMarket з ЛР №1–7 на React, організувати маршрутизацію, глобальний стан, збереження даних і автоматичний деплой.</p>
+      <h3>Постановка задачі</h3>
+      <p>Одночасно з курсом Udemy виконати проєкт на React і розмістити його на GitHub. Як проєкт обрано інтернет-магазин електроніки <b>GadgetMarket</b>, попередню версію якого зроблено на HTML, CSS і JavaScript.</p>
+      <h3>Місце розташування</h3>
+      <table class="th"><tr><th></th><th>Репозиторій</th><th>Жива сторінка</th></tr><tr><td>Фінальний проєкт GadgetMarket (React)</td><td><a href="https://github.com/kyrashchuk3/gadgetmarket-react" target="_blank">https://github.com/kyrashchuk3/gadgetmarket-react</a></td><td><a href="https://kyrashchuk3.github.io/gadgetmarket-react/" target="_blank">https://kyrashchuk3.github.io/gadgetmarket-react/</a></td></tr><tr><td>Завдання курсу (ЛР №8)</td><td><a href="https://github.com/kyrashchuk3/react-complete-guide" target="_blank">https://github.com/kyrashchuk3/react-complete-guide</a></td><td>—</td></tr><tr><td>Попередня версія (HTML/CSS/JS, ЛР №1–7)</td><td><a href="https://github.com/kyrashchuk3/IK-43_appWEB-KyrashchukMykola-FIOT-2026" target="_blank">https://github.com/kyrashchuk3/IK-43_appWEB-KyrashchukMykola-FIOT-2026</a></td><td><a href="https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/" target="_blank">https://kyrashchuk3.github.io/IK-43_appWEB-KyrashchukMykola-FIOT-2026/</a></td></tr><tr><td>Звітний HTML-документ</td><td><a href="https://github.com/kyrashchuk3/IK-43_appRECORD-KyrashchukMykola-FIOT-2026" target="_blank">https://github.com/kyrashchuk3/IK-43_appRECORD-KyrashchukMykola-FIOT-2026</a></td><td><a href="https://kyrashchuk3.github.io/IK-43_appRECORD-KyrashchukMykola-FIOT-2026/lab9.html" target="_blank">https://kyrashchuk3.github.io/IK-43_appRECORD-KyrashchukMykola-FIOT-2026/lab9.html</a></td></tr></table>
+    </section>
+
+    <section class="panel" id="opys">
+      <h2>Опис проєкту і стек технологій</h2>
+      <p>GadgetMarket — інтернет-магазин смартфонів, ноутбуків, аудіо та аксесуарів. Користувач переглядає каталог, шукає і фільтрує товари, відкриває сторінку товару, додає товари в кошик, змінює кількість і оформлює замовлення. Каталог товарів і графіка перенесені з попередньої версії, а вся логіка переписана на React.</p>
+      <table class="th"><tr><th>Технологія</th><th>Для чого використано</th></tr><tr><td>React 19</td><td>функціональні компоненти, хуки useState, useEffect, useMemo, useRef</td></tr><tr><td>Next.js 15 (App Router)</td><td>файлова маршрутизація, динамічний маршрут products/[id], generateStaticParams, generateMetadata, сторінка 404, статичний експорт</td></tr><tr><td>Redux Toolkit</td><td>createSlice, configureStore, createSelector, власний middleware для localStorage</td></tr><tr><td>Vitest</td><td>юніт-тести редʼюсера кошика, селекторів і валідації форми</td></tr><tr><td>GitHub Actions + Pages</td><td>тести, збірка і публікація сайту після кожного пушу</td></tr></table>
+      <figure><img src="images/l9-home.jpg" alt="Головна сторінка: hero, переваги магазину і каталог" loading="lazy"><figcaption>Головна сторінка: hero, переваги магазину і каталог</figcaption></figure>
+    </section>
+
+    <section class="panel" id="struktura">
+      <h2>Структура проєкту</h2>
+      <span class="code-label css">Структура</span><pre><code>gadgetmarket-react/
+├── next.config.mjs          ← output: 'export', basePath для GitHub Pages
+├── .github/workflows/deploy.yml
+├── public/images/           ← SVG-графіка товарів
+├── src/
+│   ├── app/                 ← маршрути (App Router)
+│   │   ├── layout.js        ← шапка, футер, Redux Provider
+│   │   ├── page.js          ← головна + каталог          /
+│   │   ├── products/[id]/   ← сторінка товару            /products/nova-x/
+│   │   ├── cart/            ← кошик                      /cart/
+│   │   ├── checkout/        ← оформлення замовлення      /checkout/
+│   │   ├── about/           ← про магазин                /about/
+│   │   └── not-found.js     ← 404
+│   ├── components/          ← Header, Catalog, ProductCard, CartView, CheckoutForm, Toast…
+│   ├── store/               ← cartSlice, uiSlice, selectors, store, StoreProvider
+│   ├── data/products.js     ← каталог товарів
+│   └── lib/                 ← format.js, validate.js
+└── tests/                   ← cart.test.js, validate.test.js</code></pre>
+    </section>
+
+    <section class="panel" id="catalog">
+      <h2>Завдання 1. Каталог: пошук, фільтр і сортування</h2>
+      <p>Компонент <code class="t">Catalog</code> зберігає три значення стану: категорію, пошуковий запит і спосіб сортування. Відфільтрований список — похідні дані, обчислені в <code class="t">useMemo</code>, тому вони перераховуються лише при зміні фільтрів. Кнопки категорій генеруються з масиву <code class="t">categories</code>, отриманого з товарів через <code class="t">new Set()</code>.</p>
+      <figure><img src="images/l9-filter.jpg" alt="Фільтр за категорією «Аудіо»" loading="lazy"><figcaption>Фільтр за категорією «Аудіо»</figcaption></figure>
+      <span class="code-label css">JSX</span><pre><code>&#x27;use client&#x27;;
+
+import { useMemo, useState } from &#x27;react&#x27;;
+import { products, categories } from &#x27;@/data/products&#x27;;
+import ProductCard from &#x27;./ProductCard&#x27;;
+
+const SORTS = {
+  popular: { label: &#x27;За замовчуванням&#x27;, fn: () =&gt; 0 },
+  cheap: { label: &#x27;Спочатку дешевші&#x27;, fn: (a, b) =&gt; a.price - b.price },
+  expensive: { label: &#x27;Спочатку дорожчі&#x27;, fn: (a, b) =&gt; b.price - a.price },
+  discount: { label: &#x27;Найбільша знижка&#x27;, fn: (a, b) =&gt; b.oldPrice - b.price - (a.oldPrice - a.price) },
+};
+
+export default function Catalog() {
+  const [category, setCategory] = useState(&#x27;Усі&#x27;);
+  const [query, setQuery] = useState(&#x27;&#x27;);
+  const [sort, setSort] = useState(&#x27;popular&#x27;);
+
+  // Фільтрований список — похідні дані, перераховуються лише при зміні фільтрів
+  const visible = useMemo(() =&gt; {
+    const q = query.trim().toLowerCase();
+    return products
+      .filter((p) =&gt; category === &#x27;Усі&#x27; || p.category === category)
+      .filter((p) =&gt; !q || p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q))
+      .toSorted(SORTS[sort].fn);
+  }, [category, query, sort]);
+
+  return (
+    &lt;section className=&quot;catalog container&quot; id=&quot;catalog&quot;&gt;
+      &lt;h2&gt;Каталог&lt;/h2&gt;
+
+      &lt;div className=&quot;filters&quot;&gt;
+        &lt;input
+          type=&quot;search&quot;
+          className=&quot;filters__search&quot;
+          placeholder=&quot;Пошук товару…&quot;
+          value={query}
+          onChange={(e) =&gt; setQuery(e.target.value)}
+          aria-label=&quot;Пошук товару&quot;
+        /&gt;
+        &lt;select value={sort} onChange={(e) =&gt; setSort(e.target.value)} aria-label=&quot;Сортування&quot;&gt;
+          {Object.entries(SORTS).map(([key, { label }]) =&gt; (
+            &lt;option key={key} value={key}&gt;
+              {label}
+            &lt;/option&gt;
+          ))}
+        &lt;/select&gt;
+      &lt;/div&gt;
+
+      &lt;div className=&quot;chips&quot;&gt;
+        {categories.map((c) =&gt; (
+          &lt;button key={c} className={c === category ? &#x27;chip chip--active&#x27; : &#x27;chip&#x27;} onClick={() =&gt; setCategory(c)}&gt;
+            {c}
+          &lt;/button&gt;
+        ))}
+      &lt;/div&gt;
+
+      {visible.length === 0 ? (
+        &lt;p className=&quot;empty&quot;&gt;Нічого не знайдено. Спробуйте інший запит.&lt;/p&gt;
+      ) : (
+        &lt;div className=&quot;grid&quot;&gt;
+          {visible.map((p) =&gt; (
+            &lt;ProductCard key={p.id} product={p} /&gt;
+          ))}
+        &lt;/div&gt;
+      )}
+    &lt;/section&gt;
+  );
+}</code></pre>
+      <h3>Картка товару</h3>
+      <span class="code-label css">JSX</span><pre><code>import Link from &#x27;next/link&#x27;;
+import { asset, formatPrice } from &#x27;@/lib/format&#x27;;
+import AddToCartButton from &#x27;./AddToCartButton&#x27;;
+
+export default function ProductCard({ product }) {
+  const discount = Math.round((1 - product.price / product.oldPrice) * 100);
+  return (
+    &lt;article className=&quot;card&quot;&gt;
+      &lt;span className=&quot;card__discount&quot;&gt;−{discount}%&lt;/span&gt;
+      &lt;Link href={`/products/${product.id}/`} className=&quot;card__image&quot;&gt;
+        &lt;img src={asset(product.img)} alt={product.title} loading=&quot;lazy&quot; /&gt;
+      &lt;/Link&gt;
+      &lt;p className=&quot;card__category&quot;&gt;{product.category}&lt;/p&gt;
+      &lt;h3 className=&quot;card__title&quot;&gt;
+        &lt;Link href={`/products/${product.id}/`}&gt;{product.title}&lt;/Link&gt;
+      &lt;/h3&gt;
+      &lt;p className=&quot;card__price&quot;&gt;
+        {formatPrice(product.price)} &lt;s&gt;{formatPrice(product.oldPrice)}&lt;/s&gt;
+      &lt;/p&gt;
+      &lt;AddToCartButton product={product} /&gt;
+    &lt;/article&gt;
+  );
+}</code></pre>
+    </section>
+
+    <section class="panel" id="product">
+      <h2>Сторінка товару: динамічний маршрут</h2>
+      <p>Маршрут <code class="t">src/app/products/[id]/page.js</code> — серверний компонент. Функція <code class="t">generateStaticParams</code> повертає id усіх товарів, тому під час збірки Next.js генерує окрему HTML-сторінку для кожного з 8 товарів. <code class="t">generateMetadata</code> задає заголовок вкладки, а для неіснуючого id викликається <code class="t">notFound()</code>. Нижче показуються схожі товари з тієї самої категорії.</p>
+      <figure><img src="images/l9-product.jpg" alt="Сторінка товару «Ноутбук AirBook 14» після натискання «У кошик»" loading="lazy"><figcaption>Сторінка товару «Ноутбук AirBook 14» після натискання «У кошик»</figcaption></figure>
+      <span class="code-label css">JSX</span><pre><code>import Link from &#x27;next/link&#x27;;
+import { notFound } from &#x27;next/navigation&#x27;;
+import { products, getProduct } from &#x27;@/data/products&#x27;;
+import { asset, formatPrice } from &#x27;@/lib/format&#x27;;
+import AddToCartButton from &#x27;@/components/AddToCartButton&#x27;;
+import ProductCard from &#x27;@/components/ProductCard&#x27;;
+
+// Статична генерація сторінки для кожного товару
+export function generateStaticParams() {
+  return products.map((p) =&gt; ({ id: p.id }));
+}
+
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  const product = getProduct(id);
+  return { title: product?.title ?? &#x27;Товар не знайдено&#x27;, description: product?.description };
+}
+
+export default async function ProductPage({ params }) {
+  const { id } = await params;
+  const product = getProduct(id);
+  if (!product) notFound();
+
+  const related = products.filter((p) =&gt; p.category === product.category &amp;&amp; p.id !== product.id).slice(0, 3);
+
+  return (
+    &lt;div className=&quot;container product&quot;&gt;
+      &lt;nav className=&quot;crumbs&quot;&gt;
+        &lt;Link href=&quot;/&quot;&gt;Каталог&lt;/Link&gt; / &lt;span&gt;{product.category}&lt;/span&gt; / &lt;span&gt;{product.title}&lt;/span&gt;
+      &lt;/nav&gt;
+
+      &lt;div className=&quot;product__grid&quot;&gt;
+        &lt;div className=&quot;product__image&quot;&gt;
+          &lt;img src={asset(product.img)} alt={product.title} /&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;p className=&quot;card__category&quot;&gt;{product.category}&lt;/p&gt;
+          &lt;h1&gt;{product.title}&lt;/h1&gt;
+          &lt;p className=&quot;product__price&quot;&gt;
+            {formatPrice(product.price)} &lt;s&gt;{formatPrice(product.oldPrice)}&lt;/s&gt;
+          &lt;/p&gt;
+          &lt;p&gt;{product.description}&lt;/p&gt;
+          &lt;h3&gt;Характеристики&lt;/h3&gt;
+          &lt;ul className=&quot;specs&quot;&gt;
+            {product.specs.map((s) =&gt; (
+              &lt;li key={s}&gt;{s}&lt;/li&gt;
+            ))}
+          &lt;/ul&gt;
+          &lt;AddToCartButton product={product} className=&quot;btn btn--wide&quot; /&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      {related.length &gt; 0 &amp;&amp; (
+        &lt;section&gt;
+          &lt;h2&gt;Схожі товари&lt;/h2&gt;
+          &lt;div className=&quot;grid&quot;&gt;
+            {related.map((p) =&gt; (
+              &lt;ProductCard key={p.id} product={p} /&gt;
+            ))}
+          &lt;/div&gt;
+        &lt;/section&gt;
+      )}
+    &lt;/div&gt;
+  );
+}</code></pre>
+    </section>
+
+    <section class="panel" id="redux">
+      <h2>Завдання 2. Кошик на Redux Toolkit</h2>
+      <p>Глобальний стан складається з двох слайсів: <code class="t">cart</code> (позиції <code class="t">[{ id, qty }]</code>) і <code class="t">ui</code> (спливне повідомлення). У редʼюсерах <code class="t">createSlice</code> стан можна «змінювати» напряму, бо Redux Toolkit через Immer сам створює нову іммутабельну копію. Ціни в кошику не дублюються: селектори на <code class="t">createSelector</code> беруть їх з каталогу і рахують суму, економію та доставку (безкоштовно від 5 000 грн).</p>
+      <span class="code-label css">JS</span><pre><code>import { createSlice } from &#x27;@reduxjs/toolkit&#x27;;
+
+// Стан кошика: { items: [{ id, qty }] }. Ціни беремо з каталогу, щоб не дублювати дані.
+const cartSlice = createSlice({
+  name: &#x27;cart&#x27;,
+  initialState: { items: [] },
+  reducers: {
+    hydrate(state, action) {
+      state.items = action.payload;
+    },
+    addItem(state, action) {
+      const existing = state.items.find((i) =&gt; i.id === action.payload);
+      if (existing) existing.qty += 1;
+      else state.items.push({ id: action.payload, qty: 1 });
+    },
+    changeQty(state, action) {
+      const { id, delta } = action.payload;
+      const item = state.items.find((i) =&gt; i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty &lt;= 0) state.items = state.items.filter((i) =&gt; i.id !== id);
+    },
+    removeItem(state, action) {
+      state.items = state.items.filter((i) =&gt; i.id !== action.payload);
+    },
+    clear(state) {
+      state.items = [];
+    },
+  },
+});
+
+export const cartActions = cartSlice.actions;
+export default cartSlice.reducer;</code></pre>
+      <span class="code-label css">JS</span><pre><code>import { createSelector } from &#x27;@reduxjs/toolkit&#x27;;
+import { getProduct } from &#x27;@/data/products&#x27;;
+
+const selectItems = (state) =&gt; state.cart.items;
+
+export const selectCartCount = createSelector(selectItems, (items) =&gt; items.reduce((sum, i) =&gt; sum + i.qty, 0));
+
+export const selectCartLines = createSelector(selectItems, (items) =&gt;
+  items
+    .map((i) =&gt; ({ ...i, product: getProduct(i.id) }))
+    .filter((line) =&gt; line.product)
+    .map((line) =&gt; ({ ...line, total: line.product.price * line.qty }))
+);
+
+export const selectCartTotals = createSelector(selectCartLines, (lines) =&gt; {
+  const subtotal = lines.reduce((s, l) =&gt; s + l.total, 0);
+  const savings = lines.reduce((s, l) =&gt; s + (l.product.oldPrice - l.product.price) * l.qty, 0);
+  const delivery = subtotal === 0 || subtotal &gt;= 5000 ? 0 : 99;
+  return { subtotal, savings, delivery, total: subtotal + delivery };
+});</code></pre>
+      <h3>Збереження в localStorage через middleware</h3>
+      <p>Власний middleware після кожної дії <code class="t">cart/*</code> записує кошик у <code class="t">localStorage</code>. Відновлення відбувається в <code class="t">useEffect</code> компонента <code class="t">StoreProvider</code> уже після монтування, щоб HTML, згенерований на сервері, збігався з першим рендером у браузері.</p>
+      <span class="code-label css">JS</span><pre><code>import { configureStore } from &#x27;@reduxjs/toolkit&#x27;;
+import cartReducer, { cartActions } from &#x27;./cartSlice&#x27;;
+import uiReducer from &#x27;./uiSlice&#x27;;
+
+export const CART_KEY = &#x27;gadgetmarket-cart&#x27;;
+
+// Middleware: після кожної дії з кошиком зберігаємо його в localStorage
+const persistCart = (store) =&gt; (next) =&gt; (action) =&gt; {
+  const result = next(action);
+  if (action.type.startsWith(&#x27;cart/&#x27;) &amp;&amp; action.type !== cartActions.hydrate.type) {
+    try {
+      localStorage.setItem(CART_KEY, JSON.stringify(store.getState().cart.items));
+    } catch {
+      /* сховище недоступне — кошик живе лише в пам&#x27;яті */
+    }
+  }
+  return result;
+};
+
+export function loadSavedCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CART_KEY));
+    return Array.isArray(saved) ? saved.filter((i) =&gt; typeof i.id === &#x27;string&#x27; &amp;&amp; i.qty &gt; 0) : [];
+  } catch {
+    return [];
+  }
+}
+
+export const makeStore = () =&gt;
+  configureStore({
+    reducer: { cart: cartReducer, ui: uiReducer },
+    middleware: (getDefault) =&gt; getDefault().concat(persistCart),
+  });</code></pre>
+      <span class="code-label css">JSX</span><pre><code>&#x27;use client&#x27;;
+
+import { useEffect, useRef } from &#x27;react&#x27;;
+import { Provider } from &#x27;react-redux&#x27;;
+import { makeStore, loadSavedCart } from &#x27;./store&#x27;;
+import { cartActions } from &#x27;./cartSlice&#x27;;
+
+export default function StoreProvider({ children }) {
+  const storeRef = useRef(null);
+  if (!storeRef.current) storeRef.current = makeStore();
+
+  // Відновлюємо кошик після монтування, щоб серверний і клієнтський HTML збігалися
+  useEffect(() =&gt; {
+    storeRef.current.dispatch(cartActions.hydrate(loadSavedCart()));
+  }, []);
+
+  return &lt;Provider store={storeRef.current}&gt;{children}&lt;/Provider&gt;;
+}</code></pre>
+    </section>
+
+    <section class="panel" id="cartui">
+      <h2>Сторінка кошика</h2>
+      <p>Лічильник у шапці і сторінка кошика читають дані через <code class="t">useSelector</code>, а кнопки −, + і «Видалити» відправляють дії через <code class="t">useDispatch</code>. Коли кількість стає 0, позиція видаляється з кошика.</p>
+      <figure><img src="images/l9-cart.jpg" alt="Кошик: дві позиції, підсумок, економія і безкоштовна доставка" loading="lazy"><figcaption>Кошик: дві позиції, підсумок, економія і безкоштовна доставка</figcaption></figure>
+      <span class="code-label css">JSX</span><pre><code>&#x27;use client&#x27;;
+
+import Link from &#x27;next/link&#x27;;
+import { useDispatch, useSelector } from &#x27;react-redux&#x27;;
+import { cartActions } from &#x27;@/store/cartSlice&#x27;;
+import { selectCartLines, selectCartTotals } from &#x27;@/store/selectors&#x27;;
+import { asset, formatPrice } from &#x27;@/lib/format&#x27;;
+
+export default function CartView() {
+  const lines = useSelector(selectCartLines);
+  const totals = useSelector(selectCartTotals);
+  const dispatch = useDispatch();
+
+  if (lines.length === 0) {
+    return (
+      &lt;div className=&quot;empty-cart&quot;&gt;
+        &lt;p&gt;Кошик порожній.&lt;/p&gt;
+        &lt;Link href=&quot;/&quot; className=&quot;btn&quot;&gt;
+          До каталогу
+        &lt;/Link&gt;
+      &lt;/div&gt;
+    );
+  }
+
+  return (
+    &lt;div className=&quot;cart&quot;&gt;
+      &lt;ul className=&quot;cart__list&quot;&gt;
+        {lines.map(({ id, qty, product, total }) =&gt; (
+          &lt;li key={id} className=&quot;cart-line&quot;&gt;
+            &lt;img src={asset(product.img)} alt=&quot;&quot; /&gt;
+            &lt;div className=&quot;cart-line__info&quot;&gt;
+              &lt;Link href={`/products/${id}/`}&gt;{product.title}&lt;/Link&gt;
+              &lt;span className=&quot;muted&quot;&gt;{formatPrice(product.price)} / шт.&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div className=&quot;qty&quot;&gt;
+              &lt;button aria-label=&quot;Менше&quot; onClick={() =&gt; dispatch(cartActions.changeQty({ id, delta: -1 }))}&gt;
+                −
+              &lt;/button&gt;
+              &lt;span&gt;{qty}&lt;/span&gt;
+              &lt;button aria-label=&quot;Більше&quot; onClick={() =&gt; dispatch(cartActions.changeQty({ id, delta: 1 }))}&gt;
+                +
+              &lt;/button&gt;
+            &lt;/div&gt;
+            &lt;strong className=&quot;cart-line__total&quot;&gt;{formatPrice(total)}&lt;/strong&gt;
+            &lt;button className=&quot;link-btn&quot; onClick={() =&gt; dispatch(cartActions.removeItem(id))}&gt;
+              Видалити
+            &lt;/button&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+
+      &lt;aside className=&quot;summary&quot;&gt;
+        &lt;p&gt;
+          Товари: &lt;span&gt;{formatPrice(totals.subtotal)}&lt;/span&gt;
+        &lt;/p&gt;
+        &lt;p className=&quot;summary__save&quot;&gt;
+          Ви економите: &lt;span&gt;{formatPrice(totals.savings)}&lt;/span&gt;
+        &lt;/p&gt;
+        &lt;p&gt;
+          Доставка: &lt;span&gt;{totals.delivery ? formatPrice(totals.delivery) : &#x27;безкоштовно&#x27;}&lt;/span&gt;
+        &lt;/p&gt;
+        {totals.delivery &gt; 0 &amp;&amp; &lt;p className=&quot;muted small&quot;&gt;Безкоштовна доставка від 5 000 грн&lt;/p&gt;}
+        &lt;p className=&quot;summary__total&quot;&gt;
+          Разом: &lt;span&gt;{formatPrice(totals.total)}&lt;/span&gt;
+        &lt;/p&gt;
+        &lt;Link href=&quot;/checkout/&quot; className=&quot;btn btn--wide&quot;&gt;
+          Оформити замовлення
+        &lt;/Link&gt;
+        &lt;button className=&quot;link-btn&quot; onClick={() =&gt; dispatch(cartActions.clear())}&gt;
+          Очистити кошик
+        &lt;/button&gt;
+      &lt;/aside&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+    </section>
+
+    <section class="panel" id="checkout">
+      <h2>Завдання 3. Оформлення замовлення з валідацією</h2>
+      <p>Форма — керовані поля в одному обʼєкті стану. Помилка показується лише після того, як користувач покинув поле (<code class="t">onBlur</code>) або натиснув «Підтвердити». Правила валідації винесено в окрему чисту функцію <code class="t">validateCheckout</code>, яку покрито тестами. Після успішного оформлення кошик очищується і показується номер замовлення.</p>
+      <figure><img src="images/l9-checkout.jpg" alt="Помилка валідації: некоректний e-mail" loading="lazy"><figcaption>Помилка валідації: некоректний e-mail</figcaption></figure>
+      <figure><img src="images/l9-success.jpg" alt="Замовлення оформлено" loading="lazy"><figcaption>Замовлення оформлено</figcaption></figure>
+      <span class="code-label css">JS</span><pre><code>// Валідація форми оформлення замовлення. Повертає { поле: &#x27;текст помилки&#x27; }.
+export function validateCheckout({ name, phone, email, city }) {
+  const errors = {};
+  if (name.trim().length &lt; 2) errors.name = &quot;Вкажіть ім&#x27;я (щонайменше 2 символи)&quot;;
+  if (!/^\+?3?8?0\d{9}$/.test(phone.replace(/[\s()-]/g, &#x27;&#x27;))) errors.phone = &#x27;Формат: +380XXXXXXXXX&#x27;;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errors.email = &#x27;Некоректний e-mail&#x27;;
+  if (city.trim().length &lt; 2) errors.city = &#x27;Вкажіть місто&#x27;;
+  return errors;
+}</code></pre>
+      <span class="code-label css">JSX</span><pre><code>&#x27;use client&#x27;;
+
+import Link from &#x27;next/link&#x27;;
+import { useState } from &#x27;react&#x27;;
+import { useDispatch, useSelector } from &#x27;react-redux&#x27;;
+import { cartActions } from &#x27;@/store/cartSlice&#x27;;
+import { selectCartLines, selectCartTotals } from &#x27;@/store/selectors&#x27;;
+import { formatPrice } from &#x27;@/lib/format&#x27;;
+import { validateCheckout } from &#x27;@/lib/validate&#x27;;
+
+const EMPTY = { name: &#x27;&#x27;, phone: &#x27;&#x27;, email: &#x27;&#x27;, city: &#x27;&#x27;, delivery: &#x27;nova&#x27;, comment: &#x27;&#x27; };
+
+export default function CheckoutForm() {
+  const lines = useSelector(selectCartLines);
+  const totals = useSelector(selectCartTotals);
+  const dispatch = useDispatch();
+  const [values, setValues] = useState(EMPTY);
+  const [touched, setTouched] = useState({});
+  const [order, setOrder] = useState(null);
+
+  const errors = validateCheckout(values);
+
+  function handleChange(e) {
+    setValues((v) =&gt; ({ ...v, [e.target.name]: e.target.value }));
+  }
+
+  function handleBlur(e) {
+    setTouched((t) =&gt; ({ ...t, [e.target.name]: true }));
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    setTouched({ name: true, phone: true, email: true, city: true });
+    if (Object.keys(errors).length &gt; 0) return;
+    setOrder({ number: Math.floor(100000 + Math.random() * 900000), total: totals.total, name: values.name });
+    dispatch(cartActions.clear());
+  }
+
+  if (order) {
+    return (
+      &lt;div className=&quot;success&quot;&gt;
+        &lt;h2&gt;Дякуємо, {order.name}!&lt;/h2&gt;
+        &lt;p&gt;
+          Замовлення №{order.number} на суму {formatPrice(order.total)} прийнято. Менеджер зателефонує вам найближчим
+          часом.
+        &lt;/p&gt;
+        &lt;p className=&quot;muted small&quot;&gt;Це навчальний проєкт: замовлення нікуди не надсилається.&lt;/p&gt;
+        &lt;Link href=&quot;/&quot; className=&quot;btn&quot;&gt;
+          Повернутися до каталогу
+        &lt;/Link&gt;
+      &lt;/div&gt;
+    );
+  }
+
+  if (lines.length === 0) {
+    return (
+      &lt;div className=&quot;empty-cart&quot;&gt;
+        &lt;p&gt;У кошику немає товарів для оформлення.&lt;/p&gt;
+        &lt;Link href=&quot;/&quot; className=&quot;btn&quot;&gt;
+          До каталогу
+        &lt;/Link&gt;
+      &lt;/div&gt;
+    );
+  }
+
+  const field = (name, label, type = &#x27;text&#x27;, placeholder = &#x27;&#x27;) =&gt; (
+    &lt;label className={`field ${touched[name] &amp;&amp; errors[name] ? &#x27;field--error&#x27; : &#x27;&#x27;}`}&gt;
+      &lt;span&gt;{label}&lt;/span&gt;
+      &lt;input name={name} type={type} placeholder={placeholder} value={values[name]} onChange={handleChange} onBlur={handleBlur} /&gt;
+      {touched[name] &amp;&amp; errors[name] &amp;&amp; &lt;small&gt;{errors[name]}&lt;/small&gt;}
+    &lt;/label&gt;
+  );
+
+  return (
+    &lt;div className=&quot;checkout&quot;&gt;
+      &lt;form className=&quot;form&quot; onSubmit={handleSubmit} noValidate&gt;
+        {field(&#x27;name&#x27;, &quot;Ім&#x27;я та прізвище&quot;, &#x27;text&#x27;, &#x27;Микола Киращук&#x27;)}
+        {field(&#x27;phone&#x27;, &#x27;Телефон&#x27;, &#x27;tel&#x27;, &#x27;+380 67 123 45 67&#x27;)}
+        {field(&#x27;email&#x27;, &#x27;E-mail&#x27;, &#x27;email&#x27;, &#x27;you@example.com&#x27;)}
+        {field(&#x27;city&#x27;, &#x27;Місто&#x27;, &#x27;text&#x27;, &#x27;Київ&#x27;)}
+        &lt;fieldset className=&quot;field&quot;&gt;
+          &lt;span&gt;Доставка&lt;/span&gt;
+          &lt;label className=&quot;radio&quot;&gt;
+            &lt;input type=&quot;radio&quot; name=&quot;delivery&quot; value=&quot;nova&quot; checked={values.delivery === &#x27;nova&#x27;} onChange={handleChange} /&gt;
+            Нова пошта
+          &lt;/label&gt;
+          &lt;label className=&quot;radio&quot;&gt;
+            &lt;input type=&quot;radio&quot; name=&quot;delivery&quot; value=&quot;pickup&quot; checked={values.delivery === &#x27;pickup&#x27;} onChange={handleChange} /&gt;
+            Самовивіз з магазину
+          &lt;/label&gt;
+        &lt;/fieldset&gt;
+        &lt;label className=&quot;field&quot;&gt;
+          &lt;span&gt;Коментар&lt;/span&gt;
+          &lt;textarea name=&quot;comment&quot; rows=&quot;3&quot; value={values.comment} onChange={handleChange} /&gt;
+        &lt;/label&gt;
+        &lt;button className=&quot;btn btn--wide&quot; type=&quot;submit&quot;&gt;
+          Підтвердити замовлення на {formatPrice(totals.total)}
+        &lt;/button&gt;
+      &lt;/form&gt;
+
+      &lt;aside className=&quot;summary&quot;&gt;
+        &lt;h3&gt;Ваше замовлення&lt;/h3&gt;
+        {lines.map((l) =&gt; (
+          &lt;p key={l.id}&gt;
+            {l.product.title} × {l.qty} &lt;span&gt;{formatPrice(l.total)}&lt;/span&gt;
+          &lt;/p&gt;
+        ))}
+        &lt;p className=&quot;summary__total&quot;&gt;
+          Разом: &lt;span&gt;{formatPrice(totals.total)}&lt;/span&gt;
+        &lt;/p&gt;
+      &lt;/aside&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+    </section>
+
+    <section class="panel" id="adaptive">
+      <h2>Адаптивність</h2>
+      <p>Сітка товарів має 4 колонки на десктопі, 3 на планшеті, 2 на телефоні і 1 на найвужчих екранах. На ширині до 768px навігація ховається в бургер-меню, стан відкриття якого зберігається в <code class="t">useState</code> компонента <code class="t">Header</code>.</p>
+      <figure><img src="images/l9-mobile.jpg" alt="Мобільна версія (390px)" loading="lazy"><figcaption>Мобільна версія (390px)</figcaption></figure>
+      <figure><img src="images/l9-mobile-menu.jpg" alt="Відкрите бургер-меню" loading="lazy"><figcaption>Відкрите бургер-меню</figcaption></figure>
+      <span class="code-label css">JSX</span><pre><code>&#x27;use client&#x27;;
+
+import Link from &#x27;next/link&#x27;;
+import { usePathname } from &#x27;next/navigation&#x27;;
+import { useState } from &#x27;react&#x27;;
+import { useSelector } from &#x27;react-redux&#x27;;
+import { selectCartCount } from &#x27;@/store/selectors&#x27;;
+import { asset } from &#x27;@/lib/format&#x27;;
+
+const LINKS = [
+  { href: &#x27;/&#x27;, label: &#x27;Каталог&#x27; },
+  { href: &#x27;/about/&#x27;, label: &#x27;Про магазин&#x27; },
+  { href: &#x27;/cart/&#x27;, label: &#x27;Кошик&#x27; },
+];
+
+export default function Header() {
+  const count = useSelector(selectCartCount);
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    &lt;header className=&quot;header&quot;&gt;
+      &lt;div className=&quot;container header__inner&quot;&gt;
+        &lt;Link href=&quot;/&quot; className=&quot;logo&quot; onClick={() =&gt; setMenuOpen(false)}&gt;
+          &lt;img src={asset(&#x27;/images/logo.svg&#x27;)} alt=&quot;&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;
+          &lt;span&gt;GadgetMarket&lt;/span&gt;
+        &lt;/Link&gt;
+
+        &lt;button
+          className={`burger ${menuOpen ? &#x27;burger--open&#x27; : &#x27;&#x27;}`}
+          aria-label=&quot;Меню&quot;
+          aria-expanded={menuOpen}
+          onClick={() =&gt; setMenuOpen((o) =&gt; !o)}
+        &gt;
+          &lt;span /&gt;
+          &lt;span /&gt;
+          &lt;span /&gt;
+        &lt;/button&gt;
+
+        &lt;nav className={`nav ${menuOpen ? &#x27;nav--open&#x27; : &#x27;&#x27;}`}&gt;
+          {LINKS.map(({ href, label }) =&gt; (
+            &lt;Link
+              key={href}
+              href={href}
+              className={pathname === href ? &#x27;nav__link nav__link--active&#x27; : &#x27;nav__link&#x27;}
+              onClick={() =&gt; setMenuOpen(false)}
+            &gt;
+              {label}
+              {href === &#x27;/cart/&#x27; &amp;&amp; count &gt; 0 &amp;&amp; &lt;span className=&quot;badge&quot;&gt;{count}&lt;/span&gt;}
+            &lt;/Link&gt;
+          ))}
+        &lt;/nav&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+  );
+}</code></pre>
+    </section>
+
+    <section class="panel" id="deploy">
+      <h2>Тестування і розгортання</h2>
+      <p>Юніт-тести на <b>Vitest</b> перевіряють редʼюсер кошика, селектори підсумку і валідацію форми (7 тестів). Після кожного пушу в гілку <code class="t">main</code> GitHub Actions запускає тести, збирає статичний сайт (<code class="t">output: &#x27;export&#x27;</code>) і публікує його на GitHub Pages.</p>
+      <span class="code-label css">JS</span><pre><code>import { describe, it, expect } from &#x27;vitest&#x27;;
+import reducer, { cartActions } from &#x27;@/store/cartSlice&#x27;;
+import { selectCartCount, selectCartTotals } from &#x27;@/store/selectors&#x27;;
+
+const run = (...actions) =&gt; actions.reduce(reducer, undefined);
+
+describe(&#x27;cartSlice&#x27;, () =&gt; {
+  it(&#x27;додає товар і збільшує кількість при повторному додаванні&#x27;, () =&gt; {
+    const state = run(cartActions.addItem(&#x27;nova-x&#x27;), cartActions.addItem(&#x27;nova-x&#x27;));
+    expect(state.items).toEqual([{ id: &#x27;nova-x&#x27;, qty: 2 }]);
+  });
+
+  it(&#x27;видаляє позицію, коли кількість стає 0&#x27;, () =&gt; {
+    const state = run(cartActions.addItem(&#x27;volt-20&#x27;), cartActions.changeQty({ id: &#x27;volt-20&#x27;, delta: -1 }));
+    expect(state.items).toEqual([]);
+  });
+
+  it(&#x27;очищає кошик&#x27;, () =&gt; {
+    const state = run(cartActions.addItem(&#x27;volt-20&#x27;), cartActions.addItem(&#x27;boom-go&#x27;), cartActions.clear());
+    expect(state.items).toHaveLength(0);
+  });
+});
+
+describe(&#x27;selectors&#x27;, () =&gt; {
+  it(&#x27;рахує кількість, суму і платну доставку до 5000 грн&#x27;, () =&gt; {
+    const cart = run(cartActions.addItem(&#x27;volt-20&#x27;), cartActions.addItem(&#x27;volt-20&#x27;));
+    const state = { cart };
+    expect(selectCartCount(state)).toBe(2);
+    expect(selectCartTotals(state)).toMatchObject({ subtotal: 2598, delivery: 99, total: 2697, savings: 600 });
+  });
+
+  it(&#x27;доставка безкоштовна від 5000 грн&#x27;, () =&gt; {
+    const state = { cart: run(cartActions.addItem(&#x27;nova-x&#x27;)) };
+    expect(selectCartTotals(state).delivery).toBe(0);
+  });
+});</code></pre>
+      <span class="code-label css">YAML</span><pre><code>name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4</code></pre>
+    </section>
+
+    <section class="panel" id="vysnovky">
+      <h2>Висновки</h2>
+      <p>У лабораторній роботі №9 створено фінальний проєкт курсу — інтернет-магазин GadgetMarket на React 19, Next.js і Redux Toolkit. Застосунок розміщено на GitHub (<a href="https://github.com/kyrashchuk3/gadgetmarket-react" target="_blank">https://github.com/kyrashchuk3/gadgetmarket-react</a>) і опубліковано на GitHub Pages (<a href="https://kyrashchuk3.github.io/gadgetmarket-react/" target="_blank">https://kyrashchuk3.github.io/gadgetmarket-react/</a>).</p>
+      <p>Порівняно з версією на чистому JavaScript з ЛР №6–7, інтерфейс тепер описується декларативно з компонентів, маршрутизація будується файлами App Router, а кошик зберігається в одному Redux-сховищі з селекторами і middleware для localStorage. Окремі сторінки товарів генеруються статично на етапі збірки.</p>
+      <p>Опрацьовано керовані форми і валідацію, обчислення похідних даних через <code class="t">useMemo</code> і <code class="t">createSelector</code>, юніт-тестування логіки на Vitest та автоматичний деплой через GitHub Actions.</p>
+    </section>
+
+    <section class="panel" id="pytannya">
+      <h2>Контрольні питання</h2>
+      <p><b>1. Що таке SPA і як у ній працює маршрутизація?</b><br>Single Page Application — застосунок, де переходи між «сторінками» відбуваються без повного перезавантаження: маршрутизатор змінює URL і рендерить потрібний компонент. У Next.js компонент Link підвантажує нову сторінку і замінює лише вміст.</p><p><b>2. Як працює файлова маршрутизація Next.js App Router?</b><br>Кожна папка в src/app — сегмент URL, а файл page.js у ній — сторінка цього маршруту. layout.js обгортає вкладені сторінки, папка в квадратних дужках ([id]) створює динамічний сегмент.</p><p><b>3. Для чого потрібна generateStaticParams?</b><br>Вона повертає список значень динамічного параметра, для яких Next.js генерує сторінки на етапі збірки. Це обовʼязково для статичного експорту.</p><p><b>4. Чим серверні компоненти відрізняються від клієнтських?</b><br>Серверні компоненти рендеряться на сервері або під час збірки і не потрапляють у JavaScript-бандл браузера. Клієнтські (з директивою 'use client') можуть мати стан, ефекти й обробники подій.</p><p><b>5. Навіщо Redux, якщо є useState і Context?</b><br>Redux дає одне передбачуване сховище для глобального стану, яким користуються компоненти з різних частин дерева. Зміни проходять лише через дії та редʼюсери, що спрощує налагодження, тестування і додавання middleware.</p><p><b>6. Що робить createSlice?</b><br>Створює редʼюсер і генератори дій для частини стану за одним описом. Завдяки бібліотеці Immer код редʼюсера може «змінювати» стан, а насправді повертається нова іммутабельна копія.</p><p><b>7. Що таке middleware у Redux?</b><br>Функція між відправленням дії і редʼюсером. Вона може виконати побічний ефект, наприклад записати стан у localStorage, змінити або зупинити дію.</p><p><b>8. Навіщо useMemo і createSelector?</b><br>Вони мемоізують обчислення: результат перераховується лише тоді, коли змінились вхідні дані. Це зменшує зайву роботу і зайві повторні рендери.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer>&copy; 2026 Киращук Микола Петрович, КПІ ім. Ігоря Сікорського, ФІОТ</footer>
+</body>
+</html>
